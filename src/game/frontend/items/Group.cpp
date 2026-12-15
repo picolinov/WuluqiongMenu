@@ -3,6 +3,7 @@
 #include "core/commands/Commands.hpp"
 #include "core/backend/FiberPool.hpp"
 #include "game/frontend/Menu.hpp"
+#include "wuluqiong/layout/LayoutState.hpp" // WULUQIONG: título de grupo do layout Wuluqiong
 
 namespace YimMenu
 {
@@ -14,7 +15,17 @@ namespace YimMenu
 
 	void Group::Draw()
 	{
-		if (!m_Name.empty())
+		// WULUQIONG: no layout Wuluqiong o título é centralizado, um pouco maior e sem separador
+		if (!m_Name.empty() && Wuluqiong::IsWuluqiongLayoutActive())
+		{
+			ImGui::PushFont(Menu::Font::g_ChildTitleFont, ImGui::GetFontSize() + 3.0f);
+			float textWidth = ImGui::CalcTextSize(m_Name.c_str()).x;
+			ImGui::SetCursorPosX(ImGui::GetCursorPosX() + std::max(0.0f, (ImGui::GetContentRegionAvail().x - textWidth) * 0.5f));
+			ImGui::TextUnformatted(m_Name.c_str());
+			ImGui::PopFont();
+			ImGui::Spacing();
+		}
+		else if (!m_Name.empty())
 		{
 			ImGui::PushFont(Menu::Font::g_ChildTitleFont);
 			ImGui::Text("%s", m_Name.c_str());

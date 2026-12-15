@@ -10,6 +10,7 @@ namespace YimMenu
 	extern void RenderModernTheme();
 	extern void RenderModernVTheme();
 	extern void RenderModularTheme();
+	extern void RenderWuluqiongTheme(); // WULUQIONG: src/wuluqiong/layout/WuluqiongLayout.cpp
 	extern void SetupStyle();
 	extern void DefaultStyle();
 }

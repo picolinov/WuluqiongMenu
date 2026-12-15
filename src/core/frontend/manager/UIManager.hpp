@@ -12,6 +12,7 @@ namespace YimMenu
 		Modern,
 		ModernV,
 		Modular,
+		Wuluqiong, // WULUQIONG: layout novo (src/wuluqiong/layout/WuluqiongLayout.cpp)
 	};
 
 	class UIManager
