@@ -26,6 +26,7 @@
 #include "game/features/vehicle/SavePersonalVehicle.hpp"
 #include "game/features/self/OpenGunLocker.hpp"
 #include "game/features/recovery/DailyActivities.hpp"
+#include "wuluqiong/Branding.hpp" // WULUQIONG: nome do menu na notificação de carregamento
 
 namespace YimMenu
 {
@@ -84,7 +85,7 @@ namespace YimMenu
 		if (!Pointers.LateInit())
 			LOG(WARNING) << "Socialclub patterns failed to load";
 
-		Notifications::Show("YimMenuV2", "Loaded succesfully", NotificationType::Success);
+		Notifications::Show(std::string(Wuluqiong::MenuName), "Carregado com sucesso!", NotificationType::Success); // WULUQIONG: identidade e texto em português
 
 		if (InWine().value_or(false))
 		    LOG(INFO) << "Running in Wine!";

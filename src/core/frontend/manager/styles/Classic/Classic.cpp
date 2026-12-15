@@ -2,6 +2,7 @@
 #include "game/frontend/Menu.hpp"
 #include "core/frontend/manager/UIManager.hpp"
 #include "game/frontend/submenus/Settings/GUISettings.hpp"
+#include "wuluqiong/Branding.hpp" // WULUQIONG: nome do menu no rodapé
 
 namespace YimMenu
 {
@@ -37,7 +38,7 @@ namespace YimMenu
 			}
 			ImGui::EndChild();
 
-			ImGui::Text("YimMenuV2");
+			ImGui::TextUnformatted(Wuluqiong::MenuName.data(), Wuluqiong::MenuName.data() + Wuluqiong::MenuName.size()); // WULUQIONG: identidade do menu
 
 			pos.y -= 28;
 			ImGui::SetCursorPos(ImVec2(pos.x + 130, pos.y));

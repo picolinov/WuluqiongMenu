@@ -1,0 +1,23 @@
+ESBOÇOS DO WULUQIONG (fork do YimMenuV2) — versão 2, estilo Cherax personalizável
+==================================================================================
+
+Coloque esta pasta no repositório em: docs/esbocos/  (substitui a versão anterior)
+O Claude Code deve consultar estes arquivos antes de mexer em qualquer tela.
+
+Arquivos
+- 01-principal.html ... layout Wuluqiong: cabeçalho com título, barra de ícones,
+                        abas, duas colunas, fundo de imagem/GIF, busca aberta
+- 02-aparencia.html ... presets, 8 cores principais, janela, exportar/importar tema
+- 03-fundos.html ...... galeria de fundos (PNG/JPG/GIF), opacidade, escurecer, encaixe
+- 04-presets.html ..... a mesma tela em 4 presets: prova de que tudo vem de variáveis
+- 05-estrutura.html ... ordem das abas e onde ficam os arquivos do usuário
+- 06-inicio.html ...... página Início: resumo, atalhos, perfis e favoritos
+- estilo.css .......... variáveis de cor de cada preset (.tema-ametista etc.)
+- fundo-*.png ......... 3 fundos de exemplo (1280x800) que vêm com o menu
+
+Importante
+- São esboços em HTML: o menu é ImGui (C++). Reproduza a estrutura, as proporções
+  e o comportamento, não pixel a pixel.
+- NENHUMA cor pode ficar fixa no código do layout: tudo sai do tema ativo.
+- Barra lateral preta e ícones brancos de linha, sem emojis. No menu use os ícones
+  Font Awesome já carregados, na cor Ícones do tema (padrão branco).

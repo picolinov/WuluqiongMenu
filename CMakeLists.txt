@@ -15,8 +15,10 @@ include(cmake/luajit.cmake)
 set(SRC_DIR "${PROJECT_SOURCE_DIR}/src")
 file(GLOB_RECURSE SRC_FILES
     "${SRC_DIR}/**.hpp"
-    "${SRC_DIR}/**.cpp"    
+    "${SRC_DIR}/**.cpp"
 )
+# WULUQIONG: recurso VERSIONINFO com a identidade da DLL (o alvo continua YimMenuV2)
+list(APPEND SRC_FILES "${SRC_DIR}/wuluqiong/Wuluqiong.rc")
 
 add_library(${PROJECT_NAME} MODULE ${SRC_FILES})
 set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_STANDARD 23)

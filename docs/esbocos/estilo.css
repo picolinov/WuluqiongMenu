@@ -1,0 +1,74 @@
+/* Esboço do layout Wuluqiong (estilo Cherax) — referência para o Claude Code (ImGui).
+   Todas as cores vêm de variáveis: cada preset troca só as variáveis. */
+.tema-ametista{--destaque:#8A2BE2;--destaque-hover:#A050F0;--destaque-ativo:#6A1BB5;--fundo:#0E0618;--painel:rgba(14,6,24,.55);--controle:#3A1466;--texto:#FFFFFF;--texto-2:#B9A8D6;--img:url("fundo-ametista.png")}
+.tema-brasa{--destaque:#C0392B;--destaque-hover:#E0503F;--destaque-ativo:#962A1F;--fundo:#160404;--painel:rgba(22,4,4,.55);--controle:#5A1A12;--texto:#FFE3A3;--texto-2:#D4AF37;--img:url("fundo-brasa.png")}
+.tema-oceano{--destaque:#13A3B5;--destaque-hover:#22C2D6;--destaque-ativo:#0E7E8C;--fundo:#03121C;--painel:rgba(3,18,28,.55);--controle:#0D3A48;--texto:#EAFBFF;--texto-2:#8FC6D1;--img:url("fundo-oceano.png")}
+.tema-grafite{--destaque:#5A9E5A;--destaque-hover:#6DB76D;--destaque-ativo:#4A824A;--fundo:#141416;--painel:rgba(26,26,30,.92);--controle:#2A2A30;--texto:#E6E6E6;--texto-2:#8C8C8C;--img:none}
+
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0d;font-family:"Segoe UI",system-ui,sans-serif;color:#ddd;display:flex;flex-direction:column;align-items:center;gap:16px;padding:22px}
+.nav-esbocos{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav-esbocos a{color:#ccc;text-decoration:none;border:1px solid #444;padding:6px 12px;border-radius:6px;font-size:13px}
+.nav-esbocos a.atual{border-color:#8A2BE2;color:#fff;background:#2a1145}
+.nota{max-width:980px;font-size:13px;color:#aaa;line-height:1.5;margin:0}
+
+/* Barra lateral preta e ícones brancos em todos os presets (o usuário pode mudar) */
+:root{--barra:#000000;--icones:#FFFFFF}
+
+/* Janela */
+.janela{width:760px;height:600px;position:relative;overflow:hidden;border-radius:6px;background:var(--fundo);color:var(--texto);
+  box-shadow:0 20px 60px rgba(0,0,0,.7);flex:none}
+.janela .bg{position:absolute;inset:0;background:var(--img) center/cover;opacity:.9}
+.janela .escurecer{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.cabecalho{position:relative;z-index:2;height:44px;display:flex;align-items:center;justify-content:center;background:var(--painel);border-bottom:2px solid var(--destaque)}
+.cabecalho .titulo{font-weight:800;font-style:italic;letter-spacing:2px;font-size:22px;text-transform:uppercase}
+.cabecalho .acoes{position:absolute;right:12px;display:flex;gap:14px;color:var(--icones,#fff)}
+.corpo{position:relative;z-index:2;display:grid;grid-template-columns:52px 1fr;height:calc(100% - 44px)}
+.icones{background:var(--barra,#000);display:flex;flex-direction:column;align-items:center;padding-top:6px;gap:2px;border-right:1px solid rgba(255,255,255,.06)}
+.icones .ic{width:52px;height:40px;display:flex;align-items:center;justify-content:center;color:var(--icones,#fff);opacity:.7;position:relative}
+.icones .ic:hover{opacity:1}
+.icones .ic.ativo{opacity:1;background:rgba(255,255,255,.08)}
+.icones .ic.ativo::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--destaque)}
+.icones .ic .tip{position:absolute;left:56px;white-space:nowrap;font-size:12px;background:var(--controle);border:1px solid var(--destaque);padding:3px 8px;border-radius:4px;z-index:5}
+.area{display:flex;flex-direction:column;min-width:0}
+.abas{display:flex;gap:4px;padding:6px 8px 0;font-size:13px}
+.abas span{padding:3px 8px;border-radius:3px}
+.abas span.ativa{background:var(--destaque)}
+.colunas{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 12px;overflow:hidden}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.secao{font-size:16px;font-weight:600;text-align:center;margin:8px 0 2px}
+.rotulo{font-size:13px;color:var(--texto)}
+.check{display:flex;align-items:center;gap:8px;font-size:13px}
+.check i{width:18px;height:18px;border-radius:3px;background:var(--controle);flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.check i.on{background:var(--destaque)}
+.check .est{margin-left:auto;color:var(--texto-2);font-size:12px;opacity:.6}
+.check .est.fav{color:var(--texto)}
+.combo{display:flex;justify-content:space-between;align-items:center;background:var(--destaque-ativo);border-radius:3px;padding:3px 8px;font-size:13px}
+.linha{display:flex;gap:6px;align-items:center;font-size:13px}
+.linha .combo{flex:1}
+.btn{background:var(--destaque);border-radius:3px;padding:4px 8px;font-size:13px;display:inline-block}
+.btn.sec{background:var(--controle)}
+.slider .topo{display:flex;justify-content:space-between;font-size:12px}
+.slider .trilho{height:12px;background:var(--controle);border-radius:2px;position:relative;margin-top:2px}
+.slider .trilho b{position:absolute;inset:0 auto 0 0;background:var(--destaque);border-radius:2px}
+.campo{background:var(--controle);border-radius:3px;padding:4px 8px;font-size:13px;color:var(--texto-2)}
+.amostras{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.amostra{border-radius:4px;padding:4px;font-size:11px;text-align:center;border:2px solid transparent;background:var(--controle)}
+.amostra.sel{border-color:var(--texto)}
+.amostra .cores{display:flex;height:16px;border-radius:2px;overflow:hidden;margin-bottom:3px}
+.amostra .cores span{flex:1}
+.cor{display:flex;align-items:center;gap:8px;font-size:13px}
+.cor .q{width:22px;height:16px;border-radius:2px;border:1px solid rgba(255,255,255,.4)}
+.cor .hex{margin-left:auto;color:var(--texto-2);font-family:Consolas,monospace;font-size:12px}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mini{height:62px;border-radius:4px;background-size:cover;background-position:center;border:2px solid transparent;position:relative}
+.mini.sel{border-color:var(--texto)}
+.mini small{position:absolute;left:3px;bottom:2px;font-size:10px;background:rgba(0,0,0,.6);padding:0 4px;border-radius:2px}
+.busca-aberta{position:absolute;right:10px;top:48px;width:300px;z-index:6;background:var(--controle);border:1px solid var(--destaque);border-radius:4px;padding:8px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.busca-aberta .res{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.busca-aberta .cam{font-size:11px;color:var(--texto-2)}
+.trio{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.trio .janela{transform:scale(.62);transform-origin:top left;margin-right:calc(-760px * .38);margin-bottom:calc(-600px * .38)}
+.trio figure{margin:0}
+.trio figcaption{font-size:12px;color:#aaa;text-align:center;margin-top:6px}
+.duo{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}.duo figure{margin:0}.duo figcaption{font-size:12px;color:#aaa;text-align:center;margin-top:6px}
