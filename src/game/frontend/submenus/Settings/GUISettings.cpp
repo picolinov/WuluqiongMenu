@@ -139,6 +139,27 @@ namespace YimMenu
 	}
 
 
+	// WULUQIONG: usado pelo motor de temas (src/wuluqiong/theme/Theme.cpp)
+	void CopyStyleToColorCommands(bool save)
+	{
+		InitializeColorCommands();
+
+		auto& style = ImGui::GetStyle();
+		for (int i = 0; i < ImGuiCol_COUNT; ++i)
+			g_ColorCommands[i]->SetState(style.Colors[i]);
+
+		g_RoundingValues["WindowRounding"] = style.WindowRounding;
+		g_RoundingValues["FrameRounding"] = style.FrameRounding;
+		g_RoundingValues["GrabRounding"] = style.GrabRounding;
+		g_RoundingValues["ScrollbarRounding"] = style.ScrollbarRounding;
+		g_RoundingValues["ChildRounding"] = style.ChildRounding;
+		g_RoundingValues["PopupRounding"] = style.PopupRounding;
+		g_RoundingValues["TabRounding"] = style.TabRounding;
+
+		if (save)
+			SaveSettings();
+	}
+
 	void InitializeColorCommands()
 	{
 		if (g_ColorInit)

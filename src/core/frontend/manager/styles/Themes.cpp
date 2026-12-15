@@ -1,6 +1,7 @@
 #include "Themes.hpp"
 #include "core/commands/ColorCommand.hpp"
 #include "game/frontend/submenus/Settings/GUISettings.hpp"
+#include "wuluqiong/theme/ThemeManager.hpp" // WULUQIONG: motor de temas
 
 namespace YimMenu
 {
@@ -92,8 +93,8 @@ namespace YimMenu
 
 	void SetupStyle()
 	{
-		// Apply default style first
-		DefaultStyle();
+		// WULUQIONG: o tema vem do motor de temas (temas\atual.json, ou Ametista), não mais do DefaultStyle()
+		Wuluqiong::ThemeManager::Init();
 
 		// Initialize the color/rounding commands and load saved settings
 		InitializeColorCommands(); // This will call LoadSettings internally

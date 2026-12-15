@@ -8,6 +8,7 @@
 #include "game/frontend/items/DrawHotkey.hpp"
 #include "game/frontend/submenus/Settings/LuaScripts.hpp"
 #include "game/frontend/submenus/Settings/GUISettings.hpp"
+#include "wuluqiong/settings/AppearanceCategory.hpp" // WULUQIONG: categoria Appearance
 
 namespace YimMenu::Submenus
 {
@@ -112,6 +113,7 @@ namespace YimMenu::Submenus
 		AddCategory(std::move(hotkeys));
 		AddCategory(std::move(gui));
 		AddCategory(std::move(game));
+		AddCategory(Wuluqiong::BuildAppearanceCategory()); // WULUQIONG: tela de temas
 		AddCategory(DrawGUISettingsMenu());
 		AddCategory(BuildLuaScriptsMenu());
 	}
