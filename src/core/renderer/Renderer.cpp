@@ -2,6 +2,7 @@
 #include "D3D12Hook.hpp"
 #include "core/frontend/manager/styles/Themes.hpp"
 #include "game/frontend/Menu.hpp"
+#include "wuluqiong/media/Texture.hpp" // WULUQIONG: texturas de imagens/GIFs
 #include <backends/imgui_impl_dx12.h>
 #include <backends/imgui_impl_win32.h>
 #include <imgui.h>
@@ -197,6 +198,8 @@ namespace YimMenu
         ID3D12DescriptorHeap* heaps[] = {m_SrvHeap.Get()};
         m_CommandList->SetDescriptorHeaps(1, heaps);
 
+        Wuluqiong::Textures::ProcessUploads(); // WULUQIONG: cria as texturas de imagens/GIFs decodificadas em segundo plano
+
 		GUI::ToggleMouse();
         ImGui_ImplDX12_NewFrame();
         ImGui_ImplWin32_NewFrame();
@@ -299,6 +302,8 @@ namespace YimMenu
 
     void Renderer::ReleaseDeviceObjects()
     {
+        Wuluqiong::Textures::ReleaseAll(); // WULUQIONG: libera as texturas antes do heap de SRV sumir
+
         if (m_FenceEvent)
         {
             CloseHandle(m_FenceEvent);
@@ -372,6 +377,24 @@ namespace YimMenu
             callback(hwnd, msg, wparam, lparam);
 
         ImGui_ImplWin32_WndProcHandler(hwnd, msg, wparam, lparam);
+    }
+
+    // WULUQIONG: alocação de descritor para texturas próprias; recusa em vez de devolver o slot 0 (que é da fonte)
+    bool Renderer::AllocSrvDescriptor(D3D12_CPU_DESCRIPTOR_HANDLE* outCpu, D3D12_GPU_DESCRIPTOR_HANDLE* outGpu)
+    {
+        auto& allocator = GetInstance().m_SrvAllocator;
+        if (!GetInstance().m_SrvHeap || allocator.FreeIndices.empty())
+            return false;
+
+        allocator.Alloc(outCpu, outGpu);
+        return true;
+    }
+
+    // WULUQIONG: devolve um descritor alocado por AllocSrvDescriptor
+    void Renderer::FreeSrvDescriptor(D3D12_CPU_DESCRIPTOR_HANDLE cpu, D3D12_GPU_DESCRIPTOR_HANDLE gpu)
+    {
+        if (GetInstance().m_SrvHeap)
+            GetInstance().m_SrvAllocator.Free(cpu, gpu);
     }
 
     void Renderer::SrvHeapAllocator::Init(ID3D12Device* device, ID3D12DescriptorHeap* srvHeap)

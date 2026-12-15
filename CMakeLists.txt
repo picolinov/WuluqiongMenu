@@ -56,6 +56,9 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     dwmapi
     gdi32
     libluajit
+
+    # WULUQIONG: WIC, para decodificar PNG/JPG/GIF (src/wuluqiong/media)
+    windowscodecs
 )
 
 target_compile_options(${PROJECT_NAME} PRIVATE

@@ -48,6 +48,20 @@ namespace YimMenu
 
         static void WndProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam);
 
+        // WULUQIONG: acesso mínimo para as texturas de src/wuluqiong/media (dispositivo, fila e descritores SRV)
+        static ID3D12Device* GetDevice()
+        {
+            return GetInstance().m_Device.Get();
+        }
+
+        static ID3D12CommandQueue* GetCommandQueue()
+        {
+            return GetInstance().m_Queue.Get();
+        }
+
+        static bool AllocSrvDescriptor(D3D12_CPU_DESCRIPTOR_HANDLE* outCpu, D3D12_GPU_DESCRIPTOR_HANDLE* outGpu);
+        static void FreeSrvDescriptor(D3D12_CPU_DESCRIPTOR_HANDLE cpu, D3D12_GPU_DESCRIPTOR_HANDLE gpu);
+
     private:
         template <typename T>
         using ComPtr = Microsoft::WRL::ComPtr<T>;
