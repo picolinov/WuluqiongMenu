@@ -63,7 +63,8 @@ namespace YimMenu::Wuluqiong
 			if (!s.Png)
 				LoadAll();
 
-			ImGui::TextDisabled("Arquivos em %%APPDATA%%\\YimMenuV2\\teste\\");
+			auto folder = FileMgr::GetProjectFolder("./teste").Path().u8string();
+			ImGui::TextDisabled("Arquivos em %s", reinterpret_cast<const char*>(folder.c_str()));
 			if (ImGui::Button("Recarregar"))
 				LoadAll();
 			ImGui::SameLine();

@@ -1,5 +1,7 @@
 # Wuluqiong — regras do projeto
 
+**PRIORIDADE MÁXIMA: nenhuma funcionalidade do YimMenuV2 pode parar de funcionar ou mudar de comportamento. O Wuluqiong só muda aparência, idioma e organização e acrescenta funções. Nunca remova comandos, nunca renomeie nomes internos de comandos, submenus ou categorias (scripts Lua e teclas de atalho dependem deles) e, na dúvida, pergunte antes de alterar código original.**
+
 ## Projeto
 - Fork pessoal do YimMenuV2 (menu ImGui em C++23 para GTA V Enhanced, DirectX 12) chamado **Wuluqiong**.
 - Manter o código original o mais intacto possível. Código novo vai em `src/wuluqiong/`.
@@ -19,7 +21,7 @@
 - Os layouts originais (Classic, Modern, Modern Vertical, Modular) devem continuar funcionando.
 
 ## Arquivos do usuário
-- Ficam em `%APPDATA%\YimMenuV2\`. Não renomear essa pasta: os scripts Lua dependem dela.
+- Arquivos do usuário ficam em `%APPDATA%\Wuluqiong\` (constante `AppDataFolder` em `src/wuluqiong/Branding.hpp`); nunca escrever caminho fixo.
 
 ## Fluxo de trabalho
 - Uma tarefa por vez: faça só o que o bloco pede.

@@ -12,6 +12,7 @@
 #include "submenus/Debug.hpp"
 #include "submenus/World.hpp"
 #include "Onboarding.hpp"
+#include "core/filemgr/FileMgr.hpp" // WULUQIONG: imgui.ini na pasta do FileMgr
 
 namespace YimMenu
 {
@@ -83,7 +84,7 @@ namespace YimMenu
 	void Menu::SetupFonts()
 	{
 		auto& IO = ImGui::GetIO();
-		auto file_path = std::filesystem::path(std::getenv("appdata")) / "YimMenuV2" / "imgui.ini";
+		auto file_path = FileMgr::GetProjectFile("./imgui.ini").Path(); // WULUQIONG: pasta própria via FileMgr
 		static auto path = file_path.string();
 		IO.IniFilename = path.c_str();
 		IO.LogFilename = NULL;

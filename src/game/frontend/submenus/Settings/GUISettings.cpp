@@ -4,6 +4,7 @@
 #include "core/commands/FloatCommand.hpp"
 #include "core/frontend/manager/styles/Themes.hpp"
 #include <regex>
+#include "wuluqiong/AppData.hpp" // WULUQIONG: pasta própria em %APPDATA%
 
 namespace YimMenu
 {
@@ -12,14 +13,8 @@ namespace YimMenu
 	static std::unordered_map<std::string, std::unique_ptr<FloatCommand>> g_FloatCommands; // Global map for all FloatCommands
 	static bool g_ColorInit = false, g_RoundingInit = false;
 
-	static const std::string kSettingsFile = [] {
-		char* path = nullptr;
-		size_t len = 0;
-		_dupenv_s(&path, &len, "APPDATA");
-		std::string full = std::string(path ? path : "") + "\\YimMenuV2\\themes.json";
-		free(path);
-		return full;
-	}();
+	// WULUQIONG: pasta própria (AppDataFolder); inicializado antes do FileMgr, por isso não usa ele
+	static const std::string kSettingsFile = (Wuluqiong::GetAppDataRoot() / "themes.json").string();
 
 	static std::string PrettyPrintLabel(const std::string& raw)
 	{

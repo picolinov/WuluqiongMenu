@@ -27,15 +27,22 @@
 #include "game/features/self/OpenGunLocker.hpp"
 #include "game/features/recovery/DailyActivities.hpp"
 #include "wuluqiong/Branding.hpp" // WULUQIONG: nome do menu na notificação de carregamento
+#include "wuluqiong/AppData.hpp" // WULUQIONG: pasta própria em %APPDATA% e migração
 
 namespace YimMenu
 {
 	DWORD Main(void*)
 	{
-		const auto documents = std::filesystem::path(std::getenv("appdata")) / "YimMenuV2";
+		// WULUQIONG: pasta própria (%APPDATA%\Wuluqiong); na primeira execução copia a do YimMenuV2
+		const auto migration = Wuluqiong::MigrateLegacyAppData();
+		const auto documents = Wuluqiong::GetAppDataRoot();
 		FileMgr::Init(documents);
 
 		LogHelper::Init("YimMenuV2", FileMgr::GetProjectFile("./cout.log"));
+
+		// WULUQIONG: resultado da migração da pasta antiga
+		if (migration.Migrated)
+			LOGF(INFO, "Pasta do YimMenuV2 copiada para a do Wuluqiong: {} arquivo(s) copiado(s), {} falha(s).", migration.CopiedFiles, migration.FailedFiles);
 
 		LOGF(INFO, "Welcome to YimMenuV2! Build date: {} at {}", __DATE__, __TIME__);
 

@@ -3,6 +3,6 @@
 
 namespace YimMenu::Wuluqiong
 {
-	// TEMPORÁRIO (bloco 4): testa o carregamento de teste.png e teste.gif de %APPDATA%\YimMenuV2\teste
+	// TEMPORÁRIO (bloco 4): testa o carregamento de teste.png e teste.gif da pasta teste (FileMgr)
 	std::shared_ptr<Category> BuildMediaTestCategory();
 }
