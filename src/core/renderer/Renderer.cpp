@@ -3,6 +3,7 @@
 #include "core/frontend/manager/styles/Themes.hpp"
 #include "game/frontend/Menu.hpp"
 #include "wuluqiong/media/Texture.hpp" // WULUQIONG: texturas de imagens/GIFs
+#include "wuluqiong/theme/FontManager.hpp" // WULUQIONG: troca de fonte do tema
 #include <backends/imgui_impl_dx12.h>
 #include <backends/imgui_impl_win32.h>
 #include <imgui.h>
@@ -162,6 +163,8 @@ namespace YimMenu
 
         if (!m_BackBuffers[index])
             return;
+
+        Wuluqiong::FontManager::ProcessPending(); // WULUQIONG: troca de fonte do tema, fora do frame (antes do NewFrame); liga m_FontsUpdated
 
         if (m_FontsUpdated)
         {

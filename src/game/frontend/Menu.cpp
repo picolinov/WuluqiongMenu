@@ -14,6 +14,7 @@
 #include "Onboarding.hpp"
 #include "core/filemgr/FileMgr.hpp" // WULUQIONG: imgui.ini na pasta do FileMgr
 #include "wuluqiong/layout/TitleFont.hpp" // WULUQIONG: fonte negrita do título do cabeçalho
+#include "wuluqiong/theme/FontManager.hpp" // WULUQIONG: fonte principal escolhida no tema
 
 namespace YimMenu
 {
@@ -67,7 +68,9 @@ namespace YimMenu
 		ImFontConfig FontCfg{};
 		FontCfg.FontDataOwnedByAtlas = false;
 
-		auto font = io.Fonts->AddFontFromMemoryTTF(const_cast<std::uint8_t*>(Fonts::MainFont), sizeof(Fonts::MainFont), size, &FontCfg, io.Fonts->GetGlyphRangesDefault());
+		auto font = Wuluqiong::FontManager::AddMainFont(io, size); // WULUQIONG: fonte do tema como principal (nullptr = embutida)
+		if (!font)
+			font = io.Fonts->AddFontFromMemoryTTF(const_cast<std::uint8_t*>(Fonts::MainFont), sizeof(Fonts::MainFont), size, &FontCfg, io.Fonts->GetGlyphRangesDefault());
 
 		// just use Arial for Cyrillic
 

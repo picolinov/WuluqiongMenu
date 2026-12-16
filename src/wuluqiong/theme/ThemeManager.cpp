@@ -2,6 +2,7 @@
 #include "core/filemgr/FileMgr.hpp"
 #include "core/frontend/Notifications.hpp"
 #include "wuluqiong/media/Backgrounds.hpp"
+#include "wuluqiong/theme/FontManager.hpp"
 #include <algorithm>
 #include <set>
 #include <shellapi.h>
@@ -137,6 +138,7 @@ namespace YimMenu::Wuluqiong::ThemeManager
 	{
 		// Fundos padrão na primeira execução, antes de o tema apontar para eles
 		Backgrounds::Init();
+		FontManager::GetFolder(); // cria %APPDATA%\Wuluqiong\fontes
 
 		auto file = ThemesFolder() / FromUtf8(std::string(CurrentFileName) + ".json");
 		if (auto theme = ReadThemeFile(file))
@@ -156,6 +158,7 @@ namespace YimMenu::Wuluqiong::ThemeManager
 	{
 		g_Current = theme;
 		ApplyToImGui(g_Current, salvar);
+		FontManager::OnThemeChanged(g_Current); // troca de fonte fica pendente até o próximo frame
 
 		if (salvar)
 			WriteThemeFile(ThemesFolder() / FromUtf8(std::string(CurrentFileName) + ".json"), g_Current);

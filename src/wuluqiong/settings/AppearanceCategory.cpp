@@ -1,6 +1,7 @@
 #include "AppearanceCategory.hpp"
 #include "core/frontend/manager/UIManager.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "wuluqiong/theme/FontManager.hpp"
 #include "wuluqiong/theme/ThemeManager.hpp"
 
 namespace YimMenu::Wuluqiong
@@ -227,6 +228,47 @@ namespace YimMenu::Wuluqiong
 			}
 		}
 
+		bool SecondaryButton(const char* label, ImVec2 size);
+
+		// Título com no máximo TituloMaxCaracteres caracteres (corta o que passar, contando UTF-8)
+		int LimitTitleCallback(ImGuiInputTextCallbackData* data)
+		{
+			if (data->EventFlag == ImGuiInputTextFlags_CallbackEdit)
+			{
+				const auto limited = LimitarTitulo(std::string_view(data->Buf, static_cast<size_t>(data->BufTextLen)));
+				const int keep = static_cast<int>(limited.size());
+				if (keep < data->BufTextLen)
+					data->DeleteChars(keep, data->BufTextLen - keep);
+			}
+			return 0;
+		}
+
+		void DrawFontSettings(Theme& theme)
+		{
+			ImGui::TextUnformatted("Fonte");
+			ImGui::SetNextItemWidth(-FLT_MIN);
+			const std::string preview = FontManager::LabelOf(theme.Fonte);
+			if (ImGui::BeginCombo("##fonte", preview.c_str()))
+			{
+				// Relê a pasta fontes sempre que o combo abre
+				if (ImGui::IsWindowAppearing())
+					FontManager::Refresh();
+				for (const auto& option : FontManager::List())
+				{
+					if (ImGui::Selectable(option.Rotulo.c_str(), option.Valor == theme.Fonte) && option.Valor != theme.Fonte)
+					{
+						theme.Fonte = option.Valor;
+						ApplyLive(theme); // a fonte é refeita no começo do próximo frame
+					}
+				}
+				ImGui::EndCombo();
+			}
+			if (SecondaryButton("Abrir pasta de fontes", ImVec2(-FLT_MIN, 0.0f)))
+				FontManager::OpenFolder();
+			if (ImGui::IsItemHovered())
+				ImGui::SetTooltip("Coloque arquivos .ttf ou .otf na pasta e abra o combo de novo.");
+		}
+
 		void DrawWindowSettings()
 		{
 			Theme theme = ThemeManager::Current();
@@ -243,6 +285,11 @@ namespace YimMenu::Wuluqiong
 			ImGui::TextUnformatted("Arredondamento");
 			ImGui::SetNextItemWidth(-FLT_MIN);
 			if (ImGui::SliderFloat("##arredondamento", &theme.Arredondamento, 0.0f, 12.0f, "%.0f px"))
+				ApplyLive(theme);
+
+			ImGui::TextUnformatted("Escala da fonte");
+			ImGui::SetNextItemWidth(-FLT_MIN);
+			if (ImGui::SliderFloat("##escalafonte", &theme.EscalaFonte, EscalaFonteMin, EscalaFonteMax, "%.2f"))
 				ApplyLive(theme);
 
 			// Tamanho fixo da janela do layout Wuluqiong (multiplicado pela escala da tela)
@@ -268,16 +315,16 @@ namespace YimMenu::Wuluqiong
 			}
 
 			// Título do cabeçalho
-			static char titleBuffer[64]{};
+			static char titleBuffer[TituloMaxCaracteres * 4 + 1]{}; // até 4 bytes por caractere UTF-8
 			static bool editingTitle = false;
 			// Fora da edição, o campo acompanha o tema (ex.: trocou de preset)
 			if (!editingTitle && std::string_view(titleBuffer) != theme.Titulo)
-				std::snprintf(titleBuffer, sizeof(titleBuffer), "%s", theme.Titulo.c_str());
+				std::snprintf(titleBuffer, sizeof(titleBuffer), "%s", LimitarTitulo(theme.Titulo).c_str());
 			ImGui::TextUnformatted("Título do cabeçalho");
 			ImGui::SetNextItemWidth(-FLT_MIN);
-			if (ImGui::InputText("##titulo", titleBuffer, sizeof(titleBuffer)))
+			if (ImGui::InputText("##titulo", titleBuffer, sizeof(titleBuffer), ImGuiInputTextFlags_CallbackEdit, LimitTitleCallback))
 			{
-				theme.Titulo = titleBuffer;
+				theme.Titulo = LimitarTitulo(titleBuffer);
 				ApplyLive(theme);
 			}
 			editingTitle = ImGui::IsItemActive();
@@ -290,6 +337,11 @@ namespace YimMenu::Wuluqiong
 			if (ImGui::Checkbox("Título em negrito", &theme.TituloNegrito))
 				ApplyLive(theme);
 			if (ImGui::Checkbox("Título em itálico", &theme.TituloItalico))
+				ApplyLive(theme);
+
+			DrawFontSettings(theme);
+
+			if (ImGui::Checkbox("Barra lateral com nomes", &theme.BarraExpandida))
 				ApplyLive(theme);
 		}
 

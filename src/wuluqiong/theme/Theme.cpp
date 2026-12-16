@@ -1,6 +1,7 @@
 #include "Theme.hpp"
 #include "game/frontend/submenus/Settings/GUISettings.hpp"
 #include "wuluqiong/Branding.hpp"
+#include <imgui_internal.h>
 #include <algorithm>
 #include <charconv>
 #include <format>
@@ -101,6 +102,24 @@ namespace YimMenu::Wuluqiong
 		return Darken(Destaque, 0.77f);
 	}
 
+	std::string LimitarTitulo(std::string_view titulo)
+	{
+		// Conta caracteres (UTF-8), não bytes; nunca corta um caractere no meio
+		const char* it = titulo.data();
+		const char* end = titulo.data() + titulo.size();
+		size_t count = 0;
+		while (it < end && count < TituloMaxCaracteres)
+		{
+			unsigned int codepoint = 0;
+			int bytes = ImTextCharFromUtf8(&codepoint, it, end);
+			if (bytes <= 0)
+				break;
+			it += bytes;
+			++count;
+		}
+		return std::string(titulo.data(), static_cast<size_t>(it - titulo.data()));
+	}
+
 	std::string ColorToHex(const ImVec4& color)
 	{
 		auto channel = [](float v) {
@@ -145,6 +164,9 @@ namespace YimMenu::Wuluqiong
 		json["tituloItalico"] = TituloItalico;
 		json["tamanhoTitulo"] = TamanhoTitulo;
 		json["tituloNegrito"] = TituloNegrito;
+		json["fonte"] = Fonte;
+		json["escalaFonte"] = EscalaFonte;
+		json["barraExpandida"] = BarraExpandida;
 		json["fundo"] = Fundo;
 		json["mostrarFundo"] = MostrarFundo;
 		json["opacidadeFundo"] = OpacidadeFundo;
@@ -194,6 +216,9 @@ namespace YimMenu::Wuluqiong
 		ReadValue(json, "tituloItalico", t.TituloItalico);
 		ReadValue(json, "tamanhoTitulo", t.TamanhoTitulo);
 		ReadValue(json, "tituloNegrito", t.TituloNegrito);
+		ReadValue(json, "fonte", t.Fonte);
+		ReadValue(json, "escalaFonte", t.EscalaFonte);
+		ReadValue(json, "barraExpandida", t.BarraExpandida);
 		ReadValue(json, "fundo", t.Fundo);
 		ReadValue(json, "mostrarFundo", t.MostrarFundo);
 		ReadValue(json, "opacidadeFundo", t.OpacidadeFundo);
@@ -232,6 +257,8 @@ namespace YimMenu::Wuluqiong
 		t.OpacidadePaineis = std::clamp(t.OpacidadePaineis, 0.0f, 1.0f);
 		t.Arredondamento = std::clamp(t.Arredondamento, 0.0f, 20.0f);
 		t.TamanhoTitulo = std::clamp(t.TamanhoTitulo, 18.0f, 40.0f);
+		t.EscalaFonte = std::clamp(t.EscalaFonte, EscalaFonteMin, EscalaFonteMax);
+		t.Titulo = LimitarTitulo(t.Titulo);
 		t.OpacidadeFundo = std::clamp(t.OpacidadeFundo, 0.0f, 1.0f);
 		t.Escurecer = std::clamp(t.Escurecer, 0.0f, 1.0f);
 		return t;
@@ -335,6 +362,9 @@ namespace YimMenu::Wuluqiong
 
 		// Arredondamento
 		style.WindowRounding = style.ChildRounding = style.FrameRounding = style.GrabRounding = style.PopupRounding = style.TabRounding = theme.Arredondamento;
+
+		// Escala da fonte (a fonte em si é refeita pelo FontManager, fora do frame)
+		ImGui::GetIO().FontGlobalScale = theme.EscalaFonte;
 
 		// Sem isso o SyncColorCommandsToStyle desfaria o tema no próximo frame
 		CopyStyleToColorCommands(salvar);

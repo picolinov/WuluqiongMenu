@@ -28,7 +28,9 @@ namespace YimMenu
 		constexpr float HeaderIconSize = 18.0f;
 		constexpr float HeaderIconGap = 14.0f;
 		constexpr float HeaderIconMargin = 12.0f;
-		constexpr float SidebarWidth = 52.0f;
+		constexpr float SidebarWidth = 52.0f;          // também a largura da coluna dos ícones
+		constexpr float SidebarExpandedWidth = 170.0f; // barra com o nome do submenu (Theme::BarraExpandida)
+		constexpr float SidebarNamePadding = 10.0f;
 		constexpr float SidebarButtonHeight = 40.0f;
 		constexpr float SidebarButtonGap = 2.0f;
 		constexpr float SidebarTopGap = 6.0f;
@@ -48,6 +50,7 @@ namespace YimMenu
 		constexpr float ActiveBgAlpha = 0.08f;
 		constexpr float SidebarBorderAlpha = 0.06f;
 		constexpr float FallbackItemHeight = 120.0f;
+		constexpr float SidebarAnimRate = 18.0f; // animação da largura da barra (~0,15 s)
 
 		constexpr const char* IconSearch = "\xef\x80\x82"; // magnifying-glass
 		constexpr const char* IconStar = "\xef\x80\x85";   // star
@@ -85,7 +88,7 @@ namespace YimMenu
 
 			m.TitleSize = m(theme.TamanhoTitulo);
 			m.HeaderHeight = m(theme.TamanhoTitulo + HeaderTitlePadding);
-			m.SidebarWidth = m(SidebarWidth); // o bloco 6 (barra expandida) muda esta largura
+			m.SidebarWidth = m(theme.BarraExpandida ? SidebarExpandedWidth : SidebarWidth); // largura final (sem animação)
 			return m;
 		}
 
@@ -210,6 +213,11 @@ namespace YimMenu
 			draw->AddLine(ImVec2(max.x - 1.0f, min.y), ImVec2(max.x - 1.0f, max.y), ToU32(theme.Icones, SidebarBorderAlpha));
 
 			const float width = max.x - min.x;
+			const float iconColumn = std::min(width, m(SidebarWidth));
+			// Nome do submenu à direita do ícone, quando a barra está (ou vai ficando) larga
+			const float nameLeft = min.x + iconColumn;
+			const float nameRight = max.x - m(SidebarNamePadding);
+			const bool showNames = nameRight - nameLeft > m(SidebarNamePadding);
 			const float buttonHeight = m(SidebarButtonHeight);
 			const float iconSize = m(SidebarIconSize);
 			const auto& submenus = UIManager::GetSubmenus();
@@ -230,7 +238,13 @@ namespace YimMenu
 					UIManager::SetShowContentWindow(true);
 				}
 				bool hovered = ImGui::IsItemHovered();
-				if (hovered)
+
+				// Nome ao lado do ícone (barra expandida); sem espaço para ele, o nome vai para o tooltip
+				ImFont* nameFont = ImGui::GetFont();
+				const float nameSize = ImGui::GetFontSize();
+				const float nameWidth = nameFont->CalcTextSizeA(nameSize, FLT_MAX, 0.0f, submenu->m_Name.c_str()).x;
+				const bool nameFits = showNames && nameLeft + nameWidth <= nameRight;
+				if (hovered && !nameFits)
 					ImGui::SetTooltip("%s", submenu->m_Name.c_str());
 
 				bool isActive = submenu == active;
@@ -245,7 +259,7 @@ namespace YimMenu
 				if (!submenu->m_Icon.empty() && Menu::Font::g_AwesomeFont)
 				{
 					ImVec2 size = Menu::Font::g_AwesomeFont->CalcTextSizeA(iconSize, FLT_MAX, 0.0f, submenu->m_Icon.c_str());
-					ImVec2 iconPos(pos.x + (width - size.x) * 0.5f, pos.y + (buttonHeight - size.y) * 0.5f);
+					ImVec2 iconPos(pos.x + (iconColumn - size.x) * 0.5f, pos.y + (buttonHeight - size.y) * 0.5f);
 					draw->AddText(Menu::Font::g_AwesomeFont, iconSize, iconPos, iconColor, submenu->m_Icon.c_str());
 				}
 				else
@@ -254,8 +268,16 @@ namespace YimMenu
 					std::string letter = submenu->m_Name.empty() ? "?" : ToUpperAscii(submenu->m_Name.substr(0, 1));
 					ImFont* font = ImGui::GetFont();
 					ImVec2 size = font->CalcTextSizeA(iconSize, FLT_MAX, 0.0f, letter.c_str());
-					ImVec2 letterPos(pos.x + (width - size.x) * 0.5f, pos.y + (buttonHeight - size.y) * 0.5f);
+					ImVec2 letterPos(pos.x + (iconColumn - size.x) * 0.5f, pos.y + (buttonHeight - size.y) * 0.5f);
 					draw->AddText(font, iconSize, letterPos, iconColor, letter.c_str());
+				}
+
+				if (showNames)
+				{
+					// Cortado na borda enquanto a barra anima
+					draw->PushClipRect(ImVec2(nameLeft, pos.y), ImVec2(nameRight, btnMax.y), true);
+					draw->AddText(nameFont, nameSize, ImVec2(nameLeft, pos.y + (buttonHeight - nameSize) * 0.5f), iconColor, submenu->m_Name.c_str());
+					draw->PopClipRect();
 				}
 
 				ImGui::PopID();
@@ -432,7 +454,13 @@ namespace YimMenu
 			const ImVec2 winPos = ImGui::GetWindowPos();
 			const ImVec2 winSize = ImGui::GetWindowSize();
 			const ImVec2 winMax(winPos.x + winSize.x, winPos.y + winSize.y);
-			const float contentLeft = winPos.x + m.SidebarWidth;
+			// Largura da barra de ícones com animação curta ao ligar/desligar os nomes
+			static float sidebarWidth = -1.0f;
+			if (sidebarWidth < 0.0f || std::abs(m.SidebarWidth - sidebarWidth) < 0.5f)
+				sidebarWidth = m.SidebarWidth;
+			else
+				sidebarWidth += (m.SidebarWidth - sidebarWidth) * std::min(1.0f, io.DeltaTime * SidebarAnimRate);
+			const float contentLeft = winPos.x + std::round(sidebarWidth);
 
 			// Fundo só à direita da barra de ícones, do topo ao rodapé (cabeçalho + conteúdo)
 			Wuluqiong::Backgrounds::DrawBackground(ImVec2(contentLeft, winPos.y), winMax);
