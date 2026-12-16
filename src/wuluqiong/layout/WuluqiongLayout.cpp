@@ -7,6 +7,7 @@
 #include "wuluqiong/layout/LayoutState.hpp"
 #include "wuluqiong/layout/TitleFont.hpp"
 #include "wuluqiong/media/Backgrounds.hpp"
+#include "wuluqiong/submenus/Home.hpp"
 #include "wuluqiong/theme/ThemeManager.hpp"
 #include <imgui_internal.h>
 
@@ -194,10 +195,8 @@ namespace YimMenu
 
 			float iconY = headerMin.y + (height - m(HeaderLine) - iconSize) * 0.5f;
 			float x = headerMax.x - m(HeaderIconMargin) - iconSize;
-			if (HeaderIcon("##favoritos", IconStar, "Início", ImVec2(x, iconY), iconSize, theme))
-			{
-				// TODO bloco 10: abrir a página Início
-			}
+			if (HeaderIcon("##favoritos", IconStar, TrC("Home"), ImVec2(x, iconY), iconSize, theme))
+				Wuluqiong::OpenHomePage();
 			x -= iconSize + m(HeaderIconGap);
 			if (HeaderIcon("##busca", IconSearch, "Buscar", ImVec2(x, iconY), iconSize, theme))
 			{

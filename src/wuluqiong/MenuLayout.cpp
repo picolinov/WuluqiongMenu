@@ -4,6 +4,7 @@
 #include "core/frontend/manager/UIManager.hpp"
 #include "core/renderer/Renderer.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "wuluqiong/submenus/Home.hpp"
 
 namespace YimMenu::Features
 {
@@ -156,13 +157,13 @@ namespace YimMenu::Wuluqiong
 		if (auto settings = FindSubmenu("Settings"))
 			ReorganizeSettings(*settings);
 
-		UIManager::SetSubmenuOrder({"Self", "Weapons", "Outfits", "Vehicle", "Teleport", "World", "Network", "Players", "Recovery", "Lua Scripts", "Settings", "Debug"});
+		UIManager::AddSubmenu(std::make_shared<Home>());
+		UIManager::SetSubmenuOrder({"Home", "Self", "Weapons", "Outfits", "Vehicle", "Teleport", "World", "Network", "Players", "Recovery", "Lua Scripts", "Settings", "Debug"});
 
 		g_DebugSubmenu = FindSubmenu("Debug");
 		SyncDebugSubmenu();
 		Renderer::AddRendererCallback(SyncDebugSubmenu, DebugSyncPriority);
 
-		if (auto self = FindSubmenu("Self"))
-			UIManager::SetActiveSubmenu(self);
+		OpenHomePage();
 	}
 }
