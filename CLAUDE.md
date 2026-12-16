@@ -30,3 +30,9 @@
 - Sempre termine compilando com `.\build.ps1` e corrigindo os erros até compilar.
   - `.\build.ps1 -Limpar` apaga `build\` e reconfigura do zero.
   - A DLL final fica em `saida\Wuluqiong.dll`.
+
+## Atualizando do original
+- `.\tools\atualizar-do-original.ps1` traz as novidades do YimMenuV2 (`upstream/enhanced`): exige que não haja mudanças pendentes, faz `git fetch upstream`, mostra os commits novos e roda `git merge upstream/enhanced`. Sem conflito, compila com `.\build.ps1` e roda `tools\extract_strings.ps1`, listando os textos novos que ainda não estão no `translations/pt_BR.json`.
+- Com conflito, o script para no meio do merge e lista os arquivos. O pedido ao Claude Code é: "resolva os conflitos mantendo as mudanças // WULUQIONG e as atualizações do original".
+- Regra para resolver conflitos: as duas coisas ficam. Aplique a mudança do original e, por cima dela, refaça a mudança `// WULUQIONG` (mínima e com o comentário). Nunca descarte uma atualização do original para manter código antigo, nem apague uma mudança `// WULUQIONG` sem perguntar. Se o original renomeou, moveu ou removeu o que a mudança Wuluqiong usava, pergunte antes de decidir.
+- Depois de resolver: compilar com `.\build.ps1`, traduzir os textos novos no `pt_BR.json` e deixar o commit do merge para o usuário.

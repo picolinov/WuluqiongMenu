@@ -1,0 +1,117 @@
+name: Wuluqiong Release
+
+# Publica uma versão do Wuluqiong: compila a DLL e cria um GitHub Release com ela.
+# Dispara ao enviar uma tag v* (ex.: git tag v1.0.0 && git push origin v1.0.0)
+# ou manualmente pela aba Actions, informando a tag.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag da versão (ex.: v1.0.0). Se ainda não existir, é criada no commit escolhido.'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wuluqiong-release-${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-2022
+    name: Compilar e publicar
+    env:
+      TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Histórico e tags completos, para montar a lista de mudanças desde a tag anterior
+          fetch-depth: 0
+
+      - name: Conferir a tag
+        shell: pwsh
+        run: |
+          if ($env:TAG -notmatch '^v[0-9A-Za-z._-]+$') { throw "Tag inválida: '$env:TAG' (use algo como v1.0.0)." }
+          # Disparo manual com uma tag que já existe: compila exatamente essa tag
+          git rev-parse -q --verify "refs/tags/$env:TAG" | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            git checkout --quiet "refs/tags/$env:TAG"
+            "TAG_EXISTS=true" >> $env:GITHUB_ENV
+          } else {
+            "TAG_EXISTS=false" >> $env:GITHUB_ENV
+          }
+          "TARGET_SHA=$(git rev-parse HEAD)" >> $env:GITHUB_ENV
+          exit 0
+
+      - name: Check CMake version
+        run: cmake --version
+
+      - name: Setup MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: amd64
+
+      # Garante que a tradução embutida corresponde ao translations/pt_BR.json da tag
+      - name: Embutir as traduções
+        shell: pwsh
+        run: ./tools/embed_translations.ps1
+
+      - name: Generate CMake project
+        run: cmake -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=RelWithDebInfo -S . -B build -G Ninja
+
+      - name: Build 64bit RelWithDebInfo DLL
+        run: cmake --build ./build --config RelWithDebInfo --target YimMenuV2 --
+
+      - name: Check if DLL got built
+        run: if (-Not (Test-Path -path "build/YimMenuV2.dll")) {throw 1}
+
+      - name: Renomear a DLL para Wuluqiong-<tag>.dll
+        shell: pwsh
+        working-directory: build/
+        run: Rename-Item YimMenuV2.dll "Wuluqiong-$env:TAG.dll"
+
+      - name: Montar o texto da versão
+        shell: pwsh
+        run: |
+          # Tag anterior: a mais recente alcançável antes deste commit
+          $anterior = git describe --tags --abbrev=0 --match 'v*' "$env:TARGET_SHA^" 2>$null
+          if ($LASTEXITCODE -ne 0) { $anterior = $null }
+          $intervalo = if ($anterior) { "$anterior..$env:TARGET_SHA" } else { $env:TARGET_SHA }
+
+          # --first-parent: só os commits desta branch (um merge do original aparece como uma linha só)
+          $mudancas = git log --first-parent --pretty=format:'- %s' $intervalo
+          if (-not $mudancas) { $mudancas = @('- Sem mudanças registradas.') }
+
+          $repo = "${{ github.server_url }}/${{ github.repository }}"
+          $desde = if ($anterior) { " desde a $anterior" } else { '' }
+          $comparar = if ($anterior) { "`nComparação completa: $repo/compare/$anterior...$env:TAG`n" } else { '' }
+
+          $texto = @(
+            "## O que mudou$desde"
+            ''
+            $mudancas
+            $comparar
+            '## Como instalar'
+            ''
+            "Baixe ``Wuluqiong-$env:TAG.dll`` abaixo e injete com o GTA V Enhanced aberto, na tela inicial. Veja o LEIA-ME.md do repositório para os detalhes."
+            ''
+            '## Licença e código-fonte'
+            ''
+            'O Wuluqiong é baseado no [YimMenuV2](https://github.com/YimMenu/YimMenuV2) e é distribuído sob a licença GPLv3, a mesma do original.'
+            "O código-fonte exato desta versão está em: $repo/tree/$env:TAG"
+          ) -join "`n"
+
+          Set-Content -Path release-notes.md -Value $texto -Encoding utf8
+
+      - name: Criar o GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $destino = if ($env:TAG_EXISTS -eq 'true') { '--verify-tag' } else { "--target=$env:TARGET_SHA" }
+          gh release create $env:TAG "build/Wuluqiong-$env:TAG.dll" --title "Wuluqiong $env:TAG" --notes-file release-notes.md $destino
