@@ -5,7 +5,6 @@
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
 #include "wuluqiong/layout/LayoutWidgets.hpp" // WULUQIONG: alinhamento no layout Wuluqiong
 #include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução de rótulos e opções
-#include "wuluqiong/Favorites.hpp" // WULUQIONG: estrela de favorito
 
 namespace YimMenu
 {
@@ -52,7 +51,7 @@ namespace YimMenu
 			m_ItemWidth = size.x + 40.0f;
 		}
 
-		auto fittedLabel = Wuluqiong::PrepareLabeledWidget(Wuluqiong::TrLabel(m_LabelOverride.value_or(m_Command->GetLabel())), m_ItemWidth.value(), Wuluqiong::Favorites::StarReserve()); // WULUQIONG: largura/rótulo no layout Wuluqiong; espaço para a estrela; rótulo traduzido, ID fixo
+		auto fittedLabel = Wuluqiong::PrepareLabeledWidget(Wuluqiong::TrLabel(m_LabelOverride.value_or(m_Command->GetLabel())), m_ItemWidth.value()); // WULUQIONG: largura/rótulo no layout Wuluqiong; rótulo traduzido, ID fixo
 		if (ImGui::BeginCombo(fittedLabel.c_str(), Wuluqiong::TrC(m_SelectedItem.value()))) // WULUQIONG: opção traduzida
 		{
 			for (auto& el : list)
@@ -71,7 +70,5 @@ namespace YimMenu
 			}
 			ImGui::EndCombo();
 		}
-
-		Wuluqiong::Favorites::DrawFavoriteStar(m_Command); // WULUQIONG: estrela de favorito
 	}
 }

@@ -5,7 +5,6 @@
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
 #include "wuluqiong/layout/LayoutWidgets.hpp" // WULUQIONG: alinhamento no layout Wuluqiong
 #include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução de rótulos e descrições
-#include "wuluqiong/Favorites.hpp" // WULUQIONG: estrela de favorito
 
 namespace YimMenu
 {
@@ -29,7 +28,7 @@ namespace YimMenu
 		Wuluqiong::BeginInlineLabeled();
 		if (ImGui::Toggle(Wuluqiong::WidgetLabel(label).c_str(), &enabled))
 			m_Command->SetState(enabled);
-		Wuluqiong::EndInlineLabeled(label, Wuluqiong::Favorites::StarReserve()); // WULUQIONG: espaço para a estrela de favorito
+		Wuluqiong::EndInlineLabeled(label);
 
 		// TODO: refactor this
 
@@ -56,7 +55,5 @@ namespace YimMenu
 
 			ImGui::EndPopup();
 		}
-
-		Wuluqiong::Favorites::DrawFavoriteStar(m_Command); // WULUQIONG: estrela de favorito
 	}
 }

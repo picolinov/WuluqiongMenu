@@ -110,7 +110,7 @@ namespace YimMenu::Wuluqiong
 		return truncated;
 	}
 
-	std::string PrepareLabeledWidget(std::string_view label, float originalWidth, float rightReserve)
+	std::string PrepareLabeledWidget(std::string_view label, float originalWidth)
 	{
 		if (!IsWuluqiongLayoutActive())
 		{
@@ -118,8 +118,8 @@ namespace YimMenu::Wuluqiong
 			return std::string(label);
 		}
 
-		DrawFittedLabel(label, ImGui::GetContentRegionAvail().x - rightReserve);
-		ImGui::SetNextItemWidth(rightReserve > 0.0f ? -rightReserve : -FLT_MIN);
+		DrawFittedLabel(label, ImGui::GetContentRegionAvail().x);
+		ImGui::SetNextItemWidth(-FLT_MIN);
 		return "##" + std::string(label);
 	}
 
@@ -137,13 +137,13 @@ namespace YimMenu::Wuluqiong
 		return "##" + std::string(label);
 	}
 
-	void EndInlineLabeled(std::string_view label, float rightReserve)
+	void EndInlineLabeled(std::string_view label)
 	{
 		if (!IsWuluqiongLayoutActive())
 			return;
 
 		ImGui::SameLine();
-		g_LastLabelTruncated = DrawFittedLabel(label, ImGui::GetContentRegionAvail().x - rightReserve);
+		g_LastLabelTruncated = DrawFittedLabel(label, ImGui::GetContentRegionAvail().x);
 		g_LastLabel = std::string(VisiblePart(label));
 		ImGui::EndGroup();
 	}

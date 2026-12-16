@@ -5,7 +5,6 @@
 #include "core/backend/FiberPool.hpp"
 #include "DrawHotkey.hpp"
 #include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução de rótulos e descrições
-#include "wuluqiong/Favorites.hpp" // WULUQIONG: estrela de favorito
 
 namespace YimMenu
 {
@@ -65,7 +64,5 @@ namespace YimMenu
 
 			ImGui::EndPopup();
 		}
-
-		Wuluqiong::Favorites::DrawFavoriteStar(m_Command, false); // WULUQIONG: estrela de favorito, logo depois do botão
 	}
 }
