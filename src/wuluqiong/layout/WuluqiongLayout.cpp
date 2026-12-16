@@ -3,6 +3,8 @@
 #include "core/frontend/manager/UIManager.hpp"
 #include "game/frontend/Menu.hpp"
 #include "game/frontend/submenus/Settings/GUISettings.hpp"
+#include "wuluqiong/layout/TitleFont.hpp"
+#include "wuluqiong/media/Backgrounds.hpp"
 #include "wuluqiong/theme/ThemeManager.hpp"
 #include <imgui_internal.h>
 
@@ -15,9 +17,8 @@ namespace YimMenu
 		// Medidas do esboço
 		constexpr ImVec2 InitialSize{760.0f, 600.0f};
 		constexpr ImVec2 MinSize{520.0f, 360.0f};
-		constexpr float HeaderHeight = 44.0f;
+		constexpr float HeaderTitlePadding = 16.0f; // altura do cabeçalho = TamanhoTitulo + isto
 		constexpr float HeaderLine = 2.0f;
-		constexpr float TitleFontSize = 22.0f;
 		constexpr float TitleLetterSpacing = 2.0f;
 		constexpr float TitleShear = 0.2f; // inclinação do itálico simulado
 		constexpr float HeaderIconSize = 18.0f;
@@ -72,24 +73,34 @@ namespace YimMenu
 			return std::max(0.0f, x - pos.x - TitleLetterSpacing);
 		}
 
+		float HeaderHeight(const Theme& theme)
+		{
+			return theme.TamanhoTitulo + HeaderTitlePadding;
+		}
+
 		void DrawHeaderTitle(ImDrawList* draw, const Theme& theme, ImVec2 headerMin, ImVec2 headerMax)
 		{
-			ImFont* font = Menu::Font::g_ChildTitleFont ? Menu::Font::g_ChildTitleFont : ImGui::GetFont();
+			const float size = theme.TamanhoTitulo;
+			ImFont* bold = theme.TituloNegrito ? Wuluqiong::TitleFont::GetBold() : nullptr;
+			ImFont* font = bold ? bold : (Menu::Font::g_DefaultFont ? Menu::Font::g_DefaultFont : ImGui::GetFont());
+			// Sem a fonte negrita: simula o negrito desenhando duas vezes com 1 px de deslocamento
+			const bool fakeBold = theme.TituloNegrito && !bold;
+
 			std::string title = ToUpperAscii(theme.Titulo);
 			ImU32 color = ImGui::GetColorU32(theme.Texto);
 
-			float width = DrawSpacedText(draw, font, TitleFontSize, {}, color, title, true);
-			ImVec2 pos(headerMin.x + (headerMax.x - headerMin.x - width) * 0.5f, headerMin.y + (HeaderHeight - TitleFontSize) * 0.5f);
+			float width = DrawSpacedText(draw, font, size, {}, color, title, true) + (fakeBold ? 1.0f : 0.0f);
+			ImVec2 pos(headerMin.x + (headerMax.x - headerMin.x - width) * 0.5f, headerMin.y + (headerMax.y - headerMin.y - HeaderLine - size) * 0.5f);
 
 			int firstVertex = draw->VtxBuffer.Size;
-			// Negrito simulado: o mesmo texto deslocado 1 px
-			DrawSpacedText(draw, font, TitleFontSize, pos, color, title, false);
-			DrawSpacedText(draw, font, TitleFontSize, ImVec2(pos.x + 1.0f, pos.y), color, title, false);
+			DrawSpacedText(draw, font, size, pos, color, title, false);
+			if (fakeBold)
+				DrawSpacedText(draw, font, size, ImVec2(pos.x + 1.0f, pos.y), color, title, false);
 
 			if (theme.TituloItalico)
 			{
 				// Itálico simulado: cisalha os vértices do texto em relação à linha de base
-				float baseline = pos.y + TitleFontSize;
+				float baseline = pos.y + size;
 				for (int i = firstVertex; i < draw->VtxBuffer.Size; ++i)
 					draw->VtxBuffer[i].pos.x += (baseline - draw->VtxBuffer[i].pos.y) * TitleShear;
 			}
@@ -108,24 +119,24 @@ namespace YimMenu
 			return clicked;
 		}
 
-		void DrawHeader(const Theme& theme, ImVec2 winPos, float winWidth)
+		// Cabeçalho: da borda direita da barra de ícones até a borda direita da janela
+		void DrawHeader(const Theme& theme, ImVec2 headerMin, ImVec2 headerMax)
 		{
 			auto* draw = ImGui::GetWindowDrawList();
-			ImVec2 headerMin = winPos;
-			ImVec2 headerMax(winPos.x + winWidth, winPos.y + HeaderHeight);
+			const float height = headerMax.y - headerMin.y;
 
-			draw->AddRectFilled(headerMin, headerMax, ImGui::GetColorU32(ImGuiCol_WindowBg));
+			draw->AddRectFilled(headerMin, headerMax, ToU32(theme.Paineis, theme.OpacidadePaineis), ImGui::GetStyle().WindowRounding, ImDrawFlags_RoundCornersTopRight);
 
 			// Área de arrasto: o cabeçalho inteiro (os ícones à direita ficam por cima)
 			ImGui::SetCursorScreenPos(headerMin);
 			ImGui::SetNextItemAllowOverlap();
-			ImGui::InvisibleButton("##arrastar", ImVec2(winWidth, HeaderHeight));
+			ImGui::InvisibleButton("##arrastar", ImVec2(headerMax.x - headerMin.x, height));
 			if (ImGui::IsItemActive() && ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f))
 				ImGui::SetWindowPos(ImGui::GetWindowPos() + ImGui::GetIO().MouseDelta);
 
 			DrawHeaderTitle(draw, theme, headerMin, headerMax);
 
-			float iconY = headerMin.y + (HeaderHeight - HeaderIconSize) * 0.5f;
+			float iconY = headerMin.y + (height - HeaderLine - HeaderIconSize) * 0.5f;
 			float x = headerMax.x - 12.0f - HeaderIconSize;
 			if (HeaderIcon("##favoritos", IconStar, "Início", ImVec2(x, iconY), theme))
 			{
@@ -140,16 +151,17 @@ namespace YimMenu
 			draw->AddRectFilled(ImVec2(headerMin.x, headerMax.y - HeaderLine), headerMax, ImGui::GetColorU32(theme.Destaque));
 		}
 
-		void DrawSidebar(const Theme& theme, ImVec2 min, ImVec2 max)
+		// Barra de ícones em toda a altura da janela, sólida (sem transparência e sem o fundo por trás).
+		// Os botões começam na altura do conteúdo, abaixo do cabeçalho.
+		void DrawSidebar(const Theme& theme, ImVec2 min, ImVec2 max, float buttonsTop)
 		{
 			auto* draw = ImGui::GetWindowDrawList();
-			// Fundo sólido: sem transparência e sem a imagem de fundo por trás
-			draw->AddRectFilled(min, max, ToU32(theme.BarraLateral, 1.0f));
+			draw->AddRectFilled(min, max, ToU32(theme.BarraLateral, 1.0f), ImGui::GetStyle().WindowRounding, ImDrawFlags_RoundCornersLeft);
 			draw->AddLine(ImVec2(max.x - 1.0f, min.y), ImVec2(max.x - 1.0f, max.y), ToU32(theme.Icones, SidebarBorderAlpha));
 
 			const auto& submenus = UIManager::GetSubmenus();
 			auto active = UIManager::GetActiveSubmenu();
-			ImVec2 pos(min.x, min.y + 6.0f);
+			ImVec2 pos(min.x, buttonsTop + 6.0f);
 
 			for (size_t i = 0; i < submenus.size(); ++i)
 			{
@@ -332,32 +344,42 @@ namespace YimMenu
 
 		ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, 0.0f));
 		ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+		// O Menu.cpp original força um WindowBg cinza opaco; aqui vale a cor Painéis com a opacidade do tema
+		ImVec4 windowBg = theme.Paineis;
+		windowBg.w = theme.OpacidadePaineis;
+		ImGui::PushStyleColor(ImGuiCol_WindowBg, windowBg);
 		ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse | ImGuiWindowFlags_NoMove;
 		bool open = ImGui::Begin("##Wuluqiong", nullptr, flags);
+		ImGui::PopStyleColor();
 		ImGui::PopStyleVar(2);
 
 		if (open)
 		{
-			ImVec2 winPos = ImGui::GetWindowPos();
-			ImVec2 winSize = ImGui::GetWindowSize();
+			const ImVec2 winPos = ImGui::GetWindowPos();
+			const ImVec2 winSize = ImGui::GetWindowSize();
+			const ImVec2 winMax(winPos.x + winSize.x, winPos.y + winSize.y);
+			const float sidebarWidth = SidebarWidth; // o bloco 6 (barra expandida) muda esta largura
+			const float headerHeight = HeaderHeight(theme);
+			const float contentLeft = winPos.x + sidebarWidth;
 
-			DrawHeader(theme, winPos, winSize.x);
+			// Fundo só à direita da barra de ícones, do topo ao rodapé (cabeçalho + conteúdo)
+			Wuluqiong::Backgrounds::DrawBackground(ImVec2(contentLeft, winPos.y), winMax);
 
-			ImVec2 bodyMin(winPos.x, winPos.y + HeaderHeight);
-			ImVec2 bodyMax(winPos.x + winSize.x, winPos.y + winSize.y);
-			DrawSidebar(theme, bodyMin, ImVec2(bodyMin.x + SidebarWidth, bodyMax.y));
+			DrawHeader(theme, ImVec2(contentLeft, winPos.y), ImVec2(winMax.x, winPos.y + headerHeight));
+			DrawSidebar(theme, winPos, ImVec2(contentLeft, winMax.y), winPos.y + headerHeight);
 
+			const ImVec2 bodyMin(contentLeft, winPos.y + headerHeight);
 			auto submenu = UIManager::GetActiveSubmenu();
 			if (submenu)
 			{
-				ImGui::SetCursorScreenPos(ImVec2(bodyMin.x + SidebarWidth, bodyMin.y));
+				ImGui::SetCursorScreenPos(bodyMin);
 				ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(8.0f, 6.0f));
 				if (ImGui::BeginChild("##abas", ImVec2(0.0f, 0.0f), ImGuiChildFlags_AutoResizeY | ImGuiChildFlags_AlwaysUseWindowPadding, ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollbar))
 					DrawTabs(submenu, theme);
 				ImGui::EndChild();
 				ImGui::PopStyleVar();
 
-				ImGui::SetCursorScreenPos(ImVec2(bodyMin.x + SidebarWidth, ImGui::GetCursorScreenPos().y));
+				ImGui::SetCursorScreenPos(ImVec2(bodyMin.x, ImGui::GetCursorScreenPos().y));
 				ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(12.0f, 8.0f));
 				if (ImGui::BeginChild("##conteudo", ImVec2(0.0f, 0.0f), ImGuiChildFlags_AlwaysUseWindowPadding, ImGuiWindowFlags_NoBackground))
 				{

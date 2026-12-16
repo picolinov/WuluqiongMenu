@@ -4,6 +4,12 @@
 
 namespace YimMenu::Wuluqiong
 {
+	struct LoadOptions
+	{
+		int MaxWidth = 0;            // 0 = sem limite extra (além do limite de 1280 px por quadro)
+		bool FirstFrameOnly = false; // GIF: só o primeiro quadro (miniaturas)
+	};
+
 	// Imagem (PNG/JPG = 1 quadro) ou GIF animado, com todos os quadros num atlas em grade numa textura só.
 	// Todos os campos são escritos apenas na thread de renderização.
 	struct AnimatedImage
@@ -18,6 +24,7 @@ namespace YimMenu::Wuluqiong
 
 		bool Failed = false; // arquivo inexistente ou corrompido (Valid continua false)
 		std::filesystem::path Path;
+		LoadOptions Options;
 
 		AnimatedImage() = default;
 		AnimatedImage(const AnimatedImage&) = delete;
@@ -41,7 +48,7 @@ namespace YimMenu::Wuluqiong
 	namespace Textures
 	{
 		// Começa a carregar em segundo plano; a imagem fica Valid quando a textura for criada (próximo frame)
-		std::shared_ptr<AnimatedImage> Load(const std::filesystem::path& path);
+		std::shared_ptr<AnimatedImage> Load(const std::filesystem::path& path, LoadOptions options = {});
 
 		// Thread de renderização, uma vez por frame: cria as texturas que terminaram de decodificar
 		void ProcessUploads();

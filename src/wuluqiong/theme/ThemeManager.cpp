@@ -1,7 +1,9 @@
 #include "ThemeManager.hpp"
 #include "core/filemgr/FileMgr.hpp"
 #include "core/frontend/Notifications.hpp"
+#include "wuluqiong/media/Backgrounds.hpp"
 #include <algorithm>
+#include <set>
 #include <shellapi.h>
 
 namespace YimMenu::Wuluqiong::ThemeManager
@@ -33,7 +35,7 @@ namespace YimMenu::Wuluqiong::ThemeManager
 
 		fs::path BackgroundsFolder()
 		{
-			return FileMgr::GetProjectFolder("./fundos").Path();
+			return Backgrounds::GetFolder();
 		}
 
 		fs::path ExportFolder()
@@ -133,6 +135,9 @@ namespace YimMenu::Wuluqiong::ThemeManager
 
 	void Init()
 	{
+		// Fundos padrão na primeira execução, antes de o tema apontar para eles
+		Backgrounds::Init();
+
 		auto file = ThemesFolder() / FromUtf8(std::string(CurrentFileName) + ".json");
 		if (auto theme = ReadThemeFile(file))
 			g_Current = *theme;
@@ -269,9 +274,17 @@ namespace YimMenu::Wuluqiong::ThemeManager
 			return false;
 		}
 
+		// Imagem de fundo e as do mapa por aba
+		std::set<std::string> images;
 		if (!g_Current.Fundo.empty())
+			images.insert(g_Current.Fundo);
+		for (const auto& [aba, arquivo] : g_Current.FundosPorAba)
+			if (!arquivo.empty())
+				images.insert(arquivo);
+
+		for (const auto& image : images)
 		{
-			auto background = BackgroundsFolder() / FromUtf8(g_Current.Fundo);
+			auto background = BackgroundsFolder() / FromUtf8(image);
 			if (fs::exists(background, ec))
 				fs::copy_file(background, folder / background.filename(), fs::copy_options::overwrite_existing, ec);
 		}
@@ -328,6 +341,8 @@ namespace YimMenu::Wuluqiong::ThemeManager
 
 		for (const auto& image : images)
 			fs::copy_file(image, BackgroundsFolder() / image.filename(), fs::copy_options::overwrite_existing, ec);
+		if (!images.empty())
+			Backgrounds::Reload(); // as imagens novas aparecem na galeria
 
 		if (!WriteThemeFile(UserThemeFile(nome), *theme))
 		{
@@ -343,5 +358,10 @@ namespace YimMenu::Wuluqiong::ThemeManager
 	void OpenImportFolder()
 	{
 		OpenInExplorer(ImportFolder());
+	}
+
+	void OpenBackgroundsFolder()
+	{
+		OpenInExplorer(BackgroundsFolder());
 	}
 }

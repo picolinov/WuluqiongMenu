@@ -38,6 +38,7 @@ namespace YimMenu::Wuluqiong
 		{
 			std::weak_ptr<AnimatedImage> Target;
 			std::filesystem::path Path;
+			LoadOptions Options;
 		};
 
 		struct DeferredRelease
@@ -109,11 +110,13 @@ namespace YimMenu::Wuluqiong
 			int Rows = 1;
 		};
 
-		AtlasPlan PlanAtlas(int width, int height, int sourceFrames)
+		AtlasPlan PlanAtlas(int width, int height, int sourceFrames, int maxWidth)
 		{
 			AtlasPlan plan;
 			plan.Count = std::min(sourceFrames, MaxFrames);
 			float scale = std::min(1.0f, static_cast<float>(MaxFrameSide) / static_cast<float>(std::max(width, height)));
+			if (maxWidth > 0)
+				scale = std::min(scale, static_cast<float>(maxWidth) / static_cast<float>(width));
 
 			while (true)
 			{
@@ -166,7 +169,7 @@ namespace YimMenu::Wuluqiong
 			return converter;
 		}
 
-		Decoded DecodeStatic(IWICImagingFactory* factory, IWICBitmapDecoder* decoder)
+		Decoded DecodeStatic(IWICImagingFactory* factory, IWICBitmapDecoder* decoder, const LoadOptions& options)
 		{
 			Decoded out;
 			ComPtr<IWICBitmapFrameDecode> frame;
@@ -178,7 +181,7 @@ namespace YimMenu::Wuluqiong
 			if (!rgba || FAILED(rgba->GetSize(&width, &height)) || width == 0 || height == 0)
 				return out;
 
-			auto plan = PlanAtlas(static_cast<int>(width), static_cast<int>(height), 1);
+			auto plan = PlanAtlas(static_cast<int>(width), static_cast<int>(height), 1, options.MaxWidth);
 			out.AtlasWidth = plan.FrameWidth;
 			out.AtlasHeight = plan.FrameHeight;
 			out.Pixels.resize(static_cast<size_t>(out.AtlasWidth) * out.AtlasHeight * 4);
@@ -194,8 +197,11 @@ namespace YimMenu::Wuluqiong
 			return out;
 		}
 
-		Decoded DecodeGif(IWICImagingFactory* factory, IWICBitmapDecoder* decoder, UINT sourceFrames)
+		Decoded DecodeGif(IWICImagingFactory* factory, IWICBitmapDecoder* decoder, UINT sourceFrames, const LoadOptions& options)
 		{
+			if (options.FirstFrameOnly)
+				sourceFrames = 1;
+
 			Decoded out;
 
 			// Tamanho da "tela lógica" do GIF; sem ele, usa o primeiro quadro
@@ -210,7 +216,7 @@ namespace YimMenu::Wuluqiong
 					return out;
 			}
 
-			auto plan = PlanAtlas(static_cast<int>(canvasWidth), static_cast<int>(canvasHeight), static_cast<int>(sourceFrames));
+			auto plan = PlanAtlas(static_cast<int>(canvasWidth), static_cast<int>(canvasHeight), static_cast<int>(sourceFrames), options.MaxWidth);
 			out.AtlasWidth = plan.Cols * plan.FrameWidth;
 			out.AtlasHeight = plan.Rows * plan.FrameHeight;
 			out.Pixels.resize(static_cast<size_t>(out.AtlasWidth) * out.AtlasHeight * 4);
@@ -321,7 +327,7 @@ namespace YimMenu::Wuluqiong
 			return out;
 		}
 
-		Decoded Decode(IWICImagingFactory* factory, const std::filesystem::path& path)
+		Decoded Decode(IWICImagingFactory* factory, const std::filesystem::path& path, const LoadOptions& options)
 		{
 			std::error_code ec;
 			if (!std::filesystem::exists(path, ec))
@@ -339,7 +345,7 @@ namespace YimMenu::Wuluqiong
 				return {};
 			}
 
-			Decoded out = container == GUID_ContainerFormatGif ? DecodeGif(factory, decoder.Get(), frames) : DecodeStatic(factory, decoder.Get());
+			Decoded out = container == GUID_ContainerFormatGif ? DecodeGif(factory, decoder.Get(), frames, options) : DecodeStatic(factory, decoder.Get(), options);
 			if (!out.Ok)
 				LOG(WARNING) << "Falha ao decodificar a imagem: " << PathToUtf8(path);
 			return out;
@@ -371,7 +377,7 @@ namespace YimMenu::Wuluqiong
 				if (job.Target.expired())
 					continue;
 
-				Decoded result = Decode(factory.Get(), job.Path);
+				Decoded result = Decode(factory.Get(), job.Path, job.Options);
 				result.Target = job.Target;
 
 				std::lock_guard lock(s.Mutex);
@@ -636,15 +642,16 @@ namespace YimMenu::Wuluqiong
 
 	namespace Textures
 	{
-		std::shared_ptr<AnimatedImage> Load(const std::filesystem::path& path)
+		std::shared_ptr<AnimatedImage> Load(const std::filesystem::path& path, LoadOptions options)
 		{
 			auto image = std::make_shared<AnimatedImage>();
 			image->Path = path;
+			image->Options = options;
 
 			auto& s = GetState();
 			std::lock_guard lock(s.Mutex);
 			s.Images.push_back(image);
-			EnqueueLocked(s, {image, path});
+			EnqueueLocked(s, {image, path, options});
 			return image;
 		}
 
@@ -681,7 +688,7 @@ namespace YimMenu::Wuluqiong
 					if (auto image = weak.lock(); image && image->NeedsReload)
 					{
 						image->NeedsReload = false;
-						EnqueueLocked(s, {image, image->Path});
+						EnqueueLocked(s, {image, image->Path, image->Options});
 					}
 				}
 				// Trabalhos que ficaram na fila quando a thread parou num ReleaseAll

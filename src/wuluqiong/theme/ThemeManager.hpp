@@ -25,4 +25,5 @@ namespace YimMenu::Wuluqiong::ThemeManager
 	std::vector<std::string> ListImportable();
 	bool Import(std::string_view pasta);
 	void OpenImportFolder();
+	void OpenBackgroundsFolder();
 }

@@ -13,6 +13,7 @@
 #include "submenus/World.hpp"
 #include "Onboarding.hpp"
 #include "core/filemgr/FileMgr.hpp" // WULUQIONG: imgui.ini na pasta do FileMgr
+#include "wuluqiong/layout/TitleFont.hpp" // WULUQIONG: fonte negrita do título do cabeçalho
 
 namespace YimMenu
 {
@@ -99,6 +100,7 @@ namespace YimMenu
 		Menu::Font::g_OverlayFont = CreateFontWithCyrillicSupport(IO, Menu::Font::g_OverlayFontSize);
 		static const ImWchar full_range[] = {0x0020, 0xFFFF, 0};
 		Menu::Font::g_AwesomeFont = IO.Fonts->AddFontFromMemoryTTF(const_cast<std::uint8_t*>(Fonts::IconFont), sizeof(Fonts::IconFont), Menu::Font::g_AwesomeFontSize, &FontCfg, full_range);
+		Wuluqiong::TitleFont::Load(IO); // WULUQIONG: fonte negrita do título do layout Wuluqiong
 
 		UIManager::SetOptionsFont(Menu::Font::g_OptionsFont);
 		Renderer::SetFontsUpdated();

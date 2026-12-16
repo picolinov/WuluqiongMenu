@@ -244,6 +244,31 @@ namespace YimMenu::Wuluqiong
 			ImGui::SetNextItemWidth(-FLT_MIN);
 			if (ImGui::SliderFloat("##arredondamento", &theme.Arredondamento, 0.0f, 12.0f, "%.0f px"))
 				ApplyLive(theme);
+
+			// Título do cabeçalho
+			static char titleBuffer[64]{};
+			static bool editingTitle = false;
+			// Fora da edição, o campo acompanha o tema (ex.: trocou de preset)
+			if (!editingTitle && std::string_view(titleBuffer) != theme.Titulo)
+				std::snprintf(titleBuffer, sizeof(titleBuffer), "%s", theme.Titulo.c_str());
+			ImGui::TextUnformatted("Título do cabeçalho");
+			ImGui::SetNextItemWidth(-FLT_MIN);
+			if (ImGui::InputText("##titulo", titleBuffer, sizeof(titleBuffer)))
+			{
+				theme.Titulo = titleBuffer;
+				ApplyLive(theme);
+			}
+			editingTitle = ImGui::IsItemActive();
+
+			ImGui::TextUnformatted("Tamanho do título");
+			ImGui::SetNextItemWidth(-FLT_MIN);
+			if (ImGui::SliderFloat("##tamanhotitulo", &theme.TamanhoTitulo, 18.0f, 40.0f, "%.0f px"))
+				ApplyLive(theme);
+
+			if (ImGui::Checkbox("Título em negrito", &theme.TituloNegrito))
+				ApplyLive(theme);
+			if (ImGui::Checkbox("Título em itálico", &theme.TituloItalico))
+				ApplyLive(theme);
 		}
 
 		// Botão com a cor de Controles (secundário no esboço)

@@ -93,7 +93,7 @@ namespace YimMenu::Wuluqiong
 		TextoSecundario = Rgb(0xB9, 0xA8, 0xD6);
 		BarraLateral = Rgb(0x00, 0x00, 0x00);
 		Icones = Rgb(0xFF, 0xFF, 0xFF);
-		Fundo = "fundo-ametista.png";
+		Fundo = "ametista.png";
 	}
 
 	ImVec4 Theme::DestaqueAtivo() const
@@ -142,10 +142,14 @@ namespace YimMenu::Wuluqiong
 		json["arredondamento"] = Arredondamento;
 		json["titulo"] = Titulo;
 		json["tituloItalico"] = TituloItalico;
+		json["tamanhoTitulo"] = TamanhoTitulo;
+		json["tituloNegrito"] = TituloNegrito;
 		json["fundo"] = Fundo;
+		json["mostrarFundo"] = MostrarFundo;
 		json["opacidadeFundo"] = OpacidadeFundo;
 		json["escurecer"] = Escurecer;
 		json["encaixe"] = Encaixe;
+		json["fundosPorAba"] = FundosPorAba;
 		return json;
 	}
 
@@ -180,13 +184,29 @@ namespace YimMenu::Wuluqiong
 		ReadValue(json, "arredondamento", t.Arredondamento);
 		ReadValue(json, "titulo", t.Titulo);
 		ReadValue(json, "tituloItalico", t.TituloItalico);
+		ReadValue(json, "tamanhoTitulo", t.TamanhoTitulo);
+		ReadValue(json, "tituloNegrito", t.TituloNegrito);
 		ReadValue(json, "fundo", t.Fundo);
+		ReadValue(json, "mostrarFundo", t.MostrarFundo);
 		ReadValue(json, "opacidadeFundo", t.OpacidadeFundo);
 		ReadValue(json, "escurecer", t.Escurecer);
 		ReadValue(json, "encaixe", t.Encaixe);
+		if (std::ranges::find(EncaixeValores, t.Encaixe) == EncaixeValores.end())
+			t.Encaixe = "preencher"; // inclui o "cobrir" dos temas do bloco 2
+
+		// Nomes antigos dos fundos padrão (bloco 2)
+		for (std::string_view antigo : {"fundo-ametista.png", "fundo-brasa.png", "fundo-oceano.png"})
+			if (t.Fundo == antigo)
+				t.Fundo = std::string(antigo.substr(6));
+
+		if (auto porAba = json.find("fundosPorAba"); porAba != json.end() && porAba->is_object())
+			for (const auto& [aba, arquivo] : porAba->items())
+				if (arquivo.is_string())
+					t.FundosPorAba[aba] = arquivo.get<std::string>();
 
 		t.OpacidadePaineis = std::clamp(t.OpacidadePaineis, 0.0f, 1.0f);
 		t.Arredondamento = std::clamp(t.Arredondamento, 0.0f, 20.0f);
+		t.TamanhoTitulo = std::clamp(t.TamanhoTitulo, 18.0f, 40.0f);
 		t.OpacidadeFundo = std::clamp(t.OpacidadeFundo, 0.0f, 1.0f);
 		t.Escurecer = std::clamp(t.Escurecer, 0.0f, 1.0f);
 		return t;
@@ -299,9 +319,9 @@ namespace YimMenu::Wuluqiong
 	{
 		static const std::vector<Theme> presets = [] {
 			std::vector<Theme> list;
-			list.push_back(MakePreset("Ametista", Rgb(0x8A, 0x2B, 0xE2), Rgb(0xA0, 0x50, 0xF0), Rgb(0x3A, 0x14, 0x66), Rgb(0x0E, 0x06, 0x18), Rgb(0xFF, 0xFF, 0xFF), Rgb(0xB9, 0xA8, 0xD6), 0.55f, 3.0f, "fundo-ametista.png"));
-			list.push_back(MakePreset("Brasa", Rgb(0xC0, 0x39, 0x2B), Rgb(0xE0, 0x50, 0x3F), Rgb(0x5A, 0x1A, 0x12), Rgb(0x16, 0x04, 0x04), Rgb(0xFF, 0xE3, 0xA3), Rgb(0xD4, 0xAF, 0x37), 0.55f, 3.0f, "fundo-brasa.png"));
-			list.push_back(MakePreset("Oceano", Rgb(0x13, 0xA3, 0xB5), Rgb(0x22, 0xC2, 0xD6), Rgb(0x0D, 0x3A, 0x48), Rgb(0x03, 0x12, 0x1C), Rgb(0xEA, 0xFB, 0xFF), Rgb(0x8F, 0xC6, 0xD1), 0.55f, 3.0f, "fundo-oceano.png"));
+			list.push_back(MakePreset("Ametista", Rgb(0x8A, 0x2B, 0xE2), Rgb(0xA0, 0x50, 0xF0), Rgb(0x3A, 0x14, 0x66), Rgb(0x0E, 0x06, 0x18), Rgb(0xFF, 0xFF, 0xFF), Rgb(0xB9, 0xA8, 0xD6), 0.55f, 3.0f, "ametista.png"));
+			list.push_back(MakePreset("Brasa", Rgb(0xC0, 0x39, 0x2B), Rgb(0xE0, 0x50, 0x3F), Rgb(0x5A, 0x1A, 0x12), Rgb(0x16, 0x04, 0x04), Rgb(0xFF, 0xE3, 0xA3), Rgb(0xD4, 0xAF, 0x37), 0.55f, 3.0f, "brasa.png"));
+			list.push_back(MakePreset("Oceano", Rgb(0x13, 0xA3, 0xB5), Rgb(0x22, 0xC2, 0xD6), Rgb(0x0D, 0x3A, 0x48), Rgb(0x03, 0x12, 0x1C), Rgb(0xEA, 0xFB, 0xFF), Rgb(0x8F, 0xC6, 0xD1), 0.55f, 3.0f, "oceano.png"));
 			list.push_back(MakePreset("Grafite", Rgb(0x5A, 0x9E, 0x5A), Rgb(0x6D, 0xB7, 0x6D), Rgb(0x2A, 0x2A, 0x30), Rgb(0x14, 0x14, 0x16), Rgb(0xE6, 0xE6, 0xE6), Rgb(0x8C, 0x8C, 0x8C), 0.92f, 8.0f, ""));
 			list.push_back(MakePreset("Sakura", Rgb(0xE8, 0x5A, 0x9A), Rgb(0xF0, 0x7A, 0xB0), Rgb(0x5A, 0x1F, 0x3A), Rgb(0x1A, 0x08, 0x12), Rgb(0xFF, 0xE6, 0xF0), Rgb(0xC9, 0x8F, 0xA8), 0.55f, 3.0f, ""));
 			return list;

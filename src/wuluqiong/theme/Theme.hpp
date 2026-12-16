@@ -29,12 +29,17 @@ namespace YimMenu::Wuluqiong
 		float Arredondamento = 3.0f;    // px
 		std::string Titulo; // padrão: MenuName (Branding.hpp)
 		bool TituloItalico = true;
+		float TamanhoTitulo = 28.0f; // px, 18 a 40
+		bool TituloNegrito = true;
 
-		// Fundo (bloco 5)
-		std::string Fundo; // nome do arquivo em fundos\, vazio = sem fundo
+		// Fundo
+		std::string Fundo; // nome do arquivo na pasta fundos, vazio = sem fundo
+		bool MostrarFundo = true;
 		float OpacidadeFundo = 0.9f;
 		float Escurecer = 0.35f;
-		std::string Encaixe = "cobrir";
+		std::string Encaixe = "preencher"; // preencher, ajustar, esticar, centralizar
+		// Fundo por aba (comando wlqbgpertab): nome interno do submenu -> arquivo ("" = sem fundo)
+		std::map<std::string, std::string> FundosPorAba;
 
 		Theme();
 
@@ -45,6 +50,9 @@ namespace YimMenu::Wuluqiong
 		// Campos faltando usam o padrão; devolve nullopt se o JSON não for um tema
 		static std::optional<Theme> FromJson(const nlohmann::json& json);
 	};
+
+	// Modos de encaixe do fundo (valores gravados no JSON)
+	inline constexpr std::array<std::string_view, 4> EncaixeValores{"preencher", "ajustar", "esticar", "centralizar"};
 
 	std::string ColorToHex(const ImVec4& color);
 	std::optional<ImVec4> HexToColor(std::string_view hex);

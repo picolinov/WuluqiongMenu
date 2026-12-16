@@ -5,7 +5,6 @@
 #include "Debug/Locals.hpp"
 #include "Debug/Scripts.hpp"
 #include "game/frontend/items/Items.hpp"
-#include "wuluqiong/debug/MediaTest.hpp" // WULUQIONG: teste temporário (bloco 4)
 
 namespace YimMenu::Submenus
 {
@@ -17,6 +16,5 @@ namespace YimMenu::Submenus
 		AddCategory(BuildGlobalsMenu());
 		AddCategory(BuildLocalsMenu());
 		AddCategory(BuildScriptsMenu());
-		AddCategory(Wuluqiong::BuildMediaTestCategory()); // WULUQIONG: teste temporário de imagens/GIFs (bloco 4)
 	}
 }
