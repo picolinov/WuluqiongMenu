@@ -7,6 +7,7 @@
 - Manter o código original o mais intacto possível. Código novo vai em `src/wuluqiong/`.
 - Quando for obrigatório editar um arquivo original: mudança mínima e um comentário `// WULUQIONG` explicando o motivo.
 - Todo texto do menu em português.
+- Descartados, não sugerir nem implementar: página Início, favoritos/estrelas nas opções, perfis de configuração e busca de opções.
 
 ## Código
 - Siga o `CONTRIBUTING.md`.

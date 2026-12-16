@@ -28,9 +28,6 @@ namespace YimMenu
 		constexpr float HeaderLine = 2.0f;
 		constexpr float TitleLetterSpacing = 2.0f;
 		constexpr float TitleShear = 0.2f; // inclinação do itálico simulado (proporção, não escala)
-		constexpr float HeaderIconSize = 18.0f;
-		constexpr float HeaderIconGap = 14.0f;
-		constexpr float HeaderIconMargin = 12.0f;
 		constexpr float SidebarWidth = 52.0f;          // também a largura da coluna dos ícones
 		constexpr float SidebarExpandedWidth = 170.0f; // barra com o nome do submenu (Theme::BarraExpandida)
 		constexpr float SidebarNamePadding = 10.0f;
@@ -54,9 +51,6 @@ namespace YimMenu
 		constexpr float SidebarBorderAlpha = 0.06f;
 		constexpr float FallbackItemHeight = 120.0f;
 		constexpr float SidebarAnimRate = 18.0f; // animação da largura da barra (~0,15 s)
-
-		constexpr const char* IconSearch = "\xef\x80\x82"; // magnifying-glass
-		constexpr const char* IconStar = "\xef\x80\x85";   // star
 
 		// Medidas do frame atual, já com a escala aplicada
 		struct Metrics
@@ -161,48 +155,21 @@ namespace YimMenu
 			}
 		}
 
-		// Ícone clicável do cabeçalho; devolve true se clicado
-		bool HeaderIcon(const char* id, const char* icon, const char* tooltip, ImVec2 pos, float size, const Theme& theme)
-		{
-			ImGui::SetCursorScreenPos(pos);
-			bool clicked = ImGui::InvisibleButton(id, ImVec2(size, size));
-			bool hovered = ImGui::IsItemHovered();
-			if (hovered)
-				ImGui::SetTooltip("%s", tooltip);
-
-			ImGui::GetWindowDrawList()->AddText(Menu::Font::g_AwesomeFont, size, pos, ToU32(theme.Icones, hovered ? 1.0f : IconIdleAlpha), icon);
-			return clicked;
-		}
-
-		// Cabeçalho: da borda direita da barra de ícones até a borda direita da janela
+		// Cabeçalho: da borda direita da barra de ícones até a borda direita da janela; só o título centralizado
 		void DrawHeader(const Theme& theme, const Metrics& m, ImVec2 headerMin, ImVec2 headerMax)
 		{
 			auto* draw = ImGui::GetWindowDrawList();
 			const float height = headerMax.y - headerMin.y;
-			const float iconSize = m(HeaderIconSize);
 
 			draw->AddRectFilled(headerMin, headerMax, ToU32(theme.Paineis, theme.OpacidadePaineis), ImGui::GetStyle().WindowRounding, ImDrawFlags_RoundCornersTopRight);
 
-			// Área de arrasto: o cabeçalho inteiro (os ícones à direita ficam por cima). A posição vai para o imgui.ini.
+			// Área de arrasto: o cabeçalho inteiro. A posição vai para o imgui.ini.
 			ImGui::SetCursorScreenPos(headerMin);
-			ImGui::SetNextItemAllowOverlap();
 			ImGui::InvisibleButton("##arrastar", ImVec2(headerMax.x - headerMin.x, height));
 			if (ImGui::IsItemActive() && ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f))
 				ImGui::SetWindowPos(ImGui::GetWindowPos() + ImGui::GetIO().MouseDelta);
 
 			DrawHeaderTitle(draw, theme, m, headerMin, headerMax);
-
-			float iconY = headerMin.y + (height - m(HeaderLine) - iconSize) * 0.5f;
-			float x = headerMax.x - m(HeaderIconMargin) - iconSize;
-			if (HeaderIcon("##favoritos", IconStar, "Início", ImVec2(x, iconY), iconSize, theme))
-			{
-				// TODO bloco 10: abrir a página Início
-			}
-			x -= iconSize + m(HeaderIconGap);
-			if (HeaderIcon("##busca", IconSearch, "Buscar", ImVec2(x, iconY), iconSize, theme))
-			{
-				// TODO bloco 12: abrir a busca
-			}
 
 			draw->AddRectFilled(ImVec2(headerMin.x, headerMax.y - m(HeaderLine)), headerMax, ImGui::GetColorU32(theme.Destaque));
 		}
