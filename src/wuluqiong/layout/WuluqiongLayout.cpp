@@ -3,6 +3,7 @@
 #include "core/frontend/manager/UIManager.hpp"
 #include "game/frontend/Menu.hpp"
 #include "game/frontend/submenus/Settings/GUISettings.hpp"
+#include "wuluqiong/layout/LayoutState.hpp"
 #include "wuluqiong/layout/TitleFont.hpp"
 #include "wuluqiong/media/Backgrounds.hpp"
 #include "wuluqiong/theme/ThemeManager.hpp"
@@ -473,5 +474,11 @@ namespace YimMenu
 			}
 		}
 		ImGui::End();
+	}
+
+	ImVec2 Wuluqiong::GetBackgroundAreaSize()
+	{
+		const Metrics m = ComputeMetrics(Wuluqiong::ThemeManager::Current());
+		return ImVec2(std::round(m.WindowSize.x - m.SidebarWidth), std::round(m.WindowSize.y));
 	}
 }

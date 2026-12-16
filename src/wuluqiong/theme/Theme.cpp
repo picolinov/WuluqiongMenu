@@ -151,6 +151,10 @@ namespace YimMenu::Wuluqiong
 		json["escurecer"] = Escurecer;
 		json["encaixe"] = Encaixe;
 		json["fundosPorAba"] = FundosPorAba;
+		auto enquadramentos = nlohmann::json::object();
+		for (const auto& [arquivo, e] : Enquadramentos)
+			enquadramentos[arquivo] = {{"centroX", e.CentroX}, {"centroY", e.CentroY}, {"zoom", e.Zoom}};
+		json["enquadramentos"] = enquadramentos;
 		return json;
 	}
 
@@ -196,7 +200,24 @@ namespace YimMenu::Wuluqiong
 		ReadValue(json, "escurecer", t.Escurecer);
 		ReadValue(json, "encaixe", t.Encaixe);
 		if (std::ranges::find(EncaixeValores, t.Encaixe) == EncaixeValores.end())
-			t.Encaixe = "preencher"; // inclui o "cobrir" dos temas do bloco 2
+			t.Encaixe = "automatico"; // "cobrir", "preencher" e "centralizar" dos temas antigos
+
+		if (auto enquadramentos = json.find("enquadramentos"); enquadramentos != json.end() && enquadramentos->is_object())
+		{
+			for (const auto& [arquivo, valor] : enquadramentos->items())
+			{
+				if (!valor.is_object())
+					continue;
+				Enquadramento e;
+				ReadValue(valor, "centroX", e.CentroX);
+				ReadValue(valor, "centroY", e.CentroY);
+				ReadValue(valor, "zoom", e.Zoom);
+				e.CentroX = std::clamp(e.CentroX, 0.0f, 1.0f);
+				e.CentroY = std::clamp(e.CentroY, 0.0f, 1.0f);
+				e.Zoom = std::clamp(e.Zoom, Enquadramento::ZoomMin, Enquadramento::ZoomMax);
+				t.Enquadramentos[arquivo] = e;
+			}
+		}
 
 		// Nomes antigos dos fundos padrão (bloco 2)
 		for (std::string_view antigo : {"fundo-ametista.png", "fundo-brasa.png", "fundo-oceano.png"})

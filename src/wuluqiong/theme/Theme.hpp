@@ -6,10 +6,21 @@
 
 namespace YimMenu::Wuluqiong
 {
+	// Enquadramento de uma imagem de fundo no encaixe Automático
+	struct Enquadramento
+	{
+		float CentroX = 0.5f; // 0 a 1: ponto da imagem que fica no centro da área
+		float CentroY = 0.5f;
+		float Zoom = 1.0f;    // 1 a 3; 1 = o mínimo que cobre a área
+
+		static constexpr float ZoomMin = 1.0f;
+		static constexpr float ZoomMax = 3.0f;
+	};
+
 	// Tema do menu: 8 cores base + ajustes de janela. Todas as cores do ImGuiStyle saem daqui.
 	struct Theme
 	{
-		static constexpr int VersaoAtual = 1;
+		static constexpr int VersaoAtual = 3; // 3: encaixes automatico/ajustar/esticar e enquadramentos (bloco 5.3)
 
 		std::string Nome = "Ametista";
 		std::string Origem = "Ametista"; // preset de onde o tema saiu (usado por Restaurar)
@@ -38,9 +49,11 @@ namespace YimMenu::Wuluqiong
 		bool MostrarFundo = true;
 		float OpacidadeFundo = 0.9f;
 		float Escurecer = 0.35f;
-		std::string Encaixe = "preencher"; // preencher, ajustar, esticar, centralizar
+		std::string Encaixe = "automatico"; // automatico, ajustar, esticar
 		// Fundo por aba (comando wlqbgpertab): nome interno do submenu -> arquivo ("" = sem fundo)
 		std::map<std::string, std::string> FundosPorAba;
+		// Enquadramento salvo por imagem (nome do arquivo); sem entrada = automático pelo formato
+		std::map<std::string, Enquadramento> Enquadramentos;
 
 		Theme();
 
@@ -53,7 +66,7 @@ namespace YimMenu::Wuluqiong
 	};
 
 	// Modos de encaixe do fundo (valores gravados no JSON)
-	inline constexpr std::array<std::string_view, 4> EncaixeValores{"preencher", "ajustar", "esticar", "centralizar"};
+	inline constexpr std::array<std::string_view, 3> EncaixeValores{"automatico", "ajustar", "esticar"};
 	// Tamanhos do menu (valores gravados no JSON) e o tamanho em tela de 1080 px de altura
 	inline constexpr std::array<std::string_view, 3> TamanhoMenuValores{"compacto", "normal", "grande"};
 	inline constexpr std::array<ImVec2, 3> TamanhoMenuBase{ImVec2(720.0f, 500.0f), ImVec2(820.0f, 560.0f), ImVec2(960.0f, 660.0f)};

@@ -12,10 +12,9 @@ namespace YimMenu::Wuluqiong
 	{
 		using Microsoft::WRL::ComPtr;
 
-		constexpr int MaxAtlasSide = 8192;
-		constexpr int MaxFrameSide = 1280;
+		constexpr int MaxAtlasSide = 16384; // limite de textura 2D do D3D12
+		constexpr int MaxFrameSide = 1920;
 		constexpr int MinFrameSide = 256; // abaixo disso preferimos pular quadros a reduzir mais
-		constexpr int MaxFrames = 240;
 		constexpr int DefaultDelayMs = 100;
 		constexpr uint64_t ReleaseDelayFrames = 4; // frames em voo antes de liberar recursos da GPU
 		constexpr DWORD UploadTimeoutMs = 5000;
@@ -32,6 +31,11 @@ namespace YimMenu::Wuluqiong
 			int Frames = 0;
 			int Cols = 1;
 			std::vector<int> DelaysMs;
+
+			int SourceWidth = 0;
+			int SourceHeight = 0;
+			int SourceFrames = 0;
+			bool ReducedForAtlas = false; // escala reduzida além do limite de 1920 px para caber no atlas
 		};
 
 		struct Job
@@ -108,12 +112,14 @@ namespace YimMenu::Wuluqiong
 			int Count = 0;
 			int Cols = 1;
 			int Rows = 1;
+			bool ReducedForAtlas = false;
 		};
 
+		// Quadros no tamanho original (até 1920 px de lado); só reduz a escala ou pula quadros se não couber no atlas
 		AtlasPlan PlanAtlas(int width, int height, int sourceFrames, int maxWidth)
 		{
 			AtlasPlan plan;
-			plan.Count = std::min(sourceFrames, MaxFrames);
+			plan.Count = sourceFrames;
 			float scale = std::min(1.0f, static_cast<float>(MaxFrameSide) / static_cast<float>(std::max(width, height)));
 			if (maxWidth > 0)
 				scale = std::min(scale, static_cast<float>(maxWidth) / static_cast<float>(width));
@@ -129,7 +135,10 @@ namespace YimMenu::Wuluqiong
 
 				// Primeiro reduz a escala; quando os quadros ficariam pequenos demais, pula quadros
 				if (static_cast<float>(std::max(plan.FrameWidth, plan.FrameHeight)) * 0.85f >= static_cast<float>(MinFrameSide))
+				{
 					scale *= 0.85f;
+					plan.ReducedForAtlas = true;
+				}
 				else
 					plan.Count = std::max(1, plan.Count - std::max(1, plan.Count / 10));
 			}
@@ -193,6 +202,9 @@ namespace YimMenu::Wuluqiong
 			out.Frames = 1;
 			out.Cols = 1;
 			out.DelaysMs = {DefaultDelayMs};
+			out.SourceWidth = static_cast<int>(width);
+			out.SourceHeight = static_cast<int>(height);
+			out.SourceFrames = 1;
 			out.Ok = true;
 			return out;
 		}
@@ -320,10 +332,11 @@ namespace YimMenu::Wuluqiong
 			out.FrameHeight = plan.FrameHeight;
 			out.Frames = plan.Count;
 			out.Cols = plan.Cols;
+			out.SourceWidth = static_cast<int>(canvasWidth);
+			out.SourceHeight = static_cast<int>(canvasHeight);
+			out.SourceFrames = static_cast<int>(sourceFrames);
+			out.ReducedForAtlas = plan.ReducedForAtlas;
 			out.Ok = true;
-
-			if (plan.Count < static_cast<int>(sourceFrames))
-				LOGF(INFO, "GIF com {} quadros reduzido para {} para caber no atlas.", sourceFrames, plan.Count);
 			return out;
 		}
 
@@ -347,7 +360,15 @@ namespace YimMenu::Wuluqiong
 
 			Decoded out = container == GUID_ContainerFormatGif ? DecodeGif(factory, decoder.Get(), frames, options) : DecodeStatic(factory, decoder.Get(), options);
 			if (!out.Ok)
+			{
 				LOG(WARNING) << "Falha ao decodificar a imagem: " << PathToUtf8(path);
+				return out;
+			}
+
+			if (out.ReducedForAtlas)
+				LOGF(INFO, "{}: quadros reduzidos para {}x{} para caber no atlas de {} px.", PathToUtf8(path), out.FrameWidth, out.FrameHeight, MaxAtlasSide);
+			if (out.Frames < out.SourceFrames)
+				LOGF(INFO, "{}: {} de {} quadros usados para caber no atlas de {} px.", PathToUtf8(path), out.Frames, out.SourceFrames, MaxAtlasSide);
 			return out;
 		}
 
@@ -377,7 +398,17 @@ namespace YimMenu::Wuluqiong
 				if (job.Target.expired())
 					continue;
 
-				Decoded result = Decode(factory.Get(), job.Path, job.Options);
+				Decoded result;
+				try
+				{
+					result = Decode(factory.Get(), job.Path, job.Options);
+				}
+				catch (const std::bad_alloc&)
+				{
+					// Atlas grande (até 16384x16384 = 1 GB) sem memória livre: a imagem fica como falha
+					LOG(WARNING) << "Memoria insuficiente para carregar a imagem: " << PathToUtf8(job.Path);
+					result = {};
+				}
 				result.Target = job.Target;
 
 				std::lock_guard lock(s.Mutex);
@@ -429,15 +460,42 @@ namespace YimMenu::Wuluqiong
 			item.HasDescriptor = false;
 		}
 
-		bool CreateTexture(const Decoded& data, AnimatedImage& image)
+		// Tira a textura e o descritor do objeto e devolve o pacote para liberar depois (vazio se não havia nada)
+		std::optional<DeferredRelease> TakeForRelease(ComPtr<ID3D12Resource>& resource, D3D12_CPU_DESCRIPTOR_HANDLE& cpu, D3D12_GPU_DESCRIPTOR_HANDLE& gpu)
+		{
+			std::optional<DeferredRelease> item;
+			if (resource || gpu.ptr != 0)
+			{
+				item.emplace();
+				if (resource)
+					item->Objects.push_back(resource);
+				item->HasDescriptor = gpu.ptr != 0;
+				item->Cpu = cpu;
+				item->Gpu = gpu;
+			}
+			resource.Reset();
+			cpu = {};
+			gpu = {};
+			return item;
+		}
+
+		struct GpuTexture
+		{
+			ComPtr<ID3D12Resource> Resource;
+			D3D12_CPU_DESCRIPTOR_HANDLE Cpu{};
+			D3D12_GPU_DESCRIPTOR_HANDLE Gpu{};
+		};
+
+		// Envia pixels RGBA para uma textura nova e cria o descritor SRV
+		bool UploadRgba(const uint8_t* pixels, int pixelWidth, int pixelHeight, GpuTexture& out)
 		{
 			ID3D12Device* device = Renderer::GetDevice();
 			ID3D12CommandQueue* queue = Renderer::GetCommandQueue();
-			if (!device || !queue)
+			if (!device || !queue || !pixels || pixelWidth <= 0 || pixelHeight <= 0)
 				return false;
 
-			const UINT width = static_cast<UINT>(data.AtlasWidth);
-			const UINT height = static_cast<UINT>(data.AtlasHeight);
+			const UINT width = static_cast<UINT>(pixelWidth);
+			const UINT height = static_cast<UINT>(pixelHeight);
 
 			// Textura na memória da GPU
 			D3D12_HEAP_PROPERTIES defaultHeap{};
@@ -487,7 +545,7 @@ namespace YimMenu::Wuluqiong
 			if (FAILED(upload->Map(0, &readRange, &mapped)))
 				return false;
 			for (UINT y = 0; y < height; ++y)
-				std::memcpy(static_cast<uint8_t*>(mapped) + static_cast<size_t>(y) * uploadPitch, data.Pixels.data() + static_cast<size_t>(y) * width * 4, static_cast<size_t>(width) * 4);
+				std::memcpy(static_cast<uint8_t*>(mapped) + static_cast<size_t>(y) * uploadPitch, pixels + static_cast<size_t>(y) * width * 4, static_cast<size_t>(width) * 4);
 			D3D12_RANGE writtenRange{0, static_cast<SIZE_T>(uploadSize)};
 			upload->Unmap(0, &writtenRange);
 
@@ -571,11 +629,25 @@ namespace YimMenu::Wuluqiong
 			srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
 			device->CreateShaderResourceView(texture.Get(), &srvDesc, cpu);
 
+			out.Resource = texture;
+			out.Cpu = cpu;
+			out.Gpu = gpu;
+			return true;
+		}
+
+		bool CreateTexture(const Decoded& data, AnimatedImage& image)
+		{
+			GpuTexture atlas;
+			if (!UploadRgba(data.Pixels.data(), data.AtlasWidth, data.AtlasHeight, atlas))
+				return false;
+
 			image.Release();
-			image.Resource = texture;
-			image.CpuHandle = cpu;
-			image.GpuHandle = gpu;
-			image.Id = static_cast<ImTextureID>(gpu.ptr);
+			image.Resource = atlas.Resource;
+			image.CpuHandle = atlas.Cpu;
+			image.GpuHandle = atlas.Gpu;
+			image.Id = static_cast<ImTextureID>(atlas.Gpu.ptr);
+			image.SourceWidth = data.SourceWidth;
+			image.SourceHeight = data.SourceHeight;
 			image.AtlasWidth = data.AtlasWidth;
 			image.AtlasHeight = data.AtlasHeight;
 			image.Width = data.FrameWidth;
@@ -586,8 +658,8 @@ namespace YimMenu::Wuluqiong
 			image.Failed = false;
 			image.Valid = true;
 
-			double megabytes = static_cast<double>(width) * height * 4.0 / (1024.0 * 1024.0);
-			LOGF(INFO, "Textura carregada: {} ({} quadro(s) de {}x{}, atlas {}x{}, ~{:.1f} MB)", PathToUtf8(image.Path), data.Frames, data.FrameWidth, data.FrameHeight, width, height, megabytes);
+			double megabytes = static_cast<double>(data.AtlasWidth) * data.AtlasHeight * 4.0 / (1024.0 * 1024.0);
+			LOGF(INFO, "Textura carregada: {} ({}x{}, {} quadro(s) de {}x{}, atlas {}x{}, ~{:.1f} MB)", PathToUtf8(image.Path), data.SourceWidth, data.SourceHeight, data.Frames, data.FrameWidth, data.FrameHeight, data.AtlasWidth, data.AtlasHeight, megabytes);
 			return true;
 		}
 	}
@@ -617,25 +689,14 @@ namespace YimMenu::Wuluqiong
 
 	void AnimatedImage::Release()
 	{
-		bool hasDescriptor = GpuHandle.ptr != 0;
-		if (Resource || hasDescriptor)
+		if (auto atlas = TakeForRelease(Resource, CpuHandle, GpuHandle))
 		{
 			auto& s = GetState();
-			DeferredRelease item;
-			if (Resource)
-				item.Objects.push_back(Resource);
-			item.HasDescriptor = hasDescriptor;
-			item.Cpu = CpuHandle;
-			item.Gpu = GpuHandle;
-
 			std::lock_guard lock(s.Mutex);
-			item.ReleaseAtFrame = s.Frame + ReleaseDelayFrames;
-			s.Deferred.push_back(std::move(item));
+			atlas->ReleaseAtFrame = s.Frame + ReleaseDelayFrames;
+			s.Deferred.push_back(std::move(*atlas));
 		}
 
-		Resource.Reset();
-		CpuHandle = {};
-		GpuHandle = {};
 		Id = ImTextureID{};
 		Valid = false;
 	}
@@ -736,19 +797,10 @@ namespace YimMenu::Wuluqiong
 					if (!image)
 						continue;
 
-					if (image->Resource || image->GpuHandle.ptr != 0)
+					auto atlas = TakeForRelease(image->Resource, image->CpuHandle, image->GpuHandle);
+					if (atlas)
 					{
-						DeferredRelease item;
-						if (image->Resource)
-							item.Objects.push_back(image->Resource);
-						item.HasDescriptor = image->GpuHandle.ptr != 0;
-						item.Cpu = image->CpuHandle;
-						item.Gpu = image->GpuHandle;
-						toRelease.push_back(std::move(item));
-
-						image->Resource.Reset();
-						image->CpuHandle = {};
-						image->GpuHandle = {};
+						toRelease.push_back(std::move(*atlas));
 						image->Id = ImTextureID{};
 						image->NeedsReload = true;
 					}

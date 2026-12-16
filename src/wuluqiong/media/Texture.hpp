@@ -6,7 +6,7 @@ namespace YimMenu::Wuluqiong
 {
 	struct LoadOptions
 	{
-		int MaxWidth = 0;            // 0 = sem limite extra (além do limite de 1280 px por quadro)
+		int MaxWidth = 0;            // 0 = sem limite extra (além do limite de 1920 px por quadro)
 		bool FirstFrameOnly = false; // GIF: só o primeiro quadro (miniaturas)
 	};
 
@@ -21,6 +21,10 @@ namespace YimMenu::Wuluqiong
 		int Cols = 1;
 		std::vector<int> DelaysMs;
 		bool Valid = false;
+
+		// Tamanho original do arquivo (do GIF: a tela lógica), antes de qualquer redução
+		int SourceWidth = 0;
+		int SourceHeight = 0;
 
 		bool Failed = false; // arquivo inexistente ou corrompido (Valid continua false)
 		std::filesystem::path Path;

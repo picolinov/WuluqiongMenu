@@ -20,6 +20,41 @@ namespace YimMenu::Wuluqiong
 		constexpr int ThumbnailIdleFrames = 3;     // frames sem pedido de miniatura antes de liberar todas
 		constexpr uint32_t MaintenancePriority = 100; // prioridade do callback no Renderer (as originais usam -1 a -7)
 
+		// Formatos conhecidos, para o enquadramento automático e a informação da galeria
+		constexpr float FormatTolerance = 0.08f;
+		struct KnownFormat
+		{
+			const char* Nome;
+			float Aspect;
+		};
+		constexpr std::array<KnownFormat, 5> KnownFormats{{
+		    {"16:9", 16.0f / 9.0f},
+		    {"21:9", 21.0f / 9.0f},
+		    {"4:3", 4.0f / 3.0f},
+		    {"1:1", 1.0f},
+		    {"9:16", 9.0f / 16.0f},
+		}};
+
+		// Formato conhecido mais próximo dentro da tolerância
+		const KnownFormat* FindFormat(int width, int height)
+		{
+			if (width <= 0 || height <= 0)
+				return nullptr;
+			const float aspect = static_cast<float>(width) / static_cast<float>(height);
+			const KnownFormat* best = nullptr;
+			float bestDiff = FormatTolerance;
+			for (const auto& format : KnownFormats)
+			{
+				float diff = std::abs(aspect / format.Aspect - 1.0f);
+				if (diff <= bestDiff)
+				{
+					best = &format;
+					bestDiff = diff;
+				}
+			}
+			return best;
+		}
+
 		BoolCommand g_GifAnimate{"wlqgifanimate", "Animar GIF", "Anima o fundo quando ele for um GIF", true};
 		FloatCommand g_GifSpeed{"wlqgifspeed", "Velocidade do GIF", "Velocidade da animação do fundo em GIF", 0.25f, 3.0f, 1.0f};
 		BoolCommand g_GifPauseClosed{"wlqgifpauseclosed", "Pausar animação com o menu fechado", "Não avança o GIF de fundo enquanto o menu estiver fechado", true};
@@ -155,15 +190,6 @@ namespace YimMenu::Wuluqiong
 				s.PendingName.clear();
 			}
 		}
-
-		// Recorte de UVs dentro do quadro do atlas
-		void SubUV(ImVec2 uv0, ImVec2 uv1, float fracX, float fracY, ImVec2& out0, ImVec2& out1)
-		{
-			float du = uv1.x - uv0.x;
-			float dv = uv1.y - uv0.y;
-			out0 = ImVec2(uv0.x + du * (1.0f - fracX) * 0.5f, uv0.y + dv * (1.0f - fracY) * 0.5f);
-			out1 = ImVec2(out0.x + du * fracX, out0.y + dv * fracY);
-		}
 	}
 
 	namespace Backgrounds
@@ -248,6 +274,11 @@ namespace YimMenu::Wuluqiong
 			return image;
 		}
 
+		bool IsTooSmall(const AnimatedImage& image)
+		{
+			return image.Valid && (image.SourceWidth < MinWidth || image.SourceHeight < MinHeight);
+		}
+
 		bool IsPerTabEnabled()
 		{
 			return g_BgPerTab.GetState();
@@ -259,6 +290,77 @@ namespace YimMenu::Wuluqiong
 				if (auto it = theme.FundosPorAba.find(std::string(submenu)); it != theme.FundosPorAba.end())
 					return it->second;
 			return theme.Fundo;
+		}
+
+		std::string DescribeFormat(int width, int height)
+		{
+			if (const auto* format = FindFormat(width, height))
+				return format->Nome;
+			if (width <= 0 || height <= 0)
+				return "?";
+			return std::format("{:.2f}:1", static_cast<float>(width) / static_cast<float>(height));
+		}
+
+		Enquadramento DefaultFraming(int width, int height)
+		{
+			Enquadramento framing;
+			const auto* format = FindFormat(width, height);
+			const std::string_view nome = format ? format->Nome : "";
+			if (nome == "1:1")
+				framing.CentroY = 0.35f;
+			else if (nome == "9:16" || (!format && height > width)) // em pé
+				framing.CentroY = 0.30f;
+			return framing;
+		}
+
+		Enquadramento GetFraming(const Theme& theme, std::string_view nome, int width, int height)
+		{
+			if (auto it = theme.Enquadramentos.find(std::string(nome)); it != theme.Enquadramentos.end())
+				return it->second;
+			return DefaultFraming(width, height);
+		}
+
+		void CoverRect(int width, int height, ImVec2 area, const Enquadramento& framing, ImVec2& min, ImVec2& max)
+		{
+			min = ImVec2(0.0f, 0.0f);
+			max = ImVec2(1.0f, 1.0f);
+			if (width <= 0 || height <= 0 || area.x <= 0.0f || area.y <= 0.0f)
+				return;
+
+			const float iw = static_cast<float>(width);
+			const float ih = static_cast<float>(height);
+			const float zoom = std::clamp(framing.Zoom, Enquadramento::ZoomMin, Enquadramento::ZoomMax);
+			const float scale = std::max(area.x / iw, area.y / ih) * zoom; // tela px por px da imagem
+			const float fw = std::min(1.0f, area.x / (iw * scale));
+			const float fh = std::min(1.0f, area.y / (ih * scale));
+
+			// O centro pedido, limitado para o recorte nunca sair da imagem
+			min.x = std::clamp(framing.CentroX - fw * 0.5f, 0.0f, 1.0f - fw);
+			min.y = std::clamp(framing.CentroY - fh * 0.5f, 0.0f, 1.0f - fh);
+			max = ImVec2(min.x + fw, min.y + fh);
+		}
+
+		Enquadramento ClampFraming(Enquadramento framing, int width, int height, ImVec2 area)
+		{
+			framing.Zoom = std::clamp(framing.Zoom, Enquadramento::ZoomMin, Enquadramento::ZoomMax);
+			ImVec2 r0, r1;
+			CoverRect(width, height, area, framing, r0, r1);
+			framing.CentroX = (r0.x + r1.x) * 0.5f;
+			framing.CentroY = (r0.y + r1.y) * 0.5f;
+			return framing;
+		}
+
+		float Magnification(const Theme& theme, std::string_view nome, const AnimatedImage& image, ImVec2 area)
+		{
+			if (!image.Valid || image.SourceWidth <= 0 || image.SourceHeight <= 0 || IsTooSmall(image))
+				return 1.0f; // imagem pequena aparece no tamanho original
+			const float sx = area.x / static_cast<float>(image.SourceWidth);
+			const float sy = area.y / static_cast<float>(image.SourceHeight);
+			if (theme.Encaixe == "ajustar")
+				return std::min(sx, sy);
+			if (theme.Encaixe == "esticar")
+				return std::max(sx, sy);
+			return std::max(sx, sy) * GetFraming(theme, nome, image.SourceWidth, image.SourceHeight).Zoom;
 		}
 
 		void DrawBackground(ImVec2 min, ImVec2 max)
@@ -291,9 +393,15 @@ namespace YimMenu::Wuluqiong
 			// Branco = imagem sem alteração de cor; só a transparência vem do tema
 			const ImU32 tint = ImGui::GetColorU32(ImVec4(1.0f, 1.0f, 1.0f, theme.OpacidadeFundo));
 
-			if (theme.Encaixe == "ajustar")
+			if (IsTooSmall(*s.Current))
 			{
-				// Imagem inteira; a sobra fica na cor Painéis
+				// Menor que o mínimo: no tamanho original, centralizada, seja qual for o encaixe
+				ImVec2 a(p0.x + (size.x - iw) * 0.5f, p0.y + (size.y - ih) * 0.5f);
+				draw->AddImage(s.Current->Id, a, ImVec2(a.x + iw, a.y + ih), uv0, uv1, tint);
+			}
+			else if (theme.Encaixe == "ajustar")
+			{
+				// Imagem inteira; a sobra fica na cor sólida Painéis
 				ImVec4 sobra = theme.Paineis;
 				sobra.w = theme.OpacidadeFundo;
 				draw->AddRectFilled(p0, p1, ImGui::GetColorU32(sobra), rounding, corners);
@@ -307,18 +415,14 @@ namespace YimMenu::Wuluqiong
 			{
 				draw->AddImageRounded(s.Current->Id, p0, p1, uv0, uv1, tint, rounding, corners);
 			}
-			else if (theme.Encaixe == "centralizar")
+			else // automatico: cobre a área mantendo a proporção, no enquadramento da imagem
 			{
-				ImVec2 a(p0.x + (size.x - iw) * 0.5f, p0.y + (size.y - ih) * 0.5f);
-				draw->AddImage(s.Current->Id, a, ImVec2(a.x + iw, a.y + ih), uv0, uv1, tint);
-			}
-			else // preencher: mantém a proporção e corta as sobras pelas UVs
-			{
-				float scale = std::max(size.x / iw, size.y / ih);
-				float fracX = std::min(1.0f, size.x / (iw * scale));
-				float fracY = std::min(1.0f, size.y / (ih * scale));
-				ImVec2 c0, c1;
-				SubUV(uv0, uv1, fracX, fracY, c0, c1);
+				const auto framing = GetFraming(theme, s.CurrentName, s.Current->Width, s.Current->Height);
+				ImVec2 r0, r1;
+				CoverRect(s.Current->Width, s.Current->Height, size, framing, r0, r1);
+				const ImVec2 du(uv1.x - uv0.x, uv1.y - uv0.y);
+				const ImVec2 c0(uv0.x + du.x * r0.x, uv0.y + du.y * r0.y);
+				const ImVec2 c1(uv0.x + du.x * r1.x, uv0.y + du.y * r1.y);
 				draw->AddImageRounded(s.Current->Id, p0, p1, c0, c1, tint, rounding, corners);
 			}
 
