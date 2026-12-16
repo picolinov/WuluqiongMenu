@@ -4,6 +4,7 @@
 #include "core/backend/FiberPool.hpp"
 #include "game/frontend/Menu.hpp"
 #include "wuluqiong/layout/LayoutState.hpp" // WULUQIONG: título de grupo do layout Wuluqiong
+#include "wuluqiong/layout/LayoutWidgets.hpp" // WULUQIONG: botões em fluxo no layout Wuluqiong
 
 namespace YimMenu
 {
@@ -32,6 +33,13 @@ namespace YimMenu
 			ImGui::PopFont();
 			ImGui::Separator();
 			ImGui::Spacing();
+		}
+
+		// WULUQIONG: no layout Wuluqiong os botões fluem e quebram linha; sem as subcolunas (que estouravam a coluna)
+		if (Wuluqiong::IsWuluqiongLayoutActive())
+		{
+			Wuluqiong::DrawGroupItems(m_Items);
+			return;
 		}
 
 		int item_count = 0;

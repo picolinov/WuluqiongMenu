@@ -27,6 +27,7 @@ namespace YimMenu::Wuluqiong
 		// Janela
 		float OpacidadePaineis = 0.55f; // 0 a 1
 		float Arredondamento = 3.0f;    // px
+		std::string TamanhoMenu = "normal"; // compacto, normal, grande (layout Wuluqiong)
 		std::string Titulo; // padrão: MenuName (Branding.hpp)
 		bool TituloItalico = true;
 		float TamanhoTitulo = 28.0f; // px, 18 a 40
@@ -53,6 +54,9 @@ namespace YimMenu::Wuluqiong
 
 	// Modos de encaixe do fundo (valores gravados no JSON)
 	inline constexpr std::array<std::string_view, 4> EncaixeValores{"preencher", "ajustar", "esticar", "centralizar"};
+	// Tamanhos do menu (valores gravados no JSON) e o tamanho em tela de 1080 px de altura
+	inline constexpr std::array<std::string_view, 3> TamanhoMenuValores{"compacto", "normal", "grande"};
+	inline constexpr std::array<ImVec2, 3> TamanhoMenuBase{ImVec2(720.0f, 500.0f), ImVec2(820.0f, 560.0f), ImVec2(960.0f, 660.0f)};
 
 	std::string ColorToHex(const ImVec4& color);
 	std::optional<ImVec4> HexToColor(std::string_view hex);

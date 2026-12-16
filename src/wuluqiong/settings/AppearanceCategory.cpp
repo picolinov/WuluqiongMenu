@@ -245,6 +245,28 @@ namespace YimMenu::Wuluqiong
 			if (ImGui::SliderFloat("##arredondamento", &theme.Arredondamento, 0.0f, 12.0f, "%.0f px"))
 				ApplyLive(theme);
 
+			// Tamanho fixo da janela do layout Wuluqiong (multiplicado pela escala da tela)
+			static constexpr std::array<const char*, 3> sizeLabels{"Compacto", "Normal", "Grande"};
+			static_assert(sizeLabels.size() == Wuluqiong::TamanhoMenuValores.size());
+			size_t sizeIndex = 1;
+			for (size_t i = 0; i < Wuluqiong::TamanhoMenuValores.size(); ++i)
+				if (theme.TamanhoMenu == Wuluqiong::TamanhoMenuValores[i])
+					sizeIndex = i;
+			ImGui::TextUnformatted("Tamanho do menu");
+			ImGui::SetNextItemWidth(-FLT_MIN);
+			if (ImGui::BeginCombo("##tamanhomenu", sizeLabels[sizeIndex]))
+			{
+				for (size_t i = 0; i < sizeLabels.size(); ++i)
+				{
+					if (ImGui::Selectable(sizeLabels[i], i == sizeIndex) && i != sizeIndex)
+					{
+						theme.TamanhoMenu = Wuluqiong::TamanhoMenuValores[i];
+						ApplyLive(theme);
+					}
+				}
+				ImGui::EndCombo();
+			}
+
 			// Título do cabeçalho
 			static char titleBuffer[64]{};
 			static bool editingTitle = false;

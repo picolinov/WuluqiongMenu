@@ -140,6 +140,7 @@ namespace YimMenu::Wuluqiong
 		};
 		json["opacidadePaineis"] = OpacidadePaineis;
 		json["arredondamento"] = Arredondamento;
+		json["tamanhoMenu"] = TamanhoMenu;
 		json["titulo"] = Titulo;
 		json["tituloItalico"] = TituloItalico;
 		json["tamanhoTitulo"] = TamanhoTitulo;
@@ -182,6 +183,9 @@ namespace YimMenu::Wuluqiong
 
 		ReadValue(json, "opacidadePaineis", t.OpacidadePaineis);
 		ReadValue(json, "arredondamento", t.Arredondamento);
+		ReadValue(json, "tamanhoMenu", t.TamanhoMenu);
+		if (std::ranges::find(TamanhoMenuValores, t.TamanhoMenu) == TamanhoMenuValores.end())
+			t.TamanhoMenu = "normal";
 		ReadValue(json, "titulo", t.Titulo);
 		ReadValue(json, "tituloItalico", t.TituloItalico);
 		ReadValue(json, "tamanhoTitulo", t.TamanhoTitulo);

@@ -3,6 +3,7 @@
 #include "core/commands/Commands.hpp"
 #include "core/commands/IntCommand.hpp"
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
+#include "wuluqiong/layout/LayoutWidgets.hpp" // WULUQIONG: alinhamento no layout Wuluqiong
 
 namespace YimMenu
 {
@@ -25,16 +26,16 @@ namespace YimMenu
 		auto label = m_LabelOverride.has_value() ? m_LabelOverride.value().c_str() : m_Command->GetLabel().c_str();
 		if (!m_Command->GetMinimum().has_value() || !m_Command->GetMaximum().has_value() || !m_useSlider)
 		{
-			ImGui::SetNextItemWidth(150);
-			if (ImGui::InputInt(label, &value))
+			auto fittedLabel = Wuluqiong::PrepareLabeledWidget(label, 150); // WULUQIONG: largura/rótulo no layout Wuluqiong
+			if (ImGui::InputInt(fittedLabel.c_str(), &value))
 			{
 				m_Command->SetState(value);
 			}
 		}
 		else
 		{
-			ImGui::SetNextItemWidth(150);
-			if (ImGui::SliderInt(label, &value, m_Command->GetMinimum().value(), m_Command->GetMaximum().value()))
+			auto fittedLabel = Wuluqiong::PrepareLabeledWidget(label, 150); // WULUQIONG: largura/rótulo no layout Wuluqiong
+			if (ImGui::SliderInt(fittedLabel.c_str(), &value, m_Command->GetMinimum().value(), m_Command->GetMaximum().value()))
 			{
 				m_Command->SetState(value);
 			}

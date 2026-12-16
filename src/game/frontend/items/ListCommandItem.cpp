@@ -3,6 +3,7 @@
 #include "core/commands/Commands.hpp"
 #include "core/commands/ListCommand.hpp"
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
+#include "wuluqiong/layout/LayoutWidgets.hpp" // WULUQIONG: alinhamento no layout Wuluqiong
 
 namespace YimMenu
 {
@@ -49,8 +50,8 @@ namespace YimMenu
 			m_ItemWidth = size.x + 40.0f;
 		}
 
-		ImGui::SetNextItemWidth(m_ItemWidth.value());
-		if (ImGui::BeginCombo(m_LabelOverride.value_or(m_Command->GetLabel()).c_str(), m_SelectedItem.value().c_str()))
+		auto fittedLabel = Wuluqiong::PrepareLabeledWidget(m_LabelOverride.value_or(m_Command->GetLabel()), m_ItemWidth.value()); // WULUQIONG: largura/rótulo no layout Wuluqiong
+		if (ImGui::BeginCombo(fittedLabel.c_str(), m_SelectedItem.value().c_str()))
 		{
 			for (auto& el : list)
 			{

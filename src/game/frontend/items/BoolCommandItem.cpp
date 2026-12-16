@@ -3,6 +3,7 @@
 #include "core/commands/Command.hpp"
 #include "core/commands/LoopedCommand.hpp"
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
+#include "wuluqiong/layout/LayoutWidgets.hpp" // WULUQIONG: alinhamento no layout Wuluqiong
 
 namespace YimMenu
 {
@@ -21,8 +22,12 @@ namespace YimMenu
 		}
 
 		bool enabled = m_Command->GetState();
-		if (ImGui::Toggle(m_LabelOverride.has_value() ? m_LabelOverride.value().data() : m_Command->GetLabel().data(), &enabled))
+		// WULUQIONG: no layout Wuluqiong o rótulo é ajustado à coluna (quebra/corta); nos outros, igual ao original
+		std::string_view label = m_LabelOverride.has_value() ? m_LabelOverride.value() : m_Command->GetLabel();
+		Wuluqiong::BeginInlineLabeled();
+		if (ImGui::Toggle(Wuluqiong::WidgetLabel(label).c_str(), &enabled))
 			m_Command->SetState(enabled);
+		Wuluqiong::EndInlineLabeled(label);
 
 		// TODO: refactor this
 
@@ -30,7 +35,7 @@ namespace YimMenu
 
 		if (ImGui::IsItemHovered())
 		{
-			ImGui::SetTooltip("%s", m_Command->GetDescription().data());
+			ImGui::SetTooltip("%s", Wuluqiong::DecorateTooltip(m_Command->GetDescription()).c_str()); // WULUQIONG: rótulo cortado vai para o tooltip
 			if (GetAsyncKeyState(VK_OEM_3) & 0x8000)
 				ImGui::OpenPopup(std::format("{} Hotkey", m_Command->GetLabel()).data());
 		}
