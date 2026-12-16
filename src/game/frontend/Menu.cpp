@@ -15,6 +15,7 @@
 #include "core/filemgr/FileMgr.hpp" // WULUQIONG: imgui.ini na pasta do FileMgr
 #include "wuluqiong/layout/TitleFont.hpp" // WULUQIONG: fonte negrita do título do cabeçalho
 #include "wuluqiong/theme/FontManager.hpp" // WULUQIONG: fonte principal escolhida no tema
+#include "wuluqiong/MenuLayout.hpp" // WULUQIONG: reorganização das abas
 
 namespace YimMenu
 {
@@ -30,6 +31,7 @@ namespace YimMenu
 		UIManager::AddSubmenu(std::make_shared<Submenus::Recovery>());
 		UIManager::AddSubmenu(std::make_shared<Submenus::Settings>());
 		UIManager::AddSubmenu(std::make_shared<Submenus::Debug>());
+		Wuluqiong::ApplyWuluqiongLayout(); // WULUQIONG: abas e categorias na estrutura do Wuluqiong (sem mudar os construtores originais)
 
 		Renderer::AddRendererCallback(
 		    [&] {

@@ -40,6 +40,24 @@ namespace YimMenu
 			m_ActiveSubmenu = m_Submenus.empty() ? nullptr : m_Submenus.front();
 	}
 
+	// WULUQIONG: ordem dos submenus (src/wuluqiong/MenuLayout.cpp)
+	void UIManager::SetSubmenuOrderImpl(const std::vector<std::string_view>& names)
+	{
+		std::vector<std::shared_ptr<Submenu>> ordered;
+		ordered.reserve(m_Submenus.size());
+
+		for (auto name : names)
+			for (const auto& submenu : m_Submenus)
+				if (submenu && submenu->m_Name == name && std::ranges::find(ordered, submenu) == ordered.end())
+					ordered.push_back(submenu);
+
+		for (const auto& submenu : m_Submenus)
+			if (std::ranges::find(ordered, submenu) == ordered.end())
+				ordered.push_back(submenu);
+
+		m_Submenus = std::move(ordered);
+	}
+
 	void UIManager::SetActiveSubmenuImpl(const std::shared_ptr<Submenu> submenu)
 	{
 		m_ActiveSubmenu = submenu;

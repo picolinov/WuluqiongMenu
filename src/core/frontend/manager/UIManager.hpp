@@ -73,6 +73,12 @@ namespace YimMenu
 			return GetInstance().m_OptionsFont;
 		}
 
+		// WULUQIONG: reordena a lista de submenus pelos nomes internos (os que não estão na lista vão para o fim, na ordem atual)
+		static void SetSubmenuOrder(const std::vector<std::string_view>& names)
+		{
+			GetInstance().SetSubmenuOrderImpl(names);
+		}
+
 	private:
 		static inline UIManager& GetInstance()
 		{
@@ -82,6 +88,7 @@ namespace YimMenu
 
 		void AddSubmenuImpl(const std::shared_ptr<Submenu>&& submenu);
 		void RemoveSubmenuImpl(const std::shared_ptr<Submenu>& submenu);
+		void SetSubmenuOrderImpl(const std::vector<std::string_view>& names); // WULUQIONG: ordem dos submenus
 		void SetActiveSubmenuImpl(const std::shared_ptr<Submenu> submenu);
 		void DrawImpl();
 		std::shared_ptr<Submenu> GetActiveSubmenuImpl();
