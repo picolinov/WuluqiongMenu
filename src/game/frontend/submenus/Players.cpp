@@ -8,6 +8,7 @@
 #include "game/backend/PlayerData.hpp"
 #include "game/backend/Players.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -99,7 +100,7 @@ namespace YimMenu::Submenus
 		}
 		else
 		{
-			if (ImGui::BeginCombo("Players", YimMenu::Players::GetSelected().GetName()))
+			if (ImGui::BeginCombo(Wuluqiong::TrLabel("Players"), YimMenu::Players::GetSelected().GetName())) // WULUQIONG: texto traduzido
 			{
 				for (auto& [id, player] : sortedPlayers)
 				{

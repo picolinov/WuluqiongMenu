@@ -36,7 +36,49 @@ namespace YimMenu::Wuluqiong
 			return GetAppDataRoot() / "lang";
 		}
 
-		size_t Merge(Dictionary& dictionary, const nlohmann::json& json)
+		// Marcadores de formato na ordem: %d, %.2f, %s... (printf do ImGui) e {}, {:.2f}... (std::format).
+		// "%%", "{{" e "}}" são texto, não marcadores.
+		std::vector<std::string_view> FormatMarkers(std::string_view text)
+		{
+			std::vector<std::string_view> markers;
+			for (size_t i = 0; i < text.size(); ++i)
+			{
+				const char c = text[i];
+				const bool doubled = i + 1 < text.size() && text[i + 1] == c;
+				if ((c == '%' || c == '{' || c == '}') && doubled)
+				{
+					++i;
+					continue;
+				}
+				if (c == '%')
+				{
+					size_t end = i + 1;
+					while (end < text.size() && std::string_view("-+ #0123456789.lhzjt").find(text[end]) != std::string_view::npos)
+						++end;
+					if (end < text.size())
+						++end; // conversão (d, s, f, X...)
+					markers.push_back(text.substr(i, end - i));
+					i = end - 1;
+				}
+				else if (c == '{')
+				{
+					const auto close = text.find('}', i);
+					if (close == std::string_view::npos)
+						break;
+					markers.push_back(text.substr(i, close - i + 1));
+					i = close;
+				}
+			}
+			return markers;
+		}
+
+		struct Translations
+		{
+			Dictionary Map;
+			StringSet Values; // textos já em português: não contam como "sem tradução"
+		};
+
+		size_t Merge(Translations& translations, const nlohmann::json& json, std::string_view source)
 		{
 			size_t count = 0;
 			if (!json.is_object())
@@ -45,22 +87,32 @@ namespace YimMenu::Wuluqiong
 			{
 				if (!portuguese.is_string() || english.empty())
 					continue;
-				dictionary[english] = portuguese.get<std::string>();
+				auto text = portuguese.get<std::string>();
+				if (text.empty())
+					continue;
+				// Marcador trocado ou faltando quebraria o printf/std::format (pode fechar o jogo)
+				if (FormatMarkers(english) != FormatMarkers(text))
+				{
+					LOGF(WARNING, "{}: traducao ignorada, marcadores diferentes do original: {}", source, english);
+					continue;
+				}
+				translations.Values.emplace(text);
+				translations.Map[english] = std::move(text);
 				++count;
 			}
 			return count;
 		}
 
 		// Carregado uma vez; depois disso só é lido (seguro entre threads)
-		const Dictionary& GetDictionary()
+		const Translations& GetTranslations()
 		{
-			static const Dictionary dictionary = [] {
-				Dictionary out;
+			static const Translations translations = [] {
+				Translations out;
 				auto embedded = nlohmann::json::parse(std::string_view(reinterpret_cast<const char*>(EmbeddedPtBR), EmbeddedPtBRSize), nullptr, false);
 				if (embedded.is_discarded())
 					LOG(WARNING) << "Traducao embutida invalida (translations/pt_BR.json).";
 				else
-					Merge(out, embedded);
+					Merge(out, embedded, "translations/pt_BR.json");
 
 				std::error_code ec;
 				const auto user = LangFolder() / "pt_BR.json";
@@ -71,11 +123,11 @@ namespace YimMenu::Wuluqiong
 					if (json.is_discarded())
 						LOG(WARNING) << "lang\\pt_BR.json invalido; usando so a traducao embutida.";
 					else
-						LOGF(INFO, "lang\\pt_BR.json: {} traducao(oes) aplicada(s) por cima da embutida.", Merge(out, json));
+						LOGF(INFO, "lang\\pt_BR.json: {} traducao(oes) aplicada(s) por cima da embutida.", Merge(out, json, "lang\\pt_BR.json"));
 				}
 				return out;
 			}();
-			return dictionary;
+			return translations;
 		}
 
 		// Texto sem tradução: grava uma vez em lang\faltando.txt
@@ -117,11 +169,12 @@ namespace YimMenu::Wuluqiong
 		if (english.empty() || !IsPortuguese())
 			return english;
 
-		const auto& dictionary = GetDictionary();
-		if (auto it = dictionary.find(english); it != dictionary.end())
+		const auto& translations = GetTranslations();
+		if (auto it = translations.Map.find(english); it != translations.Map.end())
 			return it->second;
 
-		if (g_LogMissing.GetState())
+		// Texto já traduzido antes (ex.: notificação montada com TrFormat) não é "sem tradução"
+		if (g_LogMissing.GetState() && !translations.Values.contains(english))
 			LogMissing(english);
 		return english;
 	}
@@ -148,6 +201,12 @@ namespace YimMenu::Wuluqiong
 		const auto id = fixedId == std::string_view::npos ? english : english.substr(fixedId + 3);
 
 		auto& buffer = NextBuffer();
+		if (visible.empty())
+		{
+			// Sem texto visível ("##filtro"): o ID não depende do idioma, fica como está
+			buffer.assign(english);
+			return buffer.c_str();
+		}
 		buffer.assign(Tr(visible));
 		buffer.append("###");
 		buffer.append(id);

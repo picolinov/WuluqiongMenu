@@ -19,7 +19,7 @@ namespace YimMenu
 	{
 		if (!m_Command)
 		{
-			ImGui::Text("Unknown!");
+			ImGui::Text("%s", Wuluqiong::TrC("Unknown!")); // WULUQIONG: texto traduzido
 			return;
 		}
 
@@ -32,23 +32,23 @@ namespace YimMenu
 		if (Self::GetPed())
 		{
 			ImGui::SameLine();
-			if (ImGui::Button("Current"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Current"))) // WULUQIONG: texto traduzido
 				m_Command->SetState(Self::GetPed().GetPosition());
 		}
 		ImGui::SameLine();
-		if (ImGui::Button("Saved..."))
+		if (ImGui::Button(Wuluqiong::TrLabel("Saved..."))) // WULUQIONG: texto traduzido
 			ImGui::OpenPopup("##saved");
 
 		if (ImGui::BeginPopup("##saved", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize))
 		{
-			ImGui::Text("Click on a location to select it. Add more at Teleport > Saved");
-			InputTextWithHint("##filter", "Search", &m_CurrentFilter).Draw();
+			ImGui::Text("%s", Wuluqiong::TrC("Click on a location to select it. Add more at Teleport > Saved")); // WULUQIONG: texto traduzido
+			InputTextWithHint("##filter", Wuluqiong::TrC("Search"), &m_CurrentFilter).Draw(); // WULUQIONG: texto traduzido
 
 			const float max_length = *Pointers.ScreenResY / 3.2;
 
 			// TODO: duplicated code
 			ImGui::BeginGroup();
-			ImGui::Text("Categories");
+			ImGui::Text("%s", Wuluqiong::TrC("Categories")); // WULUQIONG: texto traduzido
 
 			if (ImGui::BeginListBox("##categories", {200, max_length}))
 			{
@@ -69,7 +69,7 @@ namespace YimMenu
 			ImGui::EndGroup();
 			ImGui::SameLine();
 			ImGui::BeginGroup();
-			ImGui::Text("Locations");
+			ImGui::Text("%s", Wuluqiong::TrC("Locations")); // WULUQIONG: texto traduzido
 			if (ImGui::BeginListBox("##saved_locs", {200, max_length}))
 			{
 				if (SavedLocations::GetAllSavedLocations().find(m_CurrentCategory) != SavedLocations::GetAllSavedLocations().end())
@@ -103,7 +103,7 @@ namespace YimMenu
 
 			ImGui::EndGroup();
 
-			if (ImGui::Button("Close"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Close"))) // WULUQIONG: texto traduzido
 			{
 				ImGui::CloseCurrentPopup();
 			}

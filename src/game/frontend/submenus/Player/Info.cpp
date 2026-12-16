@@ -8,6 +8,7 @@
 #include "game/gta/Natives.hpp"
 #include "types/network/CNetGamePlayer.hpp"
 #include "types/network/rlGamerInfo.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -33,32 +34,32 @@ namespace YimMenu::Submenus
 		playerOptionsGroup->AddItem(std::make_shared<ImGuiItem>([] {
 			if (Players::GetSelected().IsValid())
 			{
-				ImGui::Text("Rank: %d (%d RP)", Players::GetSelected().GetRank(), Players::GetSelected().GetRP());
-				ImGui::Text("Money: %d", Players::GetSelected().GetMoney());
+				ImGui::Text(Wuluqiong::TrC("Rank: %d (%d RP)"), Players::GetSelected().GetRank(), Players::GetSelected().GetRP()); // WULUQIONG: texto traduzido
+				ImGui::Text(Wuluqiong::TrC("Money: %d"), Players::GetSelected().GetMoney()); // WULUQIONG: texto traduzido
 
 				if (Players::GetSelected().GetPed())
 				{
 					auto health = Players::GetSelected().GetPed().GetHealth();
 					auto maxHealth = Players::GetSelected().GetPed().GetMaxHealth();
-					std::string healthStr = std::format("HP: {}/{} ({:.2f}%)", health, maxHealth, (float)health / maxHealth * 100.0f);
+					std::string healthStr = Wuluqiong::TrFormat("HP: {}/{} ({:.2f}%)", health, maxHealth, (float)health / maxHealth * 100.0f); // WULUQIONG: texto traduzido
 					ImGui::Text("%s", healthStr.c_str());
 
 					auto coords = Players::GetSelected().GetPed().GetPosition();
-					ImGui::Text("Coords: %.2f, %.2f, %.2f", coords.x, coords.y, coords.z);
+					ImGui::Text(Wuluqiong::TrC("Coords: %.2f, %.2f, %.2f"), coords.x, coords.y, coords.z); // WULUQIONG: texto traduzido
 
 					auto distance = Players::GetSelected().GetPed().GetPosition().GetDistance(Self::GetPed().GetPosition());
-					ImGui::Text("Distance: %.2f", distance);
+					ImGui::Text(Wuluqiong::TrC("Distance: %.2f"), distance); // WULUQIONG: texto traduzido
 				}
 				else
 				{
-					ImGui::Text("Ped missing or deleted");
+					ImGui::Text("%s", Wuluqiong::TrC("Ped missing or deleted")); // WULUQIONG: texto traduzido
 				}
 
 				auto rid1 = Players::GetSelected().GetRID();
 
 				std::string ridStr = std::to_string(rid1);
 
-				ImGui::Text("RID:");
+				ImGui::Text("%s", Wuluqiong::TrC("RID:")); // WULUQIONG: texto traduzido
 				ImGui::SameLine();
 				if (ImGui::SmallButton(std::to_string(rid1).c_str()))
 				{
@@ -69,7 +70,7 @@ namespace YimMenu::Submenus
 				switch (platformAccountId.m_Platform)
 				{
 				case PlatformAccountId::PLATFORM_XBOX:
-					ImGui::Text("Xbox User ID:");
+					ImGui::Text("%s", Wuluqiong::TrC("Xbox User ID:")); // WULUQIONG: texto traduzido
 					ImGui::SameLine();
 					if (ImGui::SmallButton(std::to_string(platformAccountId.m_XboxUserId).c_str()))
 					{
@@ -77,7 +78,7 @@ namespace YimMenu::Submenus
 					}
 					break;
 				case PlatformAccountId::PLATFORM_STEAM:
-					ImGui::Text("Steam ID:");
+					ImGui::Text("%s", Wuluqiong::TrC("Steam ID:")); // WULUQIONG: texto traduzido
 					ImGui::SameLine();
 					if (ImGui::SmallButton(std::to_string(platformAccountId.m_SteamId).c_str()))
 					{
@@ -85,7 +86,7 @@ namespace YimMenu::Submenus
 					}
 					break;
 				case PlatformAccountId::PLATFORM_EPIC:
-					ImGui::Text("Epic Account ID:");
+					ImGui::Text("%s", Wuluqiong::TrC("Epic Account ID:")); // WULUQIONG: texto traduzido
 					ImGui::SameLine();
 					if (ImGui::SmallButton(platformAccountId.m_EpicAccountId))
 					{
@@ -101,42 +102,42 @@ namespace YimMenu::Submenus
 
 				auto addr2 = BuildIPStr(ip.m_IpAddress.m_Field1, ip.m_IpAddress.m_Field2, ip.m_IpAddress.m_Field3, ip.m_IpAddress.m_Field4);
 
-				ImGui::Text("IP Address:");
+				ImGui::Text("%s", Wuluqiong::TrC("IP Address:")); // WULUQIONG: texto traduzido
 				ImGui::SameLine();
 				if (ImGui::SmallButton(addr2.c_str()))
 				{
 					ImGui::SetClipboardText(addr2.c_str());
 				}
 
-				if (ImGui::Button("Add to Saved"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Add to Saved"))) // WULUQIONG: texto traduzido
 					SavedPlayers::GetPlayerData(Players::GetSelected());
 				ImGui::SameLine();
-				if (ImGui::Button("View SC Profile"))
+				if (ImGui::Button(Wuluqiong::TrLabel("View SC Profile"))) // WULUQIONG: texto traduzido
 					FiberPool::Push([] {
 						uint64_t handle[13];
 						NETWORK::NETWORK_HANDLE_FROM_PLAYER(Players::GetSelected().GetId(), handle, std::size(handle));
 						NETWORK::NETWORK_SHOW_PROFILE_UI(handle);
 					});
 				ImGui::SameLine();
-				if (ImGui::Button("Add Friend"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Add Friend"))) // WULUQIONG: texto traduzido
 					FiberPool::Push([] {
 						uint64_t handle[13];
 						NETWORK::NETWORK_HANDLE_FROM_PLAYER(Players::GetSelected().GetId(), handle, std::size(handle));
 						NETWORK::NETWORK_ADD_FRIEND(handle, "");
 					});
 
-				if (ImGui::Button("More Info"))
-					ImGui::OpenPopup("More Info");
+				if (ImGui::Button(Wuluqiong::TrLabel("More Info"))) // WULUQIONG: texto traduzido
+					ImGui::OpenPopup(Wuluqiong::TrLabel("More Info")); // WULUQIONG: texto traduzido
 
 				ImGui::SetNextWindowPos(ImVec2(ImGui::GetIO().DisplaySize.x * 0.5f, ImGui::GetIO().DisplaySize.y * 0.5f), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
-				if (ImGui::BeginPopupModal("More Info", nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_Modal | ImGuiWindowFlags_AlwaysAutoResize))
+				if (ImGui::BeginPopupModal(Wuluqiong::TrLabel("More Info"), nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_Modal | ImGuiWindowFlags_AlwaysAutoResize)) // WULUQIONG: texto traduzido
 				{
-					ImGui::Text("Average Latency: %.2f", Players::GetSelected().GetAverageLatency());
-					ImGui::Text("Packet Loss: %.2f", Players::GetSelected().GetAveragePacketLoss());
+					ImGui::Text(Wuluqiong::TrC("Average Latency: %.2f"), Players::GetSelected().GetAverageLatency()); // WULUQIONG: texto traduzido
+					ImGui::Text(Wuluqiong::TrC("Packet Loss: %.2f"), Players::GetSelected().GetAveragePacketLoss()); // WULUQIONG: texto traduzido
 
 					ImGui::Spacing();
 
-					if (ImGui::Button("Close") || ((!ImGui::IsWindowHovered() && !ImGui::IsAnyItemHovered()) && ImGui::IsMouseClicked(ImGuiMouseButton_Left)))
+					if (ImGui::Button(Wuluqiong::TrLabel("Close")) || ((!ImGui::IsWindowHovered() && !ImGui::IsAnyItemHovered()) && ImGui::IsMouseClicked(ImGuiMouseButton_Left))) // WULUQIONG: texto traduzido
 						ImGui::CloseCurrentPopup();
 
 					ImGui::EndPopup();
@@ -145,7 +146,7 @@ namespace YimMenu::Submenus
 			else
 			{
 				Players::SetSelected(Self::GetPlayer());
-				ImGui::Text("No players yet!");
+				ImGui::Text("%s", Wuluqiong::TrC("No players yet!")); // WULUQIONG: texto traduzido
 			}
 		}));
 

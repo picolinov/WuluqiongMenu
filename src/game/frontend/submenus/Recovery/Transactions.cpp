@@ -9,6 +9,7 @@
 #include "game/pointers/Pointers.hpp"
 #include "types/netshop/CNetShopTransaction.hpp"
 #include "types/netshop/netCatalogBaseItem.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -220,7 +221,7 @@ namespace YimMenu::Submenus
 						if (!NETSHOPPING::NET_GAMESERVER_BASKET_ADD_ITEM(&scr_item, item.m_Quantity))
 						{
 							Notifications::Show("Transactions",
-							    std::format("Failed to add {} (x{}) to basket", item.m_PrimaryItem.m_Name, item.m_Quantity),
+							    Wuluqiong::TrFormat("Failed to add {} (x{}) to basket", item.m_PrimaryItem.m_Name, item.m_Quantity), // WULUQIONG: texto traduzido
 							    NotificationType::Error);
 							txn_failed = true;
 							NETSHOPPING::NET_GAMESERVER_BASKET_END();
@@ -382,8 +383,8 @@ namespace YimMenu::Submenus
 		ImGui::SetNextItemWidth(340.0f);
 		if (
 		    required ?
-		        ImGui::InputText(label.data(), item.m_Name, sizeof(item.m_Name)) :
-		        ImGui::InputTextWithHint(label.data(), "Optional", item.m_Name, sizeof(item.m_Name)))
+		        ImGui::InputText(Wuluqiong::TrLabel(label), item.m_Name, sizeof(item.m_Name)) : // WULUQIONG: texto traduzido
+		        ImGui::InputTextWithHint(Wuluqiong::TrLabel(label), Wuluqiong::TrC("Optional"), item.m_Name, sizeof(item.m_Name))) // WULUQIONG: texto traduzido
 		{
 			item.m_Hash = Joaat(item.m_Name);
 			if (auto cat_item = Pointers.GetCatalogItem(Pointers.NetCatalog, &item.m_Hash))
@@ -403,7 +404,7 @@ namespace YimMenu::Submenus
 
 		if (!item.m_IsValid && !empty)
 		{
-			SetTransactionError("Item not found!");
+			SetTransactionError(Wuluqiong::Tr("Item not found!")); // WULUQIONG: texto traduzido
 			is_valid = false;
 			return false;
 		}
@@ -411,7 +412,7 @@ namespace YimMenu::Submenus
 		// TODO: maybe not check this every tick?
 		if (BANNED_ITEM_HASHES.contains(item.m_Hash))
 		{
-			SetTransactionError("This item has been blocked for your safety");
+			SetTransactionError(Wuluqiong::Tr("This item has been blocked for your safety")); // WULUQIONG: texto traduzido
 			is_valid = false;
 			return false;
 		}
@@ -420,13 +421,13 @@ namespace YimMenu::Submenus
 		{
 			if (info.m_Type == TransactionInfo::Type::SERVICE)
 			{
-				SetTransactionError(std::format("Item category {} does not match txn category {}", CategoryNameFromHash(item.m_IntendedCategory), info.m_Category.m_Name));
+				SetTransactionError(Wuluqiong::TrFormat("Item category {} does not match txn category {}", CategoryNameFromHash(item.m_IntendedCategory), info.m_Category.m_Name)); // WULUQIONG: texto traduzido
 				is_valid = false;
 				return false;
 			}
 			else
 			{
-				SetTransactionWarning(std::format("Item category {} does not match txn category {}", CategoryNameFromHash(item.m_IntendedCategory), info.m_Category.m_Name));
+				SetTransactionWarning(Wuluqiong::TrFormat("Item category {} does not match txn category {}", CategoryNameFromHash(item.m_IntendedCategory), info.m_Category.m_Name)); // WULUQIONG: texto traduzido
 			}
 		}
 
@@ -455,19 +456,19 @@ namespace YimMenu::Submenus
 			}
 
 			ImGui::SetNextItemWidth(180.0f);
-			if (ImGui::InputScalar("Quantity", ImGuiDataType_U32, &item.m_Quantity))
+			if (ImGui::InputScalar(Wuluqiong::TrLabel("Quantity"), ImGuiDataType_U32, &item.m_Quantity)) // WULUQIONG: texto traduzido
 			{
 				if (item.m_Quantity == 0)
 					item_to_delete = i; // assume the user wants this item gone
 			}
 
 			ImGui::SetNextItemWidth(180.0f);
-			ImGui::InputInt("Price", &item.m_Price);
+			ImGui::InputInt(Wuluqiong::TrLabel("Price"), &item.m_Price); // WULUQIONG: texto traduzido
 
 			ImGui::SetNextItemWidth(180.0f);
-			ImGui::InputInt("Stat Value", &item.m_StatValue); // I'm not actually sure what this does ngl
+			ImGui::InputInt(Wuluqiong::TrLabel("Stat Value"), &item.m_StatValue); // I'm not actually sure what this does ngl (WULUQIONG: texto traduzido)
 
-			if (info.m_Basket.m_BasketItems.size() > 1 && ImGui::Button("Delete"))
+			if (info.m_Basket.m_BasketItems.size() > 1 && ImGui::Button(Wuluqiong::TrLabel("Delete"))) // WULUQIONG: texto traduzido
 				item_to_delete = i;
 			ImGui::PopID();
 
@@ -478,7 +479,7 @@ namespace YimMenu::Submenus
 		if (item_to_delete.has_value())
 			info.m_Basket.m_BasketItems.erase(std::next(info.m_Basket.m_BasketItems.begin(), *item_to_delete));
 
-		if (ImGui::Button("Add Item"))
+		if (ImGui::Button(Wuluqiong::TrLabel("Add Item"))) // WULUQIONG: texto traduzido
 		{
 			info.m_Basket.m_BasketItems.push_back({});
 		}
@@ -491,10 +492,10 @@ namespace YimMenu::Submenus
 		if (info.m_Service.m_Item.m_IntendedPrice != 0 || info.m_Action.m_Hash != "NET_SHOP_ACTION_EARN"_J)
 		{
 			ImGui::SetNextItemWidth(180.0f);
-			ImGui::InputInt("Price", &info.m_Service.m_Price);
+			ImGui::InputInt(Wuluqiong::TrLabel("Price"), &info.m_Service.m_Price); // WULUQIONG: texto traduzido
 			if (info.m_Service.m_Price > info.m_Service.m_Item.m_IntendedPrice && info.m_Action.m_Hash == "NET_SHOP_ACTION_EARN"_J)
 			{
-				SetTransactionError(std::format("Item price exceeds maximum allowed ({})", info.m_Service.m_Item.m_IntendedPrice));
+				SetTransactionError(Wuluqiong::TrFormat("Item price exceeds maximum allowed ({})", info.m_Service.m_Item.m_IntendedPrice)); // WULUQIONG: texto traduzido
 				txn_valid = false;
 			}
 		}
@@ -507,25 +508,25 @@ namespace YimMenu::Submenus
 
 		normal->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!NativeInvoker::AreHandlersCached())
-				return ImGui::TextDisabled("Natives not cached yet");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Natives not cached yet")); // WULUQIONG: texto traduzido
 
 			if (AnticheatBypass::IsFSLProvidingLocalSaves())
-				return ImGui::TextDisabled("Transactions are not supported with FSL local saves enabled");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Transactions are not supported with FSL local saves enabled")); // WULUQIONG: texto traduzido
 
 			if (!NETSHOPPING::NET_GAMESERVER_CATALOG_IS_VALID())
-				return ImGui::TextDisabled("Catalog not loaded yet");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Catalog not loaded yet")); // WULUQIONG: texto traduzido
 
-			ImGui::Text("Warning: You are solely responsible for what you do with this tool. If you don't know what you're doing, you'll likely get banned");
+			ImGui::Text("%s", Wuluqiong::TrC("Warning: You are solely responsible for what you do with this tool. If you don't know what you're doing, you'll likely get banned")); // WULUQIONG: texto traduzido
 
 			static TransactionInfo info{};
 			bool txn_valid{true};
 
 			ImGui::SetNextItemWidth(180.0f);
-			if (ImGui::Combo("Type", reinterpret_cast<int*>(&info.m_Type), "Basket\0Service\0"))
+			if (ImGui::Combo(Wuluqiong::TrLabel("Type"), reinterpret_cast<int*>(&info.m_Type), "Basket\0Service\0")) // WULUQIONG: texto traduzido
 				OnTransactionTypeChanged(info);
 
 			ImGui::SetNextItemWidth(250.0f);
-			if (ImGui::BeginCombo("Category", info.m_Category.m_Name))
+			if (ImGui::BeginCombo(Wuluqiong::TrLabel("Category"), info.m_Category.m_Name)) // WULUQIONG: texto traduzido
 			{
 				for (auto& item : NET_SHOP_CATEGORIES)
 				{
@@ -545,7 +546,7 @@ namespace YimMenu::Submenus
 			}
 
 			ImGui::SetNextItemWidth(250.0f);
-			if (ImGui::BeginCombo("Action", info.m_Action.m_Name))
+			if (ImGui::BeginCombo(Wuluqiong::TrLabel("Action"), info.m_Action.m_Name)) // WULUQIONG: texto traduzido
 			{
 				for (auto& item : NET_SHOP_ACTIONS)
 				{
@@ -578,12 +579,12 @@ namespace YimMenu::Submenus
 			ImGui::Separator();
 
 			ImGui::BeginDisabled(!txn_valid);
-			if (ImGui::Button("Trigger"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Trigger"))) // WULUQIONG: texto traduzido
 				FiberPool::Push([] {
 					ProcessTransaction(info);
 				});
 			if (!txn_valid && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-				ImGui::SetTooltip("The transaction isn't valid. Ensure that all fields are filled out correctly");
+				ImGui::SetTooltip("%s", Wuluqiong::TrC("The transaction isn't valid. Ensure that all fields are filled out correctly")); // WULUQIONG: texto traduzido
 			ImGui::EndDisabled();
 		}));
 

@@ -18,7 +18,7 @@ namespace YimMenu
 	{
 		if (!m_Command)
 		{
-			ImGui::Text("Unknown!");
+			ImGui::Text("%s", Wuluqiong::TrC("Unknown!")); // WULUQIONG: texto traduzido
 			return;
 		}
 
@@ -46,7 +46,7 @@ namespace YimMenu
 		ImGui::SetNextWindowSize(ImVec2(500, 120));
 		if (ImGui::BeginPopupModal(windowLabel.data(), nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar))
 		{
-			ImGui::BulletText("Enter a keystroke");
+			ImGui::BulletText("%s", Wuluqiong::TrC("Enter a keystroke")); // WULUQIONG: texto traduzido
 
 			ImGui::Separator();
 
@@ -56,7 +56,7 @@ namespace YimMenu
 				DrawHotkey(&it->second, m_Command->GetLabel());
 
 			ImGui::Spacing();
-			if (ImGui::Button("Close") || ((!ImGui::IsWindowHovered() && !ImGui::IsAnyItemHovered()) && ImGui::IsMouseClicked(ImGuiMouseButton_Left)))
+			if (ImGui::Button(Wuluqiong::TrLabel("Close")) || ((!ImGui::IsWindowHovered() && !ImGui::IsAnyItemHovered()) && ImGui::IsMouseClicked(ImGuiMouseButton_Left))) // WULUQIONG: texto traduzido
 			{
 				HotkeySystem::SetBeingModifed(false);
 				ImGui::CloseCurrentPopup();

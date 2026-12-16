@@ -8,6 +8,7 @@
 #include "core/util/Strings.hpp"
 #include "game/gta/Vehicle.hpp"
 #include "game/gta/data/VehicleValues.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu
 {
@@ -168,10 +169,10 @@ namespace YimMenu
 				{
 					if (spawnInside)
 						Self::GetPed().SetInVehicle(veh.GetHandle());
-					Notifications::Show("Persist Car", std::format("Spawned {}", fileName), NotificationType::Success);
+					Notifications::Show("Persist Car", Wuluqiong::TrFormat("Spawned {}", fileName), NotificationType::Success); // WULUQIONG: texto traduzido
 				}
 				else
-					Notifications::Show("Persist Car", std::format("Unable to spawn {}", fileName), NotificationType::Error);
+					Notifications::Show("Persist Car", Wuluqiong::TrFormat("Unable to spawn {}", fileName), NotificationType::Error); // WULUQIONG: texto traduzido
 			}
 			catch (std::exception& e)
 			{

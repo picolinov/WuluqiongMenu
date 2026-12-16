@@ -13,6 +13,7 @@
 #include "types/script/CGameScriptHandlerNetComponent.hpp"
 #include "types/network/CNetGamePlayer.hpp"
 #include "misc/cpp/imgui_stdlib.h"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -59,7 +60,7 @@ namespace YimMenu::Submenus
 		ImGui::SetNextItemWidth(150);
 		ImGui::InputText("##jumpoffset", offsetInput, IM_ARRAYSIZE(offsetInput));
 		ImGui::SameLine();
-		if (ImGui::Button("Jump to Offset"))
+		if (ImGui::Button(Wuluqiong::TrLabel("Jump to Offset"))) // WULUQIONG: texto traduzido
 		{
 			char* end = nullptr;
 			std::uint32_t offset = strtoul(offsetInput, &end, 0);
@@ -112,7 +113,7 @@ namespace YimMenu::Submenus
 						}
 						ImGui::PopID();
 						if (ImGui::IsItemActive() && ImGui::IsItemHovered())
-							ImGui::SetTooltip("Press ENTER to write.");
+							ImGui::SetTooltip("%s", Wuluqiong::TrC("Press ENTER to write.")); // WULUQIONG: texto traduzido
 
 						if (i < bytesPerRow - 1)
 							ImGui::SameLine();
@@ -141,10 +142,10 @@ namespace YimMenu::Submenus
 			{
 				curThread = nullptr;
 				curProgram = nullptr;
-				return ImGui::TextDisabled("None");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("None")); // WULUQIONG: texto traduzido
 			}
 
-			if (ImGui::BeginCombo("Thread", curThread ? curThread->m_ScriptName : "(Select)"))
+			if (ImGui::BeginCombo(Wuluqiong::TrLabel("Thread"), curThread ? curThread->m_ScriptName : Wuluqiong::TrC("(Select)"))) // WULUQIONG: texto traduzido
 			{
 				for (auto thread : *Pointers.ScriptThreads)
 				{
@@ -178,21 +179,21 @@ namespace YimMenu::Submenus
 				return;
 			}
 
-			ImGui::Combo("State", (int*)&curThread->m_Context.m_State, "Idle\0Running\0Killed\0Paused\0Unk4\0");
+			ImGui::Combo(Wuluqiong::TrLabel("State"), (int*)&curThread->m_Context.m_State, "Idle\0Running\0Killed\0Paused\0Unk4\0"); // WULUQIONG: texto traduzido
 
 			if (curThread->m_Context.m_State == rage::scrThread::State::KILLED)
 			{
-				ImGui::Text("Exit Reason: %s", curThread->m_ErrorMessage);
+				ImGui::Text(Wuluqiong::TrC("Exit Reason: %s"), curThread->m_ErrorMessage); // WULUQIONG: texto traduzido
 			}
 			else
 			{
-				if (ImGui::Button("Kill"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Kill"))) // WULUQIONG: texto traduzido
 				{
 					curThread->Kill();
 					curThread->m_Context.m_State = rage::scrThread::State::KILLED;
 				}
 				ImGui::SameLine();
-				if (ImGui::Button("Log Labels"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Log Labels"))) // WULUQIONG: texto traduzido
 				{
 					FiberPool::Push([] {
 						for (int i = 0; i < curProgram->m_StringsCount; i++)
@@ -208,17 +209,17 @@ namespace YimMenu::Submenus
 					});
 				}
 
-				if (ImGui::TreeNode("Info"))
+				if (ImGui::TreeNode(Wuluqiong::TrLabel("Info"))) // WULUQIONG: texto traduzido
 				{
 					if (auto netComponent = reinterpret_cast<GtaThread*>(curThread)->m_NetComponent)
 					{
 						if (auto host = netComponent->GetHost())
 						{
-							ImGui::Text("Host: %s", host->GetName());
+							ImGui::Text(Wuluqiong::TrC("Host: %s"), host->GetName()); // WULUQIONG: texto traduzido
 						}
 						ImGui::SameLine();
 						ImGui::BeginDisabled(netComponent->IsLocalPlayerHost());
-						if (ImGui::SmallButton("Take Control"))
+						if (ImGui::SmallButton(Wuluqiong::TrLabel("Take Control"))) // WULUQIONG: texto traduzido
 						{
 							FiberPool::Push([] {
 								Scripts::ForceScriptHost(curThread);
@@ -227,23 +228,23 @@ namespace YimMenu::Submenus
 						ImGui::EndDisabled();
 					}
 					ImGui::BeginGroup();
-					ImGui::Text("Thread ID: %d", curThread->m_Context.m_ThreadId);
-					ImGui::Text("Stack Size: %d", curThread->m_Context.m_StackSize);
-					ImGui::Text("Stack Pointer: 0x%X", curThread->m_Context.m_StackPointer);
-					ImGui::Text("Program Counter: 0x%X", curThread->m_Context.m_ProgramCounter); // This is not really accurate (always points to the WAIT)
-					ImGui::Text("Code Size: %d", curProgram->m_CodeSize);
+					ImGui::Text(Wuluqiong::TrC("Thread ID: %d"), curThread->m_Context.m_ThreadId); // WULUQIONG: texto traduzido
+					ImGui::Text(Wuluqiong::TrC("Stack Size: %d"), curThread->m_Context.m_StackSize); // WULUQIONG: texto traduzido
+					ImGui::Text(Wuluqiong::TrC("Stack Pointer: 0x%X"), curThread->m_Context.m_StackPointer); // WULUQIONG: texto traduzido
+					ImGui::Text(Wuluqiong::TrC("Program Counter: 0x%X"), curThread->m_Context.m_ProgramCounter); // This is not really accurate (always points to the WAIT) (WULUQIONG: texto traduzido)
+					ImGui::Text(Wuluqiong::TrC("Code Size: %d"), curProgram->m_CodeSize); // WULUQIONG: texto traduzido
 					ImGui::EndGroup();
 					ImGui::SameLine();
 					ImGui::BeginGroup();
-					ImGui::Text("Arg Count: %d", curProgram->m_ArgCount);
-					ImGui::Text("Local Count: %d", curProgram->m_LocalCount);
-					ImGui::Text("Global Count: %d", curProgram->m_GlobalCount);
-					ImGui::Text("Native Count: %d", curProgram->m_NativeCount);
-					ImGui::Text("String Count: %d", curProgram->m_StringsCount);
+					ImGui::Text(Wuluqiong::TrC("Arg Count: %d"), curProgram->m_ArgCount); // WULUQIONG: texto traduzido
+					ImGui::Text(Wuluqiong::TrC("Local Count: %d"), curProgram->m_LocalCount); // WULUQIONG: texto traduzido
+					ImGui::Text(Wuluqiong::TrC("Global Count: %d"), curProgram->m_GlobalCount); // WULUQIONG: texto traduzido
+					ImGui::Text(Wuluqiong::TrC("Native Count: %d"), curProgram->m_NativeCount); // WULUQIONG: texto traduzido
+					ImGui::Text(Wuluqiong::TrC("String Count: %d"), curProgram->m_StringsCount); // WULUQIONG: texto traduzido
 					ImGui::EndGroup();
 					ImGui::TreePop();
 				}
-				if (ImGui::TreeNode("Bytecode"))
+				if (ImGui::TreeNode(Wuluqiong::TrLabel("Bytecode"))) // WULUQIONG: texto traduzido
 				{
 					RenderBytecode(curProgram);
 					ImGui::TreePop();
@@ -261,9 +262,9 @@ namespace YimMenu::Submenus
 			static int previousArgCount = 0;
 			static bool pauseAfterStarting = false;
 
-			bool modified = ImGui::InputTextWithHint("Script Name", "Search", &scriptSearch);
+			bool modified = ImGui::InputTextWithHint(Wuluqiong::TrLabel("Script Name"), Wuluqiong::TrC("Search"), &scriptSearch); // WULUQIONG: texto traduzido
 
-			if (ImGui::BeginCombo("Stack Size", stackSizeName.c_str()))
+			if (ImGui::BeginCombo(Wuluqiong::TrLabel("Stack Size"), stackSizeName.c_str())) // WULUQIONG: texto traduzido
 			{
 				for (auto& p : stackSizes)
 				{
@@ -280,7 +281,7 @@ namespace YimMenu::Submenus
 				ImGui::EndCombo();
 			}
 
-			if (ImGui::InputInt("Arg Count", &argCount))
+			if (ImGui::InputInt(Wuluqiong::TrLabel("Arg Count"), &argCount)) // WULUQIONG: texto traduzido
 			{
 				if (argCount < 0) // should clamp this to a max value?
 					argCount = 0;
@@ -300,7 +301,7 @@ namespace YimMenu::Submenus
 			}
 			for (int i = 0; i < argCount; i++)
 			{
-				ImGui::Text("Arg[%d]", i);
+				ImGui::Text(Wuluqiong::TrC("Arg[%d]"), i); // WULUQIONG: texto traduzido
 				ImGui::SameLine();
 				ImGui::PushID(i);
 				ImGui::InputScalar("##arg", ImGuiDataType_S64, &args[i]);
@@ -333,9 +334,9 @@ namespace YimMenu::Submenus
 				launcherIndex = Scripts::GetLauncherIndexFromScript(Joaat(scriptSearch));
 			}
 
-			ImGui::Checkbox("Pause After Starting", &pauseAfterStarting);
+			ImGui::Checkbox(Wuluqiong::TrLabel("Pause After Starting"), &pauseAfterStarting); // WULUQIONG: texto traduzido
 
-			if (ImGui::Button("Start Script"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Start Script"))) // WULUQIONG: texto traduzido
 			{
 				FiberPool::Push([] {
 					auto hash = Joaat(scriptSearch);
@@ -381,21 +382,21 @@ namespace YimMenu::Submenus
 					}
 
 					SCRIPT::SET_SCRIPT_WITH_NAME_HASH_AS_NO_LONGER_NEEDED(hash);
-					Notifications::Show("Start Script", std::format("Started script with ID {}.", id), NotificationType::Success);
+					Notifications::Show("Start Script", Wuluqiong::TrFormat("Started script with ID {}.", id), NotificationType::Success); // WULUQIONG: texto traduzido
 				});
 			}
 
 			if (launcherIndex && *Pointers.IsSessionStarted)
 			{
 				ImGui::SameLine();
-				if (ImGui::Button("Start Session Script"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Start Session Script"))) // WULUQIONG: texto traduzido
 				{
 					FiberPool::Push([] {
 						Scripts::StartLauncherScript(Joaat(scriptSearch));
 					});
 				}
 				ImGui::SameLine();
-				if (ImGui::Button("Start Script With Event"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Start Script With Event"))) // WULUQIONG: texto traduzido
 				{
 					FiberPool::Push([] {
 						Scripts::ForceScriptOnPlayer(Joaat(scriptSearch), -1);

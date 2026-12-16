@@ -10,6 +10,7 @@
 #include "game/gta/data/Weapons.hpp"
 #include "game/gta/Scripts.hpp"
 #include "game/backend/NativeHooks.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -31,7 +32,7 @@ namespace YimMenu::Submenus
 		menu->AddItem(std::make_unique<ImGuiItem>([] {
 			static char search[64];
 			ImGui::SetNextItemWidth(300.f);
-			ImGui::InputTextWithHint("Name", "Search", search, sizeof(search));
+			ImGui::InputTextWithHint(Wuluqiong::TrLabel("Name"), Wuluqiong::TrC("Search"), search, sizeof(search)); // WULUQIONG: texto traduzido
 
 			const int visible = std::min(20, static_cast<int>(g_PedModels.size()));
 			const float height = visible * ImGui::GetTextLineHeightWithSpacing();
@@ -197,17 +198,17 @@ namespace YimMenu::Submenus
 
 			ImGui::SameLine();
 			ImGui::BeginGroup();
-			ImGui::BulletText("Ctrl+Click to set player model");
-			ImGui::Checkbox("Invincible", &invincible);
-			ImGui::Checkbox("Spawn Dead", &spawnDead);
-			ImGui::Checkbox("Spawn As Bodyguard", &spawnAsBodyguard);
-			ImGui::Checkbox("Spawn As Cop", &spawnAsCop);
-			ImGui::Checkbox("Spawn In My Vehicle", &spawnInMyVehicle);
-			ImGui::Checkbox("Give All Weapons", &giveAllWeapons);
-			ImGui::Checkbox("Spawn As Prostitute", &spawnAsProstitute);
-			ImGui::Checkbox("Randomize Outfit", &randomizeOutfit);
-			ImGui::Checkbox("Blip Ped", &blipPed);
-			if (ImGui::Button("Remove All"))
+			ImGui::BulletText("%s", Wuluqiong::TrC("Ctrl+Click to set player model")); // WULUQIONG: texto traduzido
+			ImGui::Checkbox(Wuluqiong::TrLabel("Invincible"), &invincible); // WULUQIONG: texto traduzido
+			ImGui::Checkbox(Wuluqiong::TrLabel("Spawn Dead"), &spawnDead); // WULUQIONG: texto traduzido
+			ImGui::Checkbox(Wuluqiong::TrLabel("Spawn As Bodyguard"), &spawnAsBodyguard); // WULUQIONG: texto traduzido
+			ImGui::Checkbox(Wuluqiong::TrLabel("Spawn As Cop"), &spawnAsCop); // WULUQIONG: texto traduzido
+			ImGui::Checkbox(Wuluqiong::TrLabel("Spawn In My Vehicle"), &spawnInMyVehicle); // WULUQIONG: texto traduzido
+			ImGui::Checkbox(Wuluqiong::TrLabel("Give All Weapons"), &giveAllWeapons); // WULUQIONG: texto traduzido
+			ImGui::Checkbox(Wuluqiong::TrLabel("Spawn As Prostitute"), &spawnAsProstitute); // WULUQIONG: texto traduzido
+			ImGui::Checkbox(Wuluqiong::TrLabel("Randomize Outfit"), &randomizeOutfit); // WULUQIONG: texto traduzido
+			ImGui::Checkbox(Wuluqiong::TrLabel("Blip Ped"), &blipPed); // WULUQIONG: texto traduzido
+			if (ImGui::Button(Wuluqiong::TrLabel("Remove All"))) // WULUQIONG: texto traduzido
 			{
 				FiberPool::Push([] {
 					for (auto& ped : spawnedPeds)

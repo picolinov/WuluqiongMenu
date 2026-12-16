@@ -1,5 +1,6 @@
 #include "Items.hpp"
 #include "misc/cpp/imgui_stdlib.h"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 
 namespace YimMenu
@@ -16,7 +17,7 @@ namespace YimMenu
 
 	void InputTextWithHint::Draw()
 	{
-		if (ImGui::InputTextWithHint(m_Id.data(), m_Hint.data(), m_Buf, m_Flags, m_ImGuiInputTextCallback))
+		if (ImGui::InputTextWithHint(Wuluqiong::TrLabel(m_Id), m_Hint.data(), m_Buf, m_Flags, m_ImGuiInputTextCallback)) // WULUQIONG: texto traduzido
 			;
 		{
 			if (m_Callback != nullptr)

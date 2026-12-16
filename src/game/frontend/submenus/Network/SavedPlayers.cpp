@@ -5,6 +5,7 @@
 #include "game/backend/SavedPlayers.hpp"
 #include "game/gta/Network.hpp"
 #include "game/pointers/Pointers.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -63,7 +64,7 @@ namespace YimMenu::Submenus
 		}
 
 		if (data->m_FetchedData && ImGui::IsItemHovered())
-			ImGui::SetTooltip("%s", FetchedPlayerData::GameStateToString(data->m_FetchedData->m_GameState).data());
+			ImGui::SetTooltip("%s", Wuluqiong::TrC(FetchedPlayerData::GameStateToString(data->m_FetchedData->m_GameState))); // WULUQIONG: texto traduzido
 
 		ImGui::PopID();
 	}
@@ -71,7 +72,7 @@ namespace YimMenu::Submenus
 	static void RenderPlayerList()
 	{
 		ImGui::SetNextItemWidth(200.f);
-		ImGui::InputTextWithHint("Search", "Search", g_NameToSearch, sizeof(g_NameToSearch));
+		ImGui::InputTextWithHint(Wuluqiong::TrLabel("Search"), Wuluqiong::TrC("Search"), g_NameToSearch, sizeof(g_NameToSearch)); // WULUQIONG: texto traduzido
 
 		if (ImGui::BeginListBox("###player-list", {180, -100 /* static_cast<float>(*Pointers.ScreenResY - 700 - 38 * 4) */}))
 		{
@@ -79,7 +80,7 @@ namespace YimMenu::Submenus
 
 			if (players.size() == 0)
 			{
-				ImGui::TextDisabled("No saved players");
+				ImGui::TextDisabled("%s", Wuluqiong::TrC("No saved players")); // WULUQIONG: texto traduzido
 				ImGui::EndListBox();
 				return;
 			}
@@ -112,56 +113,56 @@ namespace YimMenu::Submenus
 		if (ImGui::BeginChild("##player-editor", {500, -100 /* static_cast<float>(*Pointers.ScreenResY - 688 - 38 * 4) */}, 0, ImGuiWindowFlags_NoBackground))
 		{
 			ImGui::SetNextItemWidth(180.f);
-			if (ImGui::InputText("Name", g_SelectedPlayerName, sizeof(g_SelectedPlayerName)))
+			if (ImGui::InputText(Wuluqiong::TrLabel("Name"), g_SelectedPlayerName, sizeof(g_SelectedPlayerName))) // WULUQIONG: texto traduzido
 			{
 				g_SelectedPlayer->m_Name = g_SelectedPlayerName;
 			}
 
 			int old_rid = g_SelectedRid;
 			ImGui::SetNextItemWidth(180.0f);
-			if (ImGui::InputScalar("Rockstar Id", ImGuiDataType_U64, &g_SelectedRid))
+			if (ImGui::InputScalar(Wuluqiong::TrLabel("Rockstar Id"), ImGuiDataType_U64, &g_SelectedRid)) // WULUQIONG: texto traduzido
 			{
 				SavedPlayers::UpdateRockstarId(old_rid, g_SelectedRid);
 				g_SelectedPlayer = SavedPlayers::GetPlayerData(g_SelectedRid);
 			}
 
-			ImGui::Checkbox("Track Player", &g_SelectedPlayer->m_TrackPlayer);
+			ImGui::Checkbox(Wuluqiong::TrLabel("Track Player"), &g_SelectedPlayer->m_TrackPlayer); // WULUQIONG: texto traduzido
 
 			if (g_SelectedPlayer->m_FetchedData)
 			{
 				auto& data = *g_SelectedPlayer->m_FetchedData;
-				ImGui::Text("Session Type: %s", FetchedPlayerData::GameStateToString(data.m_GameState).data());
-				ImGui::Text("Host of Session: %s", data.m_HostOfSession ? "Yes" : "No");
-				ImGui::Text("Is Spectating: %s", data.m_Spectating ? "Yes" : "No");
-				ImGui::Text("Is Job Lobby: %s", data.m_InTransition ? "Yes" : "No");
-				ImGui::Text("Host of Job Lobby: %s", data.m_HostOfTransition ? "Yes" : "No");
+				ImGui::Text(Wuluqiong::TrC("Session Type: %s"), Wuluqiong::TrC(FetchedPlayerData::GameStateToString(data.m_GameState))); // WULUQIONG: texto traduzido
+				ImGui::Text(Wuluqiong::TrC("Host of Session: %s"), Wuluqiong::TrC(data.m_HostOfSession ? "Yes" : "No")); // WULUQIONG: texto traduzido
+				ImGui::Text(Wuluqiong::TrC("Is Spectating: %s"), Wuluqiong::TrC(data.m_Spectating ? "Yes" : "No")); // WULUQIONG: texto traduzido
+				ImGui::Text(Wuluqiong::TrC("Is Job Lobby: %s"), Wuluqiong::TrC(data.m_InTransition ? "Yes" : "No")); // WULUQIONG: texto traduzido
+				ImGui::Text(Wuluqiong::TrC("Host of Job Lobby: %s"), Wuluqiong::TrC(data.m_HostOfTransition ? "Yes" : "No")); // WULUQIONG: texto traduzido
 				if (data.m_MissionType != FetchedPlayerData::MissionType::NONE)
 				{
-					ImGui::Text("Mission Type: %s", FetchedPlayerData::MissionTypeToString(data.m_MissionType).data());
+					ImGui::Text(Wuluqiong::TrC("Mission Type: %s"), Wuluqiong::TrC(FetchedPlayerData::MissionTypeToString(data.m_MissionType))); // WULUQIONG: texto traduzido
 					if (data.m_MissionName)
-						ImGui::Text("Mission Name: %s", data.m_MissionName->data());
+						ImGui::Text(Wuluqiong::TrC("Mission Name: %s"), data.m_MissionName->data()); // WULUQIONG: texto traduzido
 					else
 						; // TODO: add fetch mission name
 				}
 			}
 			else
 			{
-				ImGui::TextDisabled("Data not fetched yet");
+				ImGui::TextDisabled("%s", Wuluqiong::TrC("Data not fetched yet")); // WULUQIONG: texto traduzido
 			}
 
-			if (ImGui::Button("Join"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Join"))) // WULUQIONG: texto traduzido
 			{
 				FiberPool::Push([] {
 					Network::JoinRockstarId(g_SelectedRid);
 				});
 			}
 
-			if (ImGui::Button("Save"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Save"))) // WULUQIONG: texto traduzido
 			{
 				SavedPlayers::Save();
 			}
 			ImGui::SameLine();
-			if (ImGui::Button("Remove"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Remove"))) // WULUQIONG: texto traduzido
 			{
 				SavedPlayers::RemovePlayerData(g_SelectedRid);
 				g_SelectedPlayer = nullptr;
@@ -183,9 +184,9 @@ namespace YimMenu::Submenus
 		static char name_buf[24]{};
 
 		ImGui::SetNextItemWidth(180.0f);
-		ImGui::InputText("Username", name_buf, sizeof(name_buf));
+		ImGui::InputText(Wuluqiong::TrLabel("Username"), name_buf, sizeof(name_buf)); // WULUQIONG: texto traduzido
 		ImGui::SameLine();
-		if (ImGui::Button("Add"))
+		if (ImGui::Button(Wuluqiong::TrLabel("Add"))) // WULUQIONG: texto traduzido
 			FiberPool::Push([] {
 				auto rid = YimMenu::Network::ResolveRockstarId(name_buf);
 				if (rid)

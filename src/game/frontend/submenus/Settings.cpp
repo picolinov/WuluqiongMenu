@@ -11,14 +11,15 @@
 #include "wuluqiong/settings/AppearanceCategory.hpp" // WULUQIONG: categoria Appearance
 #include "wuluqiong/settings/BackgroundsCategory.hpp" // WULUQIONG: categoria Backgrounds
 #include "wuluqiong/settings/LanguageCategory.hpp" // WULUQIONG: categoria Language
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
 	// TODO: refactor this
 	static void Hotkeys()
 	{
-		ImGui::BulletText("Hold the button with the command name and enter a keystroke to change its hotkey");
-		ImGui::BulletText("If a command has an existing hotkey, clicking the button will remove it");
+		ImGui::BulletText("%s", Wuluqiong::TrC("Hold the button with the command name and enter a keystroke to change its hotkey")); // WULUQIONG: texto traduzido
+		ImGui::BulletText("%s", Wuluqiong::TrC("If a command has an existing hotkey, clicking the button will remove it")); // WULUQIONG: texto traduzido
 
 		ImGui::Spacing();
 		ImGui::Separator();

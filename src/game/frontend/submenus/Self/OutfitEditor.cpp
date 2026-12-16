@@ -7,6 +7,7 @@
 #include "game/gta/Natives.hpp"
 #include "core/util/Strings.hpp"
 #include "misc/cpp/imgui_stdlib.h"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu
 {
@@ -123,9 +124,9 @@ namespace YimMenu
 			{
 				// folders
 				ImGui::SetNextItemWidth(300.f);
-				if (ImGui::BeginCombo("", folder.empty() ? "Root" : folder.c_str()))
+				if (ImGui::BeginCombo("", folder.empty() ? Wuluqiong::TrC("Root") : folder.c_str())) // WULUQIONG: texto traduzido
 				{
-					if (ImGui::Selectable("Root", folder == ""))
+					if (ImGui::Selectable(Wuluqiong::TrLabel("Root"), folder == "")) // WULUQIONG: texto traduzido
 					{
 						folder.clear();
 						FiberPool::Push([this] {
@@ -148,7 +149,7 @@ namespace YimMenu
 				// files
 				static std::string search;
 				ImGui::SetNextItemWidth(300);
-				if (ImGui::InputTextWithHint("###outfitname", "Search", &search))
+				if (ImGui::InputTextWithHint("###outfitname", Wuluqiong::TrC("Search"), &search)) // WULUQIONG: texto traduzido
 					std::transform(search.begin(), search.end(), search.begin(), tolower);
 				if (ImGui::BeginListBox("##saved_outfits", ImVec2(300, 300)))
 				{
@@ -171,7 +172,7 @@ namespace YimMenu
 
 		void RenderSaveButton(bool saveToNewFolder)
 		{
-			if (ImGui::Button("Save Outfit"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Save Outfit"))) // WULUQIONG: texto traduzido
 				FiberPool::Push([saveToNewFolder, this] {
 					std::string fileName = TrimString(outfitName);
 					strcpy(outfitName, "");
@@ -198,15 +199,15 @@ namespace YimMenu
 		{
 			ImGui::BeginGroup();
 			{
-				if (ImGui::Button("Refresh list"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Refresh list"))) // WULUQIONG: texto traduzido
 					FiberPool::Push([this] {
 						Outfit::OutfitEditor::RefreshList(folder, folders, files);
 					});
 				ImGui::Spacing();
 				static bool applyHair = false;
-				ImGui::Checkbox("Apply hair", &applyHair);
+				ImGui::Checkbox(Wuluqiong::TrLabel("Apply hair"), &applyHair); // WULUQIONG: texto traduzido
 				ImGui::Spacing();
-				if (ImGui::Button("Apply Selected Outfit"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Apply Selected Outfit"))) // WULUQIONG: texto traduzido
 					FiberPool::Push([this] {
 						Outfit::OutfitEditor::ApplyOutfitFromJson(folder, file, applyHair);
 						applyHair = false; // reset everytime
@@ -216,14 +217,14 @@ namespace YimMenu
 				ImGui::Spacing();
 
 				// save outfit
-				ImGui::Text("Outfit Name");
+				ImGui::Text("%s", Wuluqiong::TrC("Outfit Name")); // WULUQIONG: texto traduzido
 				ImGui::SameLine();
 				ImGui::SetNextItemWidth(250);
 				ImGui::InputText("##filename", outfitName, IM_ARRAYSIZE(outfitName));
 
 				if (folder.empty())
 				{
-					ImGui::Text("Folder Name");
+					ImGui::Text("%s", Wuluqiong::TrC("Folder Name")); // WULUQIONG: texto traduzido
 					ImGui::SameLine();
 					ImGui::SetNextItemWidth(250);
 					ImGui::InputText("##foldername", newFolder, IM_ARRAYSIZE(newFolder));
@@ -242,12 +243,12 @@ namespace YimMenu
 		auto category = std::make_shared<Category>("Outfit Editor");
 
 		category->AddItem(std::make_shared<ImGuiItem>([] {
-			if (ImGui::Button("Refresh Stats"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Refresh Stats"))) // WULUQIONG: texto traduzido
 				FiberPool::Push([] {
 					editor.RefreshStats();
 				});
 			ImGui::SameLine();
-			if (ImGui::Button("Randomize Outfit"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Randomize Outfit"))) // WULUQIONG: texto traduzido
 				FiberPool::Push([] {
 					Self::GetPed().RandomizeOutfit2();
 				});

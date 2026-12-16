@@ -1,4 +1,5 @@
 #include "DrawHotkey.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu
 {
@@ -22,9 +23,9 @@ namespace YimMenu
 		if (link->m_Chain.empty())
 		{
 			if (active)
-				ImGui::Text("Press any button...");
+				ImGui::Text("%s", Wuluqiong::TrC("Press any button...")); // WULUQIONG: texto traduzido
 			else
-				ImGui::Text("No hotkey assigned");
+				ImGui::Text("%s", Wuluqiong::TrC("No hotkey assigned")); // WULUQIONG: texto traduzido
 		}
 		else
 		{
@@ -52,7 +53,7 @@ namespace YimMenu
 			ImGui::PopItemWidth();
 
 			ImGui::SameLine();
-			if (ImGui::Button("Clear"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Clear"))) // WULUQIONG: texto traduzido
 			{
 				link->m_Chain.clear();
 				g_HotkeySystem.MarkStateDirty();

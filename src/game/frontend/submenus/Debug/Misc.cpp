@@ -8,6 +8,7 @@
 #include "game/gta/Natives.hpp"
 #include "types/script/globals/GlobalPlayerBD.hpp"
 #include "types/script/ScriptEvent.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -16,7 +17,7 @@ namespace YimMenu::Submenus
 		auto misc = std::make_unique<Category>("Misc");
 
 		misc->AddItem(std::make_unique<ImGuiItem>([] {
-			if (ImGui::Button("Network Bail"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Network Bail"))) // WULUQIONG: texto traduzido
 			{
 				FiberPool::Push([] {
 					NETWORK::NETWORK_BAIL(0, 24, 0);
@@ -48,7 +49,7 @@ namespace YimMenu::Submenus
 			}
 
 			static int team;
-			ImGui::InputInt("Team", &team);
+			ImGui::InputInt(Wuluqiong::TrLabel("Team"), &team); // WULUQIONG: texto traduzido
 			if (ImGui::Button("fm_mission_controller DoTeamSwap"))
 			{
 				FiberPool::Push([] {

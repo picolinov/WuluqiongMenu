@@ -5,6 +5,7 @@
 #include "game/backend/SavedLocations.hpp"
 #include "game/backend/Self.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -25,18 +26,18 @@ namespace YimMenu::Submenus
 
 		if (ImGui::BeginPopupModal("##deletelocation", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove))
 		{
-			ImGui::Text("Are you sure you want to delete %s?", locationToDelete.name.data());
+			ImGui::Text(Wuluqiong::TrC("Are you sure you want to delete %s?"), locationToDelete.name.data()); // WULUQIONG: texto traduzido
 
 			ImGui::Spacing();
 
-			if (ImGui::Button("Yes"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Yes"))) // WULUQIONG: texto traduzido
 			{
 				SavedLocations::DeleteSavedLocation(category, locationToDelete.name);
 				locationToDelete.name = "";
 				ImGui::CloseCurrentPopup();
 			}
 			ImGui::SameLine();
-			if (ImGui::Button("No"))
+			if (ImGui::Button(Wuluqiong::TrLabel("No"))) // WULUQIONG: texto traduzido
 			{
 				locationToDelete.name = "";
 				ImGui::CloseCurrentPopup();
@@ -46,13 +47,13 @@ namespace YimMenu::Submenus
 		}
 
 		ImGui::PushItemWidth(300);
-		InputTextWithHint("Category", "Category", &category).Draw();
+		InputTextWithHint("Category", Wuluqiong::TrC("Category"), &category).Draw(); // WULUQIONG: texto traduzido
 
 		ImGui::PushItemWidth(200);
-		InputTextWithHint("Location Name", "New location", &newLocationName).Draw();
+		InputTextWithHint("Location Name", Wuluqiong::TrC("New location"), &newLocationName).Draw(); // WULUQIONG: texto traduzido
 		ImGui::PopItemWidth();
 
-		if (ImGui::Button("Save Current Location")) // Button widget still crashes
+		if (ImGui::Button(Wuluqiong::TrLabel("Save Current Location"))) // Button widget still crashes (WULUQIONG: texto traduzido)
 		{
 			FiberPool::Push([=] {
 				if (newLocationName.empty())
@@ -61,7 +62,7 @@ namespace YimMenu::Submenus
 				}
 				else if (SavedLocations::GetSavedLocationByName(newLocationName))
 				{
-					Notifications::Show("Custom Teleport", std::format("Location with name {} already exists", newLocationName));
+					Notifications::Show("Custom Teleport", Wuluqiong::TrFormat("Location with name {} already exists", newLocationName)); // WULUQIONG: texto traduzido
 				}
 				else
 				{
@@ -86,15 +87,15 @@ namespace YimMenu::Submenus
 
 		ImGui::Separator();
 
-		ImGui::Text("Double click to teleport\nShift click to delete");
+		ImGui::Text("%s", Wuluqiong::TrC("Double click to teleport\nShift click to delete")); // WULUQIONG: texto traduzido
 
 		ImGui::Spacing();
 
 		static std::string filter{};
-		InputTextWithHint("##filter", "Search", &filter).Draw();
+		InputTextWithHint("##filter", Wuluqiong::TrC("Search"), &filter).Draw(); // WULUQIONG: texto traduzido
 
 		ImGui::BeginGroup();
-		ImGui::Text("Categories");
+		ImGui::Text("%s", Wuluqiong::TrC("Categories")); // WULUQIONG: texto traduzido
 		if (ImGui::BeginListBox("##categories", {200, -1}))
 		{
 			for (auto& l : SavedLocations::GetAllSavedLocations() | std::ranges::views::keys)
@@ -114,7 +115,7 @@ namespace YimMenu::Submenus
 		ImGui::EndGroup();
 		ImGui::SameLine();
 		ImGui::BeginGroup();
-		ImGui::Text("Locations");
+		ImGui::Text("%s", Wuluqiong::TrC("Locations")); // WULUQIONG: texto traduzido
 		if (ImGui::BeginListBox("##saved_locs", {200, -1})) // Need automatic dimensions instead of hard coded
 		{
 			if (SavedLocations::GetAllSavedLocations().find(category) != SavedLocations::GetAllSavedLocations().end())
@@ -151,7 +152,7 @@ namespace YimMenu::Submenus
 						ImGui::BeginTooltip();
 						if (l.name.length() > 27)
 							ImGui::Text("%s", l.name.data());
-						ImGui::Text("Distance: %f", GetDistanceFromLocation(l));
+						ImGui::Text(Wuluqiong::TrC("Distance: %f"), GetDistanceFromLocation(l)); // WULUQIONG: texto traduzido
 						ImGui::EndTooltip();
 					}
 				}

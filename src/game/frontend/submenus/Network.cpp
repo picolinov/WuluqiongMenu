@@ -5,6 +5,7 @@
 #include "game/frontend/submenus/Network/SavedPlayers.hpp"
 #include "game/frontend/submenus/Network/RandomEvents.hpp"
 #include "game/gta/Network.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -32,9 +33,9 @@ namespace YimMenu::Submenus
 			static char name_buf[24]{};
 
 			ImGui::SetNextItemWidth(150.0f);
-			ImGui::InputText("Username", name_buf, sizeof(name_buf));
+			ImGui::InputText(Wuluqiong::TrLabel("Username"), name_buf, sizeof(name_buf)); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
-			if (ImGui::Button("Join##username"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Join##username"))) // WULUQIONG: texto traduzido
 				FiberPool::Push([] {
 					auto rid = YimMenu::Network::ResolveRockstarId(name_buf);
 					if (rid)
@@ -48,9 +49,9 @@ namespace YimMenu::Submenus
 				});
 
 			ImGui::SetNextItemWidth(150.0f);
-			ImGui::InputScalar("Rockstar Id", ImGuiDataType_U64, &rockstar_id);
+			ImGui::InputScalar(Wuluqiong::TrLabel("Rockstar Id"), ImGuiDataType_U64, &rockstar_id); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
-			if (ImGui::Button("Join##rid"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Join##rid"))) // WULUQIONG: texto traduzido
 				FiberPool::Push([] {
 					YimMenu::Network::JoinRockstarId(rockstar_id);
 				});

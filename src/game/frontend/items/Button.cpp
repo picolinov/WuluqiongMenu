@@ -1,5 +1,6 @@
 #include "Items.hpp"
 #include "core/backend/FiberPool.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu
 {
@@ -13,7 +14,7 @@ namespace YimMenu
 
 	void Button::Draw()
 	{
-		if (ImGui::Button(m_Name.data(), m_Size))
+		if (ImGui::Button(Wuluqiong::TrLabel(m_Name), m_Size)) // WULUQIONG: texto traduzido
 		{
 			if (m_OnClick != nullptr)
 			{

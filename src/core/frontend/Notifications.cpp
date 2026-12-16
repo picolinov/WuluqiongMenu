@@ -115,7 +115,7 @@ namespace YimMenu
 		if (notification.m_ContextFunc)
 		{
 			ImGui::Spacing();
-			if (ImGui::Selectable(notification.m_ContextFuncName.c_str()))
+			if (ImGui::Selectable(Wuluqiong::TrLabel(notification.m_ContextFuncName))) // WULUQIONG: texto traduzido
 				FiberPool::Push([notification] {
 					notification.m_ContextFunc();
 				});

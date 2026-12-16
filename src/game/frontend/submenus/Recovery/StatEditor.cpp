@@ -7,6 +7,7 @@
 #include "StatEditor.hpp"
 #include "types/stats/CStatsMgr.hpp"
 #include <charconv>
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -361,26 +362,26 @@ namespace YimMenu::Submenus
 		switch (data->GetType())
 		{
 		case sStatData::Type::_BOOL:
-			return ImGui::Checkbox("Value", &value.m_AsBool);
+			return ImGui::Checkbox(Wuluqiong::TrLabel("Value"), &value.m_AsBool); // WULUQIONG: texto traduzido
 		case sStatData::Type::FLOAT:
-			return ImGui::InputFloat("Value", &value.m_AsFloat[0]);
+			return ImGui::InputFloat(Wuluqiong::TrLabel("Value"), &value.m_AsFloat[0]); // WULUQIONG: texto traduzido
 		case sStatData::Type::INT:
-			return ImGui::InputInt("Value", &value.m_AsInt);
+			return ImGui::InputInt(Wuluqiong::TrLabel("Value"), &value.m_AsInt); // WULUQIONG: texto traduzido
 		case sStatData::Type::UINT32:
-			return ImGui::InputScalar("Value", ImGuiDataType_U32, &value.m_AsInt);
+			return ImGui::InputScalar(Wuluqiong::TrLabel("Value"), ImGuiDataType_U32, &value.m_AsInt); // WULUQIONG: texto traduzido
 		case sStatData::Type::UINT16:
-			return ImGui::InputScalar("Value", ImGuiDataType_U16, &value.m_AsInt);
+			return ImGui::InputScalar(Wuluqiong::TrLabel("Value"), ImGuiDataType_U16, &value.m_AsInt); // WULUQIONG: texto traduzido
 		case sStatData::Type::UINT8:
-			return ImGui::InputScalar("Value", ImGuiDataType_U8, &value.m_AsInt);
+			return ImGui::InputScalar(Wuluqiong::TrLabel("Value"), ImGuiDataType_U8, &value.m_AsInt); // WULUQIONG: texto traduzido
 		case sStatData::Type::INT64:
-			return ImGui::InputScalar("Value", ImGuiDataType_S64, &value.m_AsU64);
+			return ImGui::InputScalar(Wuluqiong::TrLabel("Value"), ImGuiDataType_S64, &value.m_AsU64); // WULUQIONG: texto traduzido
 		case sStatData::Type::UINT64:
 		case sStatData::Type::USERID:
-			return ImGui::InputScalar("Value", ImGuiDataType_U64, &value.m_AsU64);
+			return ImGui::InputScalar(Wuluqiong::TrLabel("Value"), ImGuiDataType_U64, &value.m_AsU64); // WULUQIONG: texto traduzido
 		case sStatData::Type::STRING:
-			return ImGui::InputText("Value", value.m_AsString, sizeof(value.m_AsString));
+			return ImGui::InputText(Wuluqiong::TrLabel("Value"), value.m_AsString, sizeof(value.m_AsString)); // WULUQIONG: texto traduzido
 		case sStatData::Type::PACKED:
-			return ImGui::Bitfield("Value", &value.m_AsU64);
+			return ImGui::Bitfield(Wuluqiong::TrLabel("Value"), &value.m_AsU64); // WULUQIONG: texto traduzido
 		case sStatData::Type::POS:
 			ImGui::PushItemWidth(50.0f);
 			ImGui::InputFloat("X", &value.m_AsFloat[0]);
@@ -393,27 +394,27 @@ namespace YimMenu::Submenus
 		case sStatData::Type::DATE:
 		{
 			ImGui::PushItemWidth(60.0f);
-			ImGui::InputScalar("Year", ImGuiDataType_U32, &value.m_Date.Year);
+			ImGui::InputScalar(Wuluqiong::TrLabel("Year"), ImGuiDataType_U32, &value.m_Date.Year); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
 			ImGui::PopItemWidth();
 			ImGui::PushItemWidth(50.0f);
-			ImGui::InputScalar("Month", ImGuiDataType_U32, &value.m_Date.Month);
+			ImGui::InputScalar(Wuluqiong::TrLabel("Month"), ImGuiDataType_U32, &value.m_Date.Month); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
-			ImGui::InputScalar("Day", ImGuiDataType_U32, &value.m_Date.Day);
+			ImGui::InputScalar(Wuluqiong::TrLabel("Day"), ImGuiDataType_U32, &value.m_Date.Day); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
-			ImGui::InputScalar("Hour", ImGuiDataType_U32, &value.m_Date.Hour);
+			ImGui::InputScalar(Wuluqiong::TrLabel("Hour"), ImGuiDataType_U32, &value.m_Date.Hour); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
-			ImGui::InputScalar("Minute", ImGuiDataType_U32, &value.m_Date.Minute);
+			ImGui::InputScalar(Wuluqiong::TrLabel("Minute"), ImGuiDataType_U32, &value.m_Date.Minute); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
-			ImGui::InputScalar("Second", ImGuiDataType_U32, &value.m_Date.Second);
+			ImGui::InputScalar(Wuluqiong::TrLabel("Second"), ImGuiDataType_U32, &value.m_Date.Second); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
-			ImGui::InputScalar("Millisecond", ImGuiDataType_U32, &value.m_Date.Millisecond);
+			ImGui::InputScalar(Wuluqiong::TrLabel("Millisecond"), ImGuiDataType_U32, &value.m_Date.Millisecond); // WULUQIONG: texto traduzido
 			ImGui::PopItemWidth();
 			if (CheckDate(value.m_Date))
 				return true;
 			else
 			{
-				ImGui::TextColored(ImVec4(0.957f, 0.643f, 0.376f, 1.00f), "The entered date or time is invalid, please recheck the input data.");
+				ImGui::TextColored(ImVec4(0.957f, 0.643f, 0.376f, 1.00f), "%s", Wuluqiong::TrC("The entered date or time is invalid, please recheck the input data.")); // WULUQIONG: texto traduzido
 				return false;
 			}
 		}
@@ -421,7 +422,7 @@ namespace YimMenu::Submenus
 		case sStatData::Type::TEXTLABEL:
 		default:
 			ImGui::BeginDisabled();
-			ImGui::Text("Data type not supported");
+			ImGui::Text("%s", Wuluqiong::TrC("Data type not supported")); // WULUQIONG: texto traduzido
 			ImGui::EndDisabled();
 			return false; // data type not supported
 		}
@@ -475,9 +476,9 @@ namespace YimMenu::Submenus
 	{
 		ImGui::SetNextItemWidth(150.f);
 		if (info.m_IsBoolStat)
-			return ImGui::Checkbox("Value##packed", &value.m_AsBool);
+			return ImGui::Checkbox(Wuluqiong::TrLabel("Value##packed"), &value.m_AsBool); // WULUQIONG: texto traduzido
 		else
-			return ImGui::InputScalar("Value##packed", ImGuiDataType_U8, &value.m_AsInt);
+			return ImGui::InputScalar(Wuluqiong::TrLabel("Value##packed"), ImGuiDataType_U8, &value.m_AsInt); // WULUQIONG: texto traduzido
 	}
 
 	std::shared_ptr<Category> BuildStatEditorMenu()
@@ -490,14 +491,14 @@ namespace YimMenu::Submenus
 
 		normal->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!NativeInvoker::AreHandlersCached())
-				return ImGui::TextDisabled("Natives not cached yet");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Natives not cached yet")); // WULUQIONG: texto traduzido
 
 			static StatInfo current_info;
 			static char stat_buf[48]{};
 			static StatValue value{};
 
 			ImGui::SetNextItemWidth(300.f);
-			if (ImGui::InputText("Name", stat_buf, sizeof(stat_buf)))
+			if (ImGui::InputText(Wuluqiong::TrLabel("Name"), stat_buf, sizeof(stat_buf))) // WULUQIONG: texto traduzido
 			{
 				current_info = GetStatInfo(stat_buf);
 				if (current_info.IsValid())
@@ -505,10 +506,10 @@ namespace YimMenu::Submenus
 			}
 
 			if (!current_info.IsValid())
-				return ImGui::TextDisabled("Stat not found");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Stat not found")); // WULUQIONG: texto traduzido
 			else if (current_info.m_Normalized)
 			{
-				ImGui::Text("Normalized name to: %s", current_info.m_Name.data());
+				ImGui::Text(Wuluqiong::TrC("Normalized name to: %s"), current_info.m_Name.data()); // WULUQIONG: texto traduzido
 			}
 
 			bool can_edit = RenderStatEditor(value, current_info.m_Data);
@@ -516,11 +517,11 @@ namespace YimMenu::Submenus
 			if (can_edit)
 				can_edit = !current_info.m_Data->IsControlledByNetshop();			
 
-			if (ImGui::Button("Refresh"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Refresh"))) // WULUQIONG: texto traduzido
 				ReadStat(current_info.m_NameHash,value, current_info.m_Data);
 			ImGui::SameLine();
 			ImGui::BeginDisabled(!can_edit);
-			if (ImGui::Button("Write"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Write"))) // WULUQIONG: texto traduzido
 				FiberPool::Push([] {
 					WriteStat(current_info.m_NameHash, value, current_info.m_Data);
 				});
@@ -529,20 +530,20 @@ namespace YimMenu::Submenus
 					WriteStat(current_info.m_NameHash, value, current_info.m_Data);
 				});
 			if (!can_edit && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-				ImGui::SetTooltip("This stat should not be edited by the client. Right-click to force the write anyway");
+				ImGui::SetTooltip("%s", Wuluqiong::TrC("This stat should not be edited by the client. Right-click to force the write anyway")); // WULUQIONG: texto traduzido
 			ImGui::EndDisabled();
 		}));
 
 		packed->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!NativeInvoker::AreHandlersCached())
-				return ImGui::TextDisabled("Natives not cached yet");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Natives not cached yet")); // WULUQIONG: texto traduzido
 
 			// TODO: improve packed stat editor
 			static PackedStatInfo current_info{0, false, true};
 			static StatValue value{};
 
 			ImGui::SetNextItemWidth(200.f);
-			if (ImGui::InputInt("Index", &current_info.m_Index))
+			if (ImGui::InputInt(Wuluqiong::TrLabel("Index"), &current_info.m_Index)) // WULUQIONG: texto traduzido
 			{
 				current_info = GetPackedStatInfo(current_info.m_Index);
 				if (current_info.IsValid())
@@ -550,14 +551,14 @@ namespace YimMenu::Submenus
 			}
 
 			if (!current_info.IsValid())
-				return ImGui::TextDisabled("Index not valid");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Index not valid")); // WULUQIONG: texto traduzido
 
 			RenderPackedStatEditor(value, current_info);
 
-			if (ImGui::Button("Refresh##packed"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Refresh##packed"))) // WULUQIONG: texto traduzido
 				ReadPackedStat(value, current_info);
 			ImGui::SameLine();
-			if (ImGui::Button("Write##packed"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Write##packed"))) // WULUQIONG: texto traduzido
 				FiberPool::Push([] {
 					WritePackedStat(value, current_info);
 				});
@@ -565,19 +566,19 @@ namespace YimMenu::Submenus
 
 		packed_range->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!NativeInvoker::AreHandlersCached())
-				return ImGui::TextDisabled("Natives not cached yet");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Natives not cached yet")); // WULUQIONG: texto traduzido
 
 			static int start{}, end{}, value{};
 
 			ImGui::SetNextItemWidth(150.f);
-			ImGui::InputInt("Start", &start);
+			ImGui::InputInt(Wuluqiong::TrLabel("Start"), &start); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
 			ImGui::SetNextItemWidth(150.f);
-			ImGui::InputInt("End", &end);
+			ImGui::InputInt(Wuluqiong::TrLabel("End"), &end); // WULUQIONG: texto traduzido
 			ImGui::SetNextItemWidth(150.f);
-			ImGui::InputScalar("Value##packed_range", ImGuiDataType_U8, &value);
+			ImGui::InputScalar(Wuluqiong::TrLabel("Value##packed_range"), ImGuiDataType_U8, &value); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
-			if (ImGui::Button("Write##packed_range"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Write##packed_range"))) // WULUQIONG: texto traduzido
 				FiberPool::Push([] {
 					WritePackedStatRange(start, end, value);
 				});
@@ -585,9 +586,9 @@ namespace YimMenu::Submenus
 
 		from_clipboard->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!NativeInvoker::AreHandlersCached())
-				return ImGui::TextDisabled("Natives not cached yet");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Natives not cached yet")); // WULUQIONG: texto traduzido
 
-			if (ImGui::Button("Load from Clipboard"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Load from Clipboard"))) // WULUQIONG: texto traduzido
 			{
 				auto clip_text = std::string(ImGui::GetClipboardText());
 				FiberPool::Push([clip_text] {

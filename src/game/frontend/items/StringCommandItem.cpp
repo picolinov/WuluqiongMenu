@@ -17,7 +17,7 @@ namespace YimMenu
 	{
 		if (!m_Command)
 		{
-			ImGui::Text("Unknown string command!");
+			ImGui::Text("%s", Wuluqiong::TrC("Unknown string command!")); // WULUQIONG: texto traduzido
 			return;
 		}
 

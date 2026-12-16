@@ -6,6 +6,7 @@
 #include "core/filemgr/FileMgr.hpp"
 #include "core/frontend/Notifications.hpp"
 #include <shellapi.h>
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -30,7 +31,7 @@ namespace YimMenu::Submenus
 			selected_script = script;
 		ImGui::PopID();
 		if (ImGui::IsItemHovered())
-			ImGui::SetTooltip("%s", script->GetLoadState() == LuaScript::LoadState::PAUSED ? "Paused. Select this script to resume it." : script->GetPath().data());
+			ImGui::SetTooltip("%s", script->GetLoadState() == LuaScript::LoadState::PAUSED ? Wuluqiong::TrC("Paused. Select this script to resume it.") : script->GetPath().data()); // WULUQIONG: texto traduzido
 	}
 
 	std::shared_ptr<Category> BuildLuaScriptsMenu()
@@ -42,7 +43,7 @@ namespace YimMenu::Submenus
 		menu->AddItem(std::make_unique<ImGuiItem>([] {
 			ImGui::BeginGroup();
 			const float height = 15 * ImGui::GetTextLineHeightWithSpacing();
-			ImGui::TextUnformatted("Enabled");
+			ImGui::TextUnformatted(Wuluqiong::TrC("Enabled")); // WULUQIONG: texto traduzido
 			if (ImGui::BeginListBox("##enabledluascripts", {300.f, height}))
 			{
 				LuaManager::ForAllLoadedScripts([](std::shared_ptr<LuaScript>& script) {
@@ -54,7 +55,7 @@ namespace YimMenu::Submenus
 			ImGui::EndGroup();
 			ImGui::SameLine();
 			ImGui::BeginGroup();
-			ImGui::TextUnformatted("Disabled");
+			ImGui::TextUnformatted(Wuluqiong::TrC("Disabled")); // WULUQIONG: texto traduzido
 			if (ImGui::BeginListBox("##disabledluascripts", {300.f, height}))
 			{
 				static std::optional<std::string> loadingScript;
@@ -73,7 +74,7 @@ namespace YimMenu::Submenus
 
 					if (ImGui::IsItemHovered())
 					{
-						ImGui::SetTooltip("Click to enable this script");
+						ImGui::SetTooltip("%s", Wuluqiong::TrC("Click to enable this script")); // WULUQIONG: texto traduzido
 					}
 				});
 				ImGui::PopStyleColor();
@@ -88,7 +89,7 @@ namespace YimMenu::Submenus
 			}
 			ImGui::EndGroup();
 
-			if (ImGui::Button("Open Lua Scripts Folder"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Open Lua Scripts Folder"))) // WULUQIONG: texto traduzido
 			{
 				auto folder = std::filesystem::canonical(FileMgr::GetProjectFolder("./scripts").Path());
 				auto result = ShellExecuteW(nullptr, L"open", folder.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
@@ -108,7 +109,7 @@ namespace YimMenu::Submenus
 				bool paused = selectedScript->GetLoadState() == LuaScript::LoadState::PAUSED;
 				bool running = selectedScript->IsRunning();
 				ImGui::BeginDisabled(!paused && !running);
-				if (ImGui::Button(paused ? "Resume" : "Pause"))
+				if (ImGui::Button(Wuluqiong::TrLabel(paused ? "Resume" : "Pause"))) // WULUQIONG: texto traduzido
 				{
 					FiberPool::Push([script = selectedScript, paused] {
 						if (paused)
@@ -120,14 +121,14 @@ namespace YimMenu::Submenus
 				ImGui::EndDisabled();
 				ImGui::SameLine();
 				ImGui::BeginDisabled(!running);
-				if (ImGui::Button("Reload"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Reload"))) // WULUQIONG: texto traduzido
 				{
 					FiberPool::Push([script = selectedScript] {
 						script->Reload();
 					});
 				}
 				ImGui::SameLine();
-				if (ImGui::Button("Disable"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Disable"))) // WULUQIONG: texto traduzido
 				{
 					LuaManager::DisableScript(std::string(selectedScript->GetPath()));
 				}

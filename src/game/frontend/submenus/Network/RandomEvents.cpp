@@ -15,6 +15,7 @@
 #include "types/script/GtaThread.hpp"
 #include "types/script/CGameScriptHandlerNetComponent.hpp"
 #include "types/network/CNetGamePlayer.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -64,13 +65,13 @@ namespace YimMenu::Submenus
 		switch (GSBDRandomEvents->EventData[selectedEvent].State)
 		{
 		case eRandomEventState::INACTIVE:
-			return "Inactive - launching in " + GSBDRandomEvents->EventData[selectedEvent].TimerState.GetRemainingTimeStr(FMRandomEvents->EventData[selectedEvent].InactiveTime);
+			return std::string(Wuluqiong::Tr("Inactive - launching in ")) + GSBDRandomEvents->EventData[selectedEvent].TimerState.GetRemainingTimeStr(FMRandomEvents->EventData[selectedEvent].InactiveTime); // WULUQIONG: texto traduzido
 		case eRandomEventState::AVAILABLE:
-			return "Available - deactivating in " + GSBDRandomEvents->EventData[selectedEvent].TimerState.GetRemainingTimeStr(FMRandomEvents->EventData[selectedEvent].AvailableTime);
+			return std::string(Wuluqiong::Tr("Available - deactivating in ")) + GSBDRandomEvents->EventData[selectedEvent].TimerState.GetRemainingTimeStr(FMRandomEvents->EventData[selectedEvent].AvailableTime); // WULUQIONG: texto traduzido
 		case eRandomEventState::ACTIVE:
-			return "Active";
+			return std::string(Wuluqiong::Tr("Active")); // WULUQIONG: texto traduzido
 		case eRandomEventState::CLEANUP:
-			return "Cleanup";
+			return std::string(Wuluqiong::Tr("Cleanup")); // WULUQIONG: texto traduzido
 		}
 
 		return "N/A";
@@ -158,23 +159,23 @@ namespace YimMenu::Submenus
 			GPBDFM2 = GPBD_FM_2::Get();
 			GSBDRandomEvents = GSBD_RandomEvents::Get();
 			if (!GPBDFM2 || !GSBDRandomEvents)
-				return ImGui::Text("Freemode global block is not loaded.");
+				return ImGui::Text("%s", Wuluqiong::TrC("Freemode global block is not loaded.")); // WULUQIONG: texto traduzido
 
 			if (GPBDFM2->Entries[Self::GetPlayer().GetId()].RandomEventsClientData.InitState != eRandomEventClientInitState::INITIALIZED)
-				return ImGui::Text("Random Events are not initialized.");
+				return ImGui::Text("%s", Wuluqiong::TrC("Random Events are not initialized.")); // WULUQIONG: texto traduzido
 
 			if (auto freemode = Scripts::FindScriptThread("freemode"_J))
 			{
 				FMRandomEvents = RANDOM_EVENTS_FREEMODE_DATA::Get(freemode);
 				if (!FMRandomEvents)
-					return ImGui::Text("Freemode stack is not valid.");
+					return ImGui::Text("%s", Wuluqiong::TrC("Freemode stack is not valid.")); // WULUQIONG: texto traduzido
 			}
 			else
 			{
-				return ImGui::Text("Freemode is not running.");
+				return ImGui::Text("%s", Wuluqiong::TrC("Freemode is not running.")); // WULUQIONG: texto traduzido
 			}
 
-			if (ImGui::BeginCombo("Select Event", randomEventNames[selectedEvent]))
+			if (ImGui::BeginCombo(Wuluqiong::TrLabel("Select Event"), randomEventNames[selectedEvent])) // WULUQIONG: texto traduzido
 			{
 				for (int event = DRUG_VEHICLE; event < MAX_EVENTS; event++)
 				{
@@ -206,7 +207,7 @@ namespace YimMenu::Submenus
 				ImGui::EndCombo();
 			}
 
-			if (ImGui::InputInt(std::format("Select Location (0-{})", numSubvariations).c_str(), &selectedSubvariation))
+			if (ImGui::InputInt(Wuluqiong::TrFormat("Select Location (0-{})", numSubvariations).c_str(), &selectedSubvariation)) // WULUQIONG: texto traduzido
 			{
 				selectedSubvariation = std::clamp(selectedSubvariation, 0, numSubvariations);
 			}
@@ -215,11 +216,11 @@ namespace YimMenu::Submenus
 			static Tunable maxEventsTune{"FMREMAXACTIVATEDEVENTS"_J};
 			int maxActiveEvents = maxEventsTune.IsReady() ? maxEventsTune.Get<int>() : 0;
 			if (numActiveEvents >= maxActiveEvents)
-				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Active Events: %d/%d", numActiveEvents, maxActiveEvents);
+				ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), Wuluqiong::TrC("Active Events: %d/%d"), numActiveEvents, maxActiveEvents); // WULUQIONG: texto traduzido
 			else
-				ImGui::Text("Active Events: %d/%d", numActiveEvents, maxActiveEvents);
+				ImGui::Text(Wuluqiong::TrC("Active Events: %d/%d"), numActiveEvents, maxActiveEvents); // WULUQIONG: texto traduzido
 
-			if (ImGui::Button("Launch Event"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Launch Event"))) // WULUQIONG: texto traduzido
 			{
 				FiberPool::Push([] {
 					if (GSBDRandomEvents->EventData[selectedEvent].State != eRandomEventState::ACTIVE)
@@ -242,11 +243,11 @@ namespace YimMenu::Submenus
 				});
 			}
 			if (ImGui::IsItemHovered())
-				ImGui::SetTooltip("Requires freemode script host.");
+				ImGui::SetTooltip("%s", Wuluqiong::TrC("Requires freemode script host.")); // WULUQIONG: texto traduzido
 
 			ImGui::SameLine();
 
-			if (ImGui::Button("Kill Event"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Kill Event"))) // WULUQIONG: texto traduzido
 			{
 				FiberPool::Push([] {
 					if (GSBDRandomEvents->EventData[selectedEvent].State == eRandomEventState::AVAILABLE)
@@ -266,7 +267,7 @@ namespace YimMenu::Submenus
 
 			ImGui::SameLine();
 
-			if (ImGui::Button("Teleport to Event"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Teleport to Event"))) // WULUQIONG: texto traduzido
 			{
 				FiberPool::Push([] {
 					if (GSBDRandomEvents->EventData[selectedEvent].State >= eRandomEventState::AVAILABLE)
@@ -295,11 +296,11 @@ namespace YimMenu::Submenus
 					{
 						if (auto host = netComponent->GetHost())
 						{
-							ImGui::Text("Host: %s", host->GetName());
+							ImGui::Text(Wuluqiong::TrC("Host: %s"), host->GetName()); // WULUQIONG: texto traduzido
 						}
 						ImGui::SameLine();
 						ImGui::BeginDisabled(netComponent->IsLocalPlayerHost());
-						if (ImGui::SmallButton("Take Control"))
+						if (ImGui::SmallButton(Wuluqiong::TrLabel("Take Control"))) // WULUQIONG: texto traduzido
 						{
 							FiberPool::Push([eventThread] {
 								Scripts::ForceScriptHost(eventThread);
@@ -310,42 +311,42 @@ namespace YimMenu::Submenus
 				}
 			}
 
-			ImGui::Text("State: %s", GetEventStateString().c_str());
+			ImGui::Text(Wuluqiong::TrC("State: %s"), GetEventStateString().c_str()); // WULUQIONG: texto traduzido
 			if (GSBDRandomEvents->EventData[selectedEvent].State == eRandomEventState::INACTIVE)
 			{
-				ImGui::Text("Location: N/A");
-				ImGui::Text("Trigger Range: N/A");
+				ImGui::Text("%s", Wuluqiong::TrC("Location: N/A")); // WULUQIONG: texto traduzido
+				ImGui::Text("%s", Wuluqiong::TrC("Trigger Range: N/A")); // WULUQIONG: texto traduzido
 			}
 			else
 			{
-				ImGui::Text("Location: %d", GSBDRandomEvents->EventData[selectedEvent].Subvariation);
-				ImGui::Text("Trigger Range: %.2f", GSBDRandomEvents->EventData[selectedEvent].TriggerRange); // Default value is 400, it will be updated once the event switches to the available state
+				ImGui::Text(Wuluqiong::TrC("Location: %d"), GSBDRandomEvents->EventData[selectedEvent].Subvariation); // WULUQIONG: texto traduzido
+				ImGui::Text(Wuluqiong::TrC("Trigger Range: %.2f"), GSBDRandomEvents->EventData[selectedEvent].TriggerRange); // Default value is 400, it will be updated once the event switches to the available state (WULUQIONG: texto traduzido)
 			}
 
 			// We should probably put this into a separate group, but I just don't want to do the same safety checks before rendering it
-			ImGui::SeparatorText("Cooldown & Availability");
+			ImGui::SeparatorText(Wuluqiong::TrC("Cooldown & Availability")); // WULUQIONG: texto traduzido
 
 			ImGui::InputInt("##cooldown", &setCooldown);
 			ImGui::SameLine();
-			if (ImGui::Button("Set Cooldown"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Set Cooldown"))) // WULUQIONG: texto traduzido
 			{
 				int value = applyInMinutes ? (setCooldown * 60000) : setCooldown;
 				FMRandomEvents->EventData[selectedEvent].InactiveTime = value;
 			}
 			if (ImGui::IsItemHovered())
-				ImGui::SetTooltip("Requires freemode script host.");
+				ImGui::SetTooltip("%s", Wuluqiong::TrC("Requires freemode script host.")); // WULUQIONG: texto traduzido
 
 			ImGui::InputInt("##availability", &setAvailability);
 			ImGui::SameLine();
-			if (ImGui::Button("Set Availability"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Set Availability"))) // WULUQIONG: texto traduzido
 			{
 				int value = applyInMinutes ? (setAvailability * 60000) : setAvailability;
 				FMRandomEvents->EventData[selectedEvent].AvailableTime = value;
 			}
 			if (ImGui::IsItemHovered())
-				ImGui::SetTooltip("Requires freemode script host.");
+				ImGui::SetTooltip("%s", Wuluqiong::TrC("Requires freemode script host.")); // WULUQIONG: texto traduzido
 
-			ImGui::Checkbox("Apply in Minutes", &applyInMinutes);
+			ImGui::Checkbox(Wuluqiong::TrLabel("Apply in Minutes"), &applyInMinutes); // WULUQIONG: texto traduzido
 		}));
 
 		return menu;

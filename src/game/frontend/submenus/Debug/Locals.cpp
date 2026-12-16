@@ -2,6 +2,7 @@
 #include "DrawVariable.hpp"
 #include "game/gta/Scripts.hpp"
 #include "types/script/scrThread.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -48,11 +49,11 @@ namespace YimMenu::Submenus
 
 		editor->AddItem(std::make_unique<ImGuiItem>([] {
 			ImGui::SetNextItemWidth(200.f);
-			ImGui::InputText("Script", scriptName, sizeof(scriptName));
+			ImGui::InputText(Wuluqiong::TrLabel("Script"), scriptName, sizeof(scriptName)); // WULUQIONG: texto traduzido
 
 			curThread = Scripts::FindScriptThread(Joaat(scriptName));
 			if (!curThread)
-				return ImGui::TextDisabled("Invalid");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Invalid")); // WULUQIONG: texto traduzido
 
 			DrawSavedVariable(curLocal);
 			DrawSavedVariableEdit(curLocal, curLocal.Read(curThread));
@@ -60,7 +61,7 @@ namespace YimMenu::Submenus
 
 		saved->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!curThread)
-				return ImGui::TextDisabled("Invalid");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Invalid")); // WULUQIONG: texto traduzido
 
 			auto scriptIdf = curThread->m_ScriptHash;
 			if (scriptIdf != curLocal.script)
@@ -102,13 +103,13 @@ namespace YimMenu::Submenus
 			ImGui::SetNextItemWidth(200.f);
 			ImGui::InputText("##localname", localName, sizeof(localName));
 			ImGui::SameLine();
-			if (ImGui::Button("Save"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Save"))) // WULUQIONG: texto traduzido
 			{
 				curLocal.name = localName;
 				SaveLocal(curLocal);
 			}
 			ImGui::SameLine();
-			if (ImGui::Button("Delete"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Delete"))) // WULUQIONG: texto traduzido
 			{
 				curLocal.name = localName;
 				DeleteLocal(curLocal);

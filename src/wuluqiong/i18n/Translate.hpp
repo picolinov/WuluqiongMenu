@@ -1,4 +1,7 @@
 #pragma once
+#include <format>
+#include <string>
+#include <string_view>
 
 // Tradução dos textos do menu (inglês -> português).
 // Base embutida: translations/pt_BR.json (gerada no build em EmbeddedPtBR.cpp).
@@ -20,4 +23,19 @@ namespace YimMenu::Wuluqiong
 
 	// Idioma do menu (comando wlqlanguage)
 	bool IsPortuguese();
+
+	// Texto montado em tempo de execução: traduz o formato (marcadores {} na mesma ordem) e preenche.
+	// Se o formato traduzido falhar, usa o original em inglês.
+	template<typename... Args>
+	std::string TrFormat(std::string_view english, const Args&... args)
+	{
+		try
+		{
+			return std::vformat(Tr(english), std::make_format_args(args...));
+		}
+		catch (const std::format_error&)
+		{
+			return std::vformat(english, std::make_format_args(args...));
+		}
+	}
 }

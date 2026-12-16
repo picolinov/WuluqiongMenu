@@ -7,6 +7,7 @@
 #include "game/gta/Natives.hpp"
 #include "game/gta/data/VehicleValues.hpp"
 #include "game/gta/data/ModNames.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -58,9 +59,9 @@ namespace YimMenu::Submenus
 				std::map<std::string, std::vector<int>> tmp_front_wheel_map;
 				std::map<std::string, std::vector<int>> tmp_rear_wheel_map;
 
-				tmp_slot_display_names[(int)CustomVehicleModType::MOD_PLATE_STYLE] = "Plate Style";
-				tmp_slot_display_names[(int)CustomVehicleModType::MOD_WINDOW_TINT] = "Window Tint";
-				tmp_slot_display_names[(int)CustomVehicleModType::MOD_WHEEL_TYPE] = "Wheel Type";
+				tmp_slot_display_names[(int)CustomVehicleModType::MOD_PLATE_STYLE] = std::string(Wuluqiong::Tr("Plate Style")); // WULUQIONG: texto traduzido
+				tmp_slot_display_names[(int)CustomVehicleModType::MOD_WINDOW_TINT] = std::string(Wuluqiong::Tr("Window Tint")); // WULUQIONG: texto traduzido
+				tmp_slot_display_names[(int)CustomVehicleModType::MOD_WHEEL_TYPE] = std::string(Wuluqiong::Tr("Wheel Type")); // WULUQIONG: texto traduzido
 
 				tmp_mod_display_names[(int)CustomVehicleModType::MOD_PLATE_STYLE].insert(lscPlateStyles.begin(),
 				    lscPlateStyles.end());
@@ -158,7 +159,7 @@ namespace YimMenu::Submenus
 		vehicleEditor->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!Self::GetVehicle())
 			{
-				ImGui::Text("Please enter a vehicle.");
+				ImGui::Text("%s", Wuluqiong::TrC("Please enter a vehicle.")); // WULUQIONG: texto traduzido
 				currentVeh = 0;
 				return;
 			}
@@ -176,7 +177,7 @@ namespace YimMenu::Submenus
 			{
 				ImGui::Text("%s", vehName.c_str());
 				ImGui::SameLine();
-				if (ImGui::Button("Refresh Current Vehicle"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Refresh Current Vehicle"))) // WULUQIONG: texto traduzido
 					FiberPool::Push([] {
 						currentVeh = -1;
 					});
@@ -184,49 +185,49 @@ namespace YimMenu::Submenus
 				ImGui::Spacing();
 				{
 					ImGui::SetNextItemWidth(150);
-					ImGui::InputTextWithHint("##plate", "Plate Number", plate, sizeof(plate), ImGuiInputTextFlags_None);
+					ImGui::InputTextWithHint("##plate", Wuluqiong::TrC("Plate Number"), plate, sizeof(plate), ImGuiInputTextFlags_None); // WULUQIONG: texto traduzido
 					ImGui::SameLine();
-					if (ImGui::Button("Change Plate"))
+					if (ImGui::Button(Wuluqiong::TrLabel("Change Plate"))) // WULUQIONG: texto traduzido
 						FiberPool::Push([] {
 							Self::GetVehicle().SetPlateText(plate);
 						});
 					ImGui::SameLine();
-					if (ImGui::Button("Max Vehicle"))
+					if (ImGui::Button(Wuluqiong::TrLabel("Max Vehicle"))) // WULUQIONG: texto traduzido
 						FiberPool::Push([] {
 							Self::GetVehicle().Upgrade();
 							currentVeh = -1;
 						});
 				}
-				ImGui::SeparatorText("Mod Options");
+				ImGui::SeparatorText(Wuluqiong::TrC("Mod Options")); // WULUQIONG: texto traduzido
 				{
-					if (ImGui::Checkbox("Burstible tires", (bool*)&owned_mods[(int)CustomVehicleModType::MOD_TIRE_CAN_BURST]))
+					if (ImGui::Checkbox(Wuluqiong::TrLabel("Burstible tires"), (bool*)&owned_mods[(int)CustomVehicleModType::MOD_TIRE_CAN_BURST])) // WULUQIONG: texto traduzido
 						FiberPool::Push([] {
 							VEHICLE::SET_VEHICLE_TYRES_CAN_BURST(currentVeh, owned_mods[(int)CustomVehicleModType::MOD_TIRE_CAN_BURST]);
 						});
 					ImGui::SameLine();
-					if (ImGui::Checkbox("Low Grip Tires", (bool*)&owned_mods[(int)CustomVehicleModType::MOD_DRIFT_TIRE]))
+					if (ImGui::Checkbox(Wuluqiong::TrLabel("Low Grip Tires"), (bool*)&owned_mods[(int)CustomVehicleModType::MOD_DRIFT_TIRE])) // WULUQIONG: texto traduzido
 
 						FiberPool::Push([] {
 							VEHICLE::SET_DRIFT_TYRES(currentVeh, owned_mods[(int)CustomVehicleModType::MOD_DRIFT_TIRE]);
 						});
 					ImGui::SameLine();
-					if (ImGui::Checkbox("Turbo", (bool*)&owned_mods[(int)VehicleModType::MOD_TURBO]))
+					if (ImGui::Checkbox(Wuluqiong::TrLabel("Turbo"), (bool*)&owned_mods[(int)VehicleModType::MOD_TURBO])) // WULUQIONG: texto traduzido
 
 						FiberPool::Push([] {
 							VEHICLE::TOGGLE_VEHICLE_MOD(currentVeh, (int)VehicleModType::MOD_TURBO, owned_mods[(int)VehicleModType::MOD_TURBO]);
 						});
 					ImGui::SameLine();
-					if (ImGui::Checkbox("Tire Smoke", (bool*)&owned_mods[(int)VehicleModType::MOD_TYRE_SMOKE]))
+					if (ImGui::Checkbox(Wuluqiong::TrLabel("Tire Smoke"), (bool*)&owned_mods[(int)VehicleModType::MOD_TYRE_SMOKE])) // WULUQIONG: texto traduzido
 
 						FiberPool::Push([] {
 							VEHICLE::TOGGLE_VEHICLE_MOD(currentVeh, (int)VehicleModType::MOD_TYRE_SMOKE, owned_mods[(int)VehicleModType::MOD_TYRE_SMOKE]);
 						});
 				}
-				ImGui::SeparatorText("Mod Slots");
+				ImGui::SeparatorText(Wuluqiong::TrC("Mod Slots")); // WULUQIONG: texto traduzido
 				{
 					ImGui::BeginGroup();
 					{
-						ImGui::Text("Slot");
+						ImGui::Text("%s", Wuluqiong::TrC("Slot")); // WULUQIONG: texto traduzido
 						if (ImGui::BeginListBox("##slot", ImVec2(200, 200)))
 						{
 							for (const auto& [slot, name] : slot_display_names)
@@ -258,7 +259,7 @@ namespace YimMenu::Submenus
 						ImGui::SameLine();
 						ImGui::BeginGroup();
 						{
-							ImGui::Text("Mod");
+							ImGui::Text("%s", Wuluqiong::TrC("Mod")); // WULUQIONG: texto traduzido
 							if (ImGui::BeginListBox("##mod", ImVec2(240, 200)))
 							{
 								for (const auto& it : mod_display_names[selected_slot])
@@ -317,7 +318,7 @@ namespace YimMenu::Submenus
 							{
 								auto wheel_map = selected_slot == (int)VehicleModType::MOD_REARWHEEL ? rear_wheel_map : front_wheel_map;
 
-								ImGui::Text("Style");
+								ImGui::Text("%s", Wuluqiong::TrC("Style")); // WULUQIONG: texto traduzido
 								if (ImGui::BeginListBox("##style", ImVec2(200, 200)))
 								{
 									std::string mod_name = mod_display_names[selected_slot][*wheel_stock_mod];
@@ -332,7 +333,7 @@ namespace YimMenu::Submenus
 										// bennys fix
 										if (!isBennys)
 										{
-											if (i == 0 && ImGui::Selectable("Stock", mod == owned_mods[selected_slot] && *wheel_custom == 0))
+											if (i == 0 && ImGui::Selectable(Wuluqiong::TrLabel("Stock"), mod == owned_mods[selected_slot] && *wheel_custom == 0)) // WULUQIONG: texto traduzido
 												FiberPool::Push([&mod] {
 													VEHICLE::SET_VEHICLE_MOD(currentVeh, selected_slot, mod, 0);
 													currentVeh = -1;
@@ -340,7 +341,7 @@ namespace YimMenu::Submenus
 											should_custom = 1;
 										}
 
-										if (ImGui::Selectable(("Style " + std::to_string(mod)).c_str(), mod == owned_mods[selected_slot] && *wheel_custom == should_custom))
+										if (ImGui::Selectable(Wuluqiong::TrFormat("Style {}", mod).c_str(), mod == owned_mods[selected_slot] && *wheel_custom == should_custom)) // WULUQIONG: texto traduzido
 											FiberPool::Push([&mod, should_custom] {
 												VEHICLE::SET_VEHICLE_MOD(currentVeh, selected_slot, mod, should_custom);
 												currentVeh = -1;
@@ -353,7 +354,7 @@ namespace YimMenu::Submenus
 						}
 					}
 				}
-				ImGui::SeparatorText("Extras");
+				ImGui::SeparatorText(Wuluqiong::TrC("Extras")); // WULUQIONG: texto traduzido
 				{
 					for (int extra = (int)CustomVehicleModType::MOD_EXTRA_1; extra >= (int)CustomVehicleModType::MOD_EXTRA_14; extra--)
 						if (owned_mods.find(extra) != owned_mods.end())
@@ -371,36 +372,36 @@ namespace YimMenu::Submenus
 						}
 					ImGui::NewLine();
 				}
-				ImGui::SeparatorText("Neon Light Options");
+				ImGui::SeparatorText(Wuluqiong::TrC("Neon Light Options")); // WULUQIONG: texto traduzido
 				{
 					ImGui::PushID("##headlight_en");
-					if (ImGui::Checkbox("Headlight", (bool*)&owned_mods[(int)VehicleModType::MOD_XENON_LIGHTS]))
+					if (ImGui::Checkbox(Wuluqiong::TrLabel("Headlight"), (bool*)&owned_mods[(int)VehicleModType::MOD_XENON_LIGHTS])) // WULUQIONG: texto traduzido
 						FiberPool::Push([] {
 							VEHICLE::TOGGLE_VEHICLE_MOD(currentVeh, (int)VehicleModType::MOD_XENON_LIGHTS, owned_mods[(int)VehicleModType::MOD_XENON_LIGHTS]);
 						});
 					ImGui::PopID();
 					ImGui::SameLine();
-					if (ImGui::Checkbox("Left", (bool*)&owned_mods[(int)CustomVehicleModType::MOD_NEON_LEFT_ON]))
+					if (ImGui::Checkbox(Wuluqiong::TrLabel("Left"), (bool*)&owned_mods[(int)CustomVehicleModType::MOD_NEON_LEFT_ON])) // WULUQIONG: texto traduzido
 						FiberPool::Push([] {
 							VEHICLE::SET_VEHICLE_NEON_ENABLED(currentVeh, (int)NeonLightLocations::NEON_LEFT, owned_mods[(int)CustomVehicleModType::MOD_NEON_LEFT_ON]);
 						});
 					ImGui::SameLine();
-					if (ImGui::Checkbox("Right", (bool*)&owned_mods[(int)CustomVehicleModType::MOD_NEON_RIGHT_ON]))
+					if (ImGui::Checkbox(Wuluqiong::TrLabel("Right"), (bool*)&owned_mods[(int)CustomVehicleModType::MOD_NEON_RIGHT_ON])) // WULUQIONG: texto traduzido
 						FiberPool::Push([] {
 							VEHICLE::SET_VEHICLE_NEON_ENABLED(currentVeh, (int)NeonLightLocations::NEON_RIGHT, owned_mods[(int)CustomVehicleModType::MOD_NEON_RIGHT_ON]);
 						});
 					ImGui::SameLine();
-					if (ImGui::Checkbox("Front", (bool*)&owned_mods[(int)CustomVehicleModType::MOD_NEON_FRONT_ON]))
+					if (ImGui::Checkbox(Wuluqiong::TrLabel("Front"), (bool*)&owned_mods[(int)CustomVehicleModType::MOD_NEON_FRONT_ON])) // WULUQIONG: texto traduzido
 						FiberPool::Push([] {
 							VEHICLE::SET_VEHICLE_NEON_ENABLED(currentVeh, (int)NeonLightLocations::NEON_FRONT, owned_mods[(int)CustomVehicleModType::MOD_NEON_FRONT_ON]);
 						});
 					ImGui::SameLine();
-					if (ImGui::Checkbox("Back", (bool*)&owned_mods[(int)CustomVehicleModType::MOD_NEON_BACK_ON]))
+					if (ImGui::Checkbox(Wuluqiong::TrLabel("Back"), (bool*)&owned_mods[(int)CustomVehicleModType::MOD_NEON_BACK_ON])) // WULUQIONG: texto traduzido
 						FiberPool::Push([] {
 							VEHICLE::SET_VEHICLE_NEON_ENABLED(currentVeh, (int)NeonLightLocations::NEON_BACK, owned_mods[(int)CustomVehicleModType::MOD_NEON_BACK_ON]);
 						});
 				}
-				ImGui::SeparatorText("Color Options");
+				ImGui::SeparatorText(Wuluqiong::TrC("Color Options")); // WULUQIONG: texto traduzido
 				{
 					static int color_to_change = 0;
 					static int color_type = 9;
@@ -413,21 +414,21 @@ namespace YimMenu::Submenus
 
 					if (ImGui::BeginListBox("##color_options", ImVec2(120, 254)))
 					{
-						if (ImGui::Selectable("Primary", color_to_change == 0))
+						if (ImGui::Selectable(Wuluqiong::TrLabel("Primary"), color_to_change == 0)) // WULUQIONG: texto traduzido
 							color_to_change = 0;
-						if (ImGui::Selectable("Secondary", color_to_change == 1))
+						if (ImGui::Selectable(Wuluqiong::TrLabel("Secondary"), color_to_change == 1)) // WULUQIONG: texto traduzido
 							color_to_change = 1;
-						if (ImGui::Selectable("Pearlescent", color_to_change == 2))
+						if (ImGui::Selectable(Wuluqiong::TrLabel("Pearlescent"), color_to_change == 2)) // WULUQIONG: texto traduzido
 						{
 							color_to_change = 2;
 							color_type = 7;
 						}
-						if (ImGui::Selectable("Interior", color_to_change == 3))
+						if (ImGui::Selectable(Wuluqiong::TrLabel("Interior"), color_to_change == 3)) // WULUQIONG: texto traduzido
 						{
 							color_to_change = 3;
 							color_type = 10;
 						}
-						if (ImGui::Selectable("Dashboard", color_to_change == 4))
+						if (ImGui::Selectable(Wuluqiong::TrLabel("Dashboard"), color_to_change == 4)) // WULUQIONG: texto traduzido
 						{
 							color_to_change = 4;
 							color_type = 11;
@@ -435,7 +436,7 @@ namespace YimMenu::Submenus
 
 						if (!owned_mods[(int)VehicleModType::MOD_TYRE_SMOKE])
 							ImGui::BeginDisabled();
-						if (ImGui::Selectable("Tire Smoke", color_to_change == 5))
+						if (ImGui::Selectable(Wuluqiong::TrLabel("Tire Smoke"), color_to_change == 5)) // WULUQIONG: texto traduzido
 						{
 							color_to_change = 5;
 							color_type = 9;
@@ -443,7 +444,7 @@ namespace YimMenu::Submenus
 						if (!owned_mods[(int)VehicleModType::MOD_TYRE_SMOKE])
 							ImGui::EndDisabled();
 
-						if (ImGui::Selectable("Wheel Color", color_to_change == 6))
+						if (ImGui::Selectable(Wuluqiong::TrLabel("Wheel Color"), color_to_change == 6)) // WULUQIONG: texto traduzido
 						{
 							color_to_change = 6;
 							color_type = 8;
@@ -452,7 +453,7 @@ namespace YimMenu::Submenus
 						if (!owned_mods[(int)VehicleModType::MOD_XENON_LIGHTS])
 							ImGui::BeginDisabled();
 						ImGui::PushID("##headlight_col");
-						if (ImGui::Selectable("Headlight", color_to_change == 7))
+						if (ImGui::Selectable(Wuluqiong::TrLabel("Headlight"), color_to_change == 7)) // WULUQIONG: texto traduzido
 						{
 							color_to_change = 7;
 							color_type = 12;
@@ -461,7 +462,7 @@ namespace YimMenu::Submenus
 						if (!owned_mods[(int)VehicleModType::MOD_XENON_LIGHTS])
 							ImGui::EndDisabled();
 
-						if (ImGui::Selectable("Neon", color_to_change == 8))
+						if (ImGui::Selectable(Wuluqiong::TrLabel("Neon"), color_to_change == 8)) // WULUQIONG: texto traduzido
 						{
 							color_to_change = 8;
 							color_type = 9;
@@ -480,10 +481,10 @@ namespace YimMenu::Submenus
 						ImGui::SameLine();
 						if (ImGui::BeginListBox("##colors", ImVec2(140, 254)))
 						{
-							if (ImGui::Selectable("Custom", color_type == 9))
+							if (ImGui::Selectable(Wuluqiong::TrLabel("Custom"), color_type == 9)) // WULUQIONG: texto traduzido
 								color_type = 9;
 
-							if (ImGui::Selectable("Remove Custom", false))
+							if (ImGui::Selectable(Wuluqiong::TrLabel("Remove Custom"), false)) // WULUQIONG: texto traduzido
 								FiberPool::Push([] {
 									if (color_to_change == 0)
 										VEHICLE::CLEAR_VEHICLE_CUSTOM_PRIMARY_COLOUR(currentVeh);
@@ -492,19 +493,19 @@ namespace YimMenu::Submenus
 									VEHICLE::SET_VEHICLE_COLOURS(currentVeh, owned_mods[(int)CustomVehicleModType::MOD_PRIMARY_COL], owned_mods[(int)CustomVehicleModType::MOD_SECONDARY_COL]);
 								});
 
-							if (ImGui::Selectable("Chrome", color_type == 0))
+							if (ImGui::Selectable(Wuluqiong::TrLabel("Chrome"), color_type == 0)) // WULUQIONG: texto traduzido
 								color_type = 0;
-							if (ImGui::Selectable("Classic", color_type == 1))
+							if (ImGui::Selectable(Wuluqiong::TrLabel("Classic"), color_type == 1)) // WULUQIONG: texto traduzido
 								color_type = 1;
-							if (ImGui::Selectable("Matte", color_type == 2))
+							if (ImGui::Selectable(Wuluqiong::TrLabel("Matte"), color_type == 2)) // WULUQIONG: texto traduzido
 								color_type = 2;
-							if (ImGui::Selectable("Metals", color_type == 3))
+							if (ImGui::Selectable(Wuluqiong::TrLabel("Metals"), color_type == 3)) // WULUQIONG: texto traduzido
 								color_type = 3;
-							if (ImGui::Selectable("Util", color_type == 4))
+							if (ImGui::Selectable(Wuluqiong::TrLabel("Util"), color_type == 4)) // WULUQIONG: texto traduzido
 								color_type = 4;
-							if (ImGui::Selectable("Worn", color_type == 5))
+							if (ImGui::Selectable(Wuluqiong::TrLabel("Worn"), color_type == 5)) // WULUQIONG: texto traduzido
 								color_type = 5;
-							if (ImGui::Selectable("Chameleon", color_type == 6))
+							if (ImGui::Selectable(Wuluqiong::TrLabel("Chameleon"), color_type == 6)) // WULUQIONG: texto traduzido
 								color_type = 6;
 
 							ImGui::EndListBox();
@@ -598,7 +599,7 @@ namespace YimMenu::Submenus
 
 						ImGui::SameLine();
 						ImGui::SetNextItemWidth(214);
-						if (ImGui::ColorPicker3("Custom Vehicle Color", color, ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoDragDrop | ImGuiColorEditFlags_NoOptions | ImGuiColorEditFlags_InputRGB | ImGuiColorEditFlags_DisplayRGB | ImGuiColorEditFlags_DisplayHSV | ImGuiColorEditFlags_InputHSV | ImGuiColorEditFlags_DisplayHex))
+						if (ImGui::ColorPicker3(Wuluqiong::TrLabel("Custom Vehicle Color"), color, ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoDragDrop | ImGuiColorEditFlags_NoOptions | ImGuiColorEditFlags_InputRGB | ImGuiColorEditFlags_DisplayRGB | ImGuiColorEditFlags_DisplayHSV | ImGuiColorEditFlags_InputHSV | ImGuiColorEditFlags_DisplayHex)) // WULUQIONG: texto traduzido
 						{
 							*color_r = (int)(color[0] * 255);
 							*color_g = (int)(color[1] * 255);
@@ -648,7 +649,7 @@ namespace YimMenu::Submenus
 							{
 							case 0: //Chrome
 							{
-								if (ImGui::Selectable("Chrome", selected_color == (int)VehicleColorsChrome::COLOR_CHROME))
+								if (ImGui::Selectable(Wuluqiong::TrLabel("Chrome"), selected_color == (int)VehicleColorsChrome::COLOR_CHROME)) // WULUQIONG: texto traduzido
 								{
 									if (color_to_change == 0)
 										owned_mods[(int)CustomVehicleModType::MOD_PRIMARY_COL] = (int)VehicleColorsChrome::COLOR_CHROME;
@@ -787,7 +788,7 @@ namespace YimMenu::Submenus
 							{
 								constexpr auto alloy_color = 156;
 
-								if (ImGui::Selectable("Alloy", selected_color == alloy_color))
+								if (ImGui::Selectable(Wuluqiong::TrLabel("Alloy"), selected_color == alloy_color)) // WULUQIONG: texto traduzido
 								{
 									selected_color = alloy_color;
 									owned_mods[(int)CustomVehicleModType::MOD_WHEEL_COL] = alloy_color;

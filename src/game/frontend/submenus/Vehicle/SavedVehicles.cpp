@@ -8,6 +8,7 @@
 #include "game/backend/SavedVehicles.hpp"
 #include "game/gta/Vehicle.hpp"
 #include "misc/cpp/imgui_stdlib.h"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -29,7 +30,7 @@ namespace YimMenu::Submenus
 				if (!Self::GetVehicle() || !Self::GetVehicle().IsValid())
 					return;
 
-				if (ImGui::Button("Save"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Save"))) // WULUQIONG: texto traduzido
 					FiberPool::Push([saveToNewFolder] {
 						std::string fileName = TrimString(vehicle_file_name_input);
 						strcpy(vehicle_file_name_input, "");
@@ -51,23 +52,23 @@ namespace YimMenu::Submenus
 						SavedVehicles::RefreshList(folder, folders, files);
 					});
 				ImGui::SameLine();
-				if (ImGui::Button("Populate Name"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Populate Name"))) // WULUQIONG: texto traduzido
 					FiberPool::Push([] {
 						std::string name = Self::GetVehicle().GetFullName();
 						strcpy(vehicle_file_name_input, name.c_str());
 					});
 			};
 
-			if (ImGui::Button("Refresh List"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Refresh List"))) // WULUQIONG: texto traduzido
 				FiberPool::Push([] {
 					SavedVehicles::RefreshList(folder, folders, files);
 				});
 
 			ImGui::SetNextItemWidth(300.f);
-			auto folder_display = folder.empty() ? "Root" : folder.c_str();
-			if (ImGui::BeginCombo("Folder", folder_display))
+			auto folder_display = folder.empty() ? Wuluqiong::TrC("Root") : folder.c_str(); // WULUQIONG: texto traduzido
+			if (ImGui::BeginCombo(Wuluqiong::TrLabel("Folder"), folder_display)) // WULUQIONG: texto traduzido
 			{
-				if (ImGui::Selectable("Root", folder == ""))
+				if (ImGui::Selectable(Wuluqiong::TrLabel("Root"), folder == "")) // WULUQIONG: texto traduzido
 				{
 					folder.clear();
 					FiberPool::Push([] {
@@ -91,10 +92,10 @@ namespace YimMenu::Submenus
 			static std::string search;
 
 			ImGui::SetNextItemWidth(300);
-			if (ImGui::InputTextWithHint("###veh_name", "Search", &search))
+			if (ImGui::InputTextWithHint("###veh_name", Wuluqiong::TrC("Search"), &search)) // WULUQIONG: texto traduzido
 				std::transform(search.begin(), search.end(), search.begin(), tolower);
 
-			ImGui::Text("Saved Vehicles");
+			ImGui::Text("%s", Wuluqiong::TrC("Saved Vehicles")); // WULUQIONG: texto traduzido
 
 			static const auto over_30 = (30 * ImGui::GetTextLineHeightWithSpacing() + 2);
 			const auto box_height = files.size() <= 30 ? (files.size() * ImGui::GetTextLineHeightWithSpacing() + 2) : over_30;
@@ -120,13 +121,13 @@ namespace YimMenu::Submenus
 			ImGui::SameLine();
 			ImGui::BeginGroup();
 			{
-				ImGui::Text("File Name");
+				ImGui::Text("%s", Wuluqiong::TrC("File Name")); // WULUQIONG: texto traduzido
 				ImGui::SetNextItemWidth(250);
 				ImGui::InputText("##vehiclefilename", vehicle_file_name_input, IM_ARRAYSIZE(vehicle_file_name_input));
 
 				if (folder.empty())
 				{
-					ImGui::Text("Folder Name");
+					ImGui::Text("%s", Wuluqiong::TrC("Folder Name")); // WULUQIONG: texto traduzido
 					ImGui::SetNextItemWidth(250);
 					ImGui::InputText("##foldername", newFolder, IM_ARRAYSIZE(newFolder));
 					drawSaveVehicleButton(true);
@@ -140,9 +141,9 @@ namespace YimMenu::Submenus
 				ImGui::OpenPopup("##spawncarmodel2");
 			if (ImGui::BeginPopupModal("##spawncarmodel2", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove))
 			{
-				ImGui::Text("Are you sure you want to spawn %s", file.c_str());
+				ImGui::Text(Wuluqiong::TrC("Are you sure you want to spawn %s"), file.c_str()); // WULUQIONG: texto traduzido
 				ImGui::Spacing();
-				if (ImGui::Button("Yes"))
+				if (ImGui::Button(Wuluqiong::TrLabel("Yes"))) // WULUQIONG: texto traduzido
 				{
 					FiberPool::Push([] {
 						SavedVehicles::Load(folder, file, spawnInsideSavedVehicle.GetState());
@@ -151,7 +152,7 @@ namespace YimMenu::Submenus
 					ImGui::CloseCurrentPopup();
 				}
 				ImGui::SameLine();
-				if (ImGui::Button("No"))
+				if (ImGui::Button(Wuluqiong::TrLabel("No"))) // WULUQIONG: texto traduzido
 				{
 					open_modal = false;
 					ImGui::CloseCurrentPopup();

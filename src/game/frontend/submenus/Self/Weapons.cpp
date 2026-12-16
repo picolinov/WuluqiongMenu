@@ -9,6 +9,7 @@
 #include "types/script/scrThread.hpp"
 #include "core/commands/Commands.hpp"
 #include "game/features/self/CustomWeapon.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -93,7 +94,7 @@ namespace YimMenu::Submenus
 			return true;
 		}();
 
-		ImGui::BeginCombo("Weapons", selectedWeapon.c_str());
+		ImGui::BeginCombo(Wuluqiong::TrLabel("Weapons"), selectedWeapon == "Select" ? Wuluqiong::TrC("Select") : selectedWeapon.c_str()); // WULUQIONG: texto traduzido
 		if (ImGui::IsItemActive() && !ImGui::IsPopupOpen("##weaponspopup"))
 		{
 			ImGui::OpenPopup("##weaponspopup");
@@ -101,7 +102,7 @@ namespace YimMenu::Submenus
 		}
 		if (ImGui::BeginPopup("##weaponspopup", ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove))
 		{
-			ImGui::Text("Search:");
+			ImGui::Text("%s", Wuluqiong::TrC("Search:")); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
 			ImGui::SetNextItemWidth(250.f);
 			ImGui::InputText("##searchweapon", searchWeapon, sizeof(searchWeapon));
@@ -141,14 +142,14 @@ namespace YimMenu::Submenus
 			ImGui::EndPopup();
 		}
 
-		if (ImGui::Button("Give Weapon"))
+		if (ImGui::Button(Wuluqiong::TrLabel("Give Weapon"))) // WULUQIONG: texto traduzido
 		{
 			FiberPool::Push([] {
 				Self::GetPed().GiveWeapon(selectedWeaponHash, true);
 			});
 		}
 		ImGui::SameLine();
-		if (ImGui::Button("Remove Weapon"))
+		if (ImGui::Button(Wuluqiong::TrLabel("Remove Weapon"))) // WULUQIONG: texto traduzido
 		{
 			FiberPool::Push([] {
 				Self::GetPed().RemoveWeapon(selectedWeaponHash);
@@ -157,11 +158,11 @@ namespace YimMenu::Submenus
 
 		if (*Pointers.IsSessionStarted && selectedWeaponHash != 0)
 		{
-			ImGui::Text("Kills With: %d", kills);
-			ImGui::Text("Deaths By: %d", deaths);
-			ImGui::Text("K/D Ratio: %.2f", kdRatio);
-			ImGui::Text("Headshots: %d", headshots);
-			ImGui::Text("Accuracy: %d%%", accuracy);
+			ImGui::Text(Wuluqiong::TrC("Kills With: %d"), kills); // WULUQIONG: texto traduzido
+			ImGui::Text(Wuluqiong::TrC("Deaths By: %d"), deaths); // WULUQIONG: texto traduzido
+			ImGui::Text(Wuluqiong::TrC("K/D Ratio: %.2f"), kdRatio); // WULUQIONG: texto traduzido
+			ImGui::Text(Wuluqiong::TrC("Headshots: %d"), headshots); // WULUQIONG: texto traduzido
+			ImGui::Text(Wuluqiong::TrC("Accuracy: %d%%"), accuracy); // WULUQIONG: texto traduzido
 		}
 	}
 

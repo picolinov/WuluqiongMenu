@@ -4,6 +4,7 @@
 #include "core/frontend/Notifications.hpp"
 #include "types/script/scrThread.hpp"
 #include "core/util/Joaat.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu
 {
@@ -133,7 +134,7 @@ namespace YimMenu
 
 					if (script->IsMalfunctioning())
 					{
-						Notifications::Show("Lua Scripting", std::format("Script {} has been unloaded due to a malfunction. Check the console for more details", script->GetName()), NotificationType::Warning);
+						Notifications::Show("Lua Scripting", Wuluqiong::TrFormat("Script {} has been unloaded due to a malfunction. Check the console for more details", script->GetName()), NotificationType::Warning); // WULUQIONG: texto traduzido
 						unload = true;
 					}
 					else if (script->GetLoadState() == LuaScript::LoadState::WANT_UNLOAD)

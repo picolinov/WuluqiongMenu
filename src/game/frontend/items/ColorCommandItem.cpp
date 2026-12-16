@@ -17,7 +17,7 @@ namespace YimMenu
 	{
 		if (!m_Command)
 		{
-			ImGui::Text("Unknown color picker!");
+			ImGui::Text("%s", Wuluqiong::TrC("Unknown color picker!")); // WULUQIONG: texto traduzido
 			return;
 		}
 

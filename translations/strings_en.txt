@@ -1,0 +1,1553 @@
+(Select)
+0069 Cougar Ave, Apt 19
+0112 S Rockford Dr, Apt 13
+0115 Bay City Ave, Apt 45
+0120 Murrieta Heights
+0184 Milton Rd, Apt 13
+0232 Paleto Blvd
+0325 South Rockford Dr
+0432 Davis Ave
+0504 S Mo Milton Dr
+0552 Roy Lowenstein Blvd
+0604 Las Lagunas Blvd, Apt 4
+0605 Spanish Ave, Apt 1
+0754 Roy Lowenstein Blvd
+0897 Mirror Park Blvd
+1 Strawberry Ave
+1115 Blvd Del Perro, Apt 18
+1162 Power St, Apt 3
+12 Little Bighorn Ave
+12 Sustancia Rd
+1200 Route 68
+1237 Prosperity St, Apt 21
+1337 Exceptionalists Way
+140 Zancudo Ave
+142 Paleto Blvd
+1561 San Vitas St, Apt 2
+1623 South Shambles St
+1893 Grapeseed Ave
+1905 Davis Ave
+1920 Senora Way
+1932 Grapeseed Ave
+197 Route 68
+2000 Great Ocean Highway
+2044 North Conker Avenue
+2045 North Conker Avenue
+2057 Vespucci Blvd, Apt 1
+2113 Mad Wayne Thunder Drive
+2117 Milton Road
+2143 Las Lagunas Blvd, Apt 9
+2862 Hillcrest Avenue
+2866 Hillcrest Avenue
+2868 Hillcrest Avenue
+2874 Hillcrest Avenue
+3 Alta St, Apt 10
+3 Alta St, Apt 57
+331 Supply St
+3655 Wild Oats Drive
+3677 Whispymound Drive
+4 Hangman Ave
+4 Integrity Way, Apt 28
+4 Integrity Way, Apt 30
+4 Integrity Way, Apt 35
+4401 Procopio Dr
+4531 Dry Dock St
+4584 Procopio Dr
+634 Blvd Del Perro
+870 Route 68 Approach
+8754 Route 68
+A Cast Characters
+A Winding Road Home
+APC Shell
+Access Code
+Access code
+Accuracy: %d%%
+Action
+Active
+Active Events: %d/%d
+Actual Take
+Add
+Add Friend
+Add Item
+Add Offset
+Add Read Player Id
+Add to Saved
+Adjust Rounding:
+Agency
+Aggressive
+Aggressor
+Aim For Head
+Aimbot
+Air Defence
+All
+All PEDs attack each other.
+Allow Gender Change
+Allow Hats In Vehicles
+Allow MP Vehicles in SP
+Allows MP vehicles to be used in SP
+Allows aimbot to lock on to enemies and other players in vehicles
+Allows altering your melee damage output
+Allows altering your weapons damage output
+Allows the player to change the character's appearance for free
+Allows the player to change the character's gender
+Allows you to access gun locker remotely.
+Allows you to access the selected Street Dealer remotely.
+Allows you to access your wardrobe remotely.
+Allows you to buy everything for free.
+Allows you to fly through the map
+Allows you to join players with rpf mods (or a half installed game).
+Allows you to keep your hats or head gear inside vehicles.
+Allows you to listen to any radio station on foot with Hotkey Q
+Allows you to pause the game in online (local only).
+Allows you to play any mission solo. Note that some missions might break if there aren't enough players
+Allows you to request your personal vehicles.
+Allows you to roll infinitely
+Allows you to stay underwater without losing oxygen.
+Alloy
+Alpha Mail Disguise
+Alpha mail disguise
+Always have a parachute
+Ammu-Nation
+Amount
+An existing transition is in progress
+Animal 1
+Animal 2
+Animal 3
+Annihilator Stealth
+Annihilator stealth
+Anonymous
+Anonymous Bounty
+Apartment Heist
+Appearance
+Apply Font Scale
+Apply Selected Outfit
+Apply hair
+Apply in Minutes
+Approach
+Arcade
+Arcadius Business Center
+Are you sure you want to delete %s?
+Are you sure you want to spawn %s
+Arg Count
+Arg Count: %d
+Arg[%d]
+Armored Caracara
+Artwork
+Asbo
+At
+Attempts to improve join speed by loading host broadcast variables asynchronously. This may cause certain jobs to break, use with caution
+Australia
+Auto Teleport to Waypoint
+Auto Update
+Auto-Enter PC Access Code
+Automatically enters the PC access code
+Automatically silences all incoming calls
+Automatically teleports you to the waypoint
+Automatically updates tracked player status every 3 minutes. This is required for tracking notifications to work
+Available - deactivating in 
+Average Latency: %.2f
+Avi Schwartzman
+BZ Gas
+Back
+Backgrounds
+Bail Office
+Barrel
+Be invisible
+Be locally visible while remaining invisible to other players
+Bearer Bonds
+Beat Time Trial
+Bike
+Bird Crap
+Blackscreen
+Blimp
+Blimp 2
+Blip Ped
+Blizzard
+Blocks all incoming damage
+Blocks all incoming damage to your current vehicle
+Blows the player up
+Boat
+Bombushka Cannon
+Boost Behavior
+Border
+Border Sizes:
+Bounty
+Bounty Amount
+Breathless
+Bring
+Bring All
+Bring All Objects
+Bring All Peds
+Bring All Vehicles
+Brings the player to you
+Brother Brother
+Bullet
+Buried Mine
+Buried Stash 1
+Buried Stash 2
+Buried Stashes
+Burstible tires
+Business
+Business to claim earning from.
+Businesses
+Bypass Casino Restrictions
+Bypasses all casino region restrictions
+Bytecode
+CEO Kick
+CEO Kick All
+CIS
+Cage Gun
+Call Mechanic
+Cannot open gun locker while in an interior.
+Cannot spawn ped in vehicle, all seats are occupied, please free a seat first or disable 'Spawn In My Vehicle' option.
+Car
+Cash
+Casino
+Catalog not loaded yet
+Categories
+Category
+Cayo Perico Heist
+Challenges
+Chameleon
+Change Appearance For Free
+Change Plate
+Change the region you matchmake in to the specified value
+Changes the color of the distance ESP for players
+Changes the color of the hash ESP for objects
+Changes the color of the hash ESP for peds
+Changes the color of the name ESP for players
+Changes the color of the skeleton ESP for peds
+Changes the color of the skeleton ESP for players
+Charlie Reed
+Chat
+Chat on Fruit
+Check for updates reguarly; we publish new builds every night. But most importantly, mess around and have fun with YimMenu!
+Chester McCoy
+China
+Chinese (Simplified)
+Chinese (Traditional)
+Choose the UI style
+Christian Feltz
+Chrome
+Claim Safe Earnings
+Claims your safe earnings from the selected business.
+Class
+Classic
+Cleanup
+Clear
+Clear Chat
+Clear Damage
+Clear Wanted
+Clearing
+Clears all the dirt and blood on you.
+Clears your wanted level
+Click on a location to select it. Add more at Teleport > Saved
+Click to enable this script
+Close
+Closed Crew
+Closed Friend
+Clouds
+Cluster Bomb
+Cluster Bomb (Secondary)
+Code Size: %d
+Collect Buried Stash
+Collect G's Cache
+Collect Golden Clover
+Collect Hidden Cache
+Collect Product
+Collect Shipwreck
+Collect Treasure Chest
+Collects G's Cache.
+Collects Shipwreck.
+Collects the Golden Clover.
+Collects the selected Buried Stash.
+Collects the selected Hidden Cache.
+Collects the selected Treasure Chest.
+Collects the selected product.
+Color Options
+Color of the paint gun
+Colors
+Combat MG Loadout
+Combat PDW Loadout
+Complete All Challenges
+Complete Skydive
+Completed all activities, switch session to apply the changes.
+Completes all the Daily Objectives and the Weekly Challenge.
+Completes the selected Skydive.
+Completes the selected Time Trial.
+Conspirator
+Consumato
+Controls how much the camera shakes during explosions
+Cooldown & Availability
+Coords: %.2f, %.2f, %.2f
+Cops Dispatch
+Crack Shot
+Crew
+Ctrl+Click to set player model
+Current
+Current Scale: %.2f
+Custom
+Custom Teleport
+Custom Vehicle Color
+Custom Weapon
+Custom Weapons
+Customize
+Cut Glass
+Cut Sewer
+Cuts display case glass instantly
+Cuts the glass
+Cuts the sewer
+Daily Activities
+Damage
+Dashboard
+Data not fetched yet
+Data type not supported
+Day
+Deadeye
+Deaths By: %d
+Debug
+Defiler
+Del Perro Beach Clubhouse
+Del Perro Heights, Apt 20
+Del Perro Heights, Apt 4
+Del Perro Heights, Apt 7
+Delete
+Delete All Cameras
+Delete All Objects
+Delete All Peds
+Delete All Vehicles
+Delete Gun
+Delete Player Vehicles
+Delete Vehicle
+Deletes all cameras
+Deletes all objects in the game world, including mission critical objects
+Deletes all peds in the game world, including mission critical peds
+Deletes all vehicles in the game world, including mission critical vehicles
+Deletes the vehicle the player is in
+Deliver Next Exotic Exports Vehicle
+Desired rocket boost behavior
+Despawn Personal Vehicle
+Detaches your camera and allows you to go anywhere!
+Diamond Casino Heist
+Diamonds
+Difficulty
+Directional Flame
+Directional Flame Explode
+Directional Gas Canister
+Directional Steam
+Directional Water Hydrant
+Directly delivers the next Exotic Exports vehicle.
+Disable
+Disable Action Mode
+Disable Cameras
+Disable Critical Hits
+Disable Death Barriers
+Disable Laser Grid
+Disabled
+Disables death barriers found under the map. This also prevents dying randomly when spectating someone
+Disables interior cameras
+Disables laser security grid
+Disables the player's janky movement during combat.
+Distance: %.2f
+Distance: %f
+Don't Care
+Doomsday Heist
+Double click to teleport\nShift click to delete
+Downtown Vinewood Clubhouse
+Draw Dead Peds
+Draw Dead Players
+Draw Peds
+Draw Players
+Draw Special Objects
+Dream Tower, Apt 15
+Drifty Yosemite
+Driver
+Dump Data Hash
+Dumps the current data hash into the console
+EMP Charges
+EMP Launcher
+EMP charges
+Eclipse Towers, Apt 3
+Eclipse Towers, Apt 31
+Eclipse Towers, Apt 40
+Eclipse Towers, Apt 5
+Eclipse Towers, Apt 9
+Eclipse Towers, Penthouse Suite 1
+Eclipse Towers, Penthouse Suite 2
+Eclipse Towers, Penthouse Suite 3
+Eddie Toh
+Editor
+Ellie
+Enable All DLC Vehicles
+Enable Buried Stashes in LS
+Enable Creator Dev Mode
+Enable Only if Weapon is Out
+Enable Special Abilities in MP
+Enable Treasure Chests in LS
+Enable in MP
+Enabled
+Enables Buried Stashes in Los Santos, so you don't have to go to Cayo Perico.
+Enables Treasure Chests in Los Santos, so you don't have to go to Cayo Perico.
+Enables all the DLC vehicles on websites.
+Enables custom weapon only when weapon is out
+Enables hard mode
+Enables rainbow color for paint gun
+Enables special abilities in multiplayer. This repurposes cut content and may be unstable
+Enables the developer mode in Creator.
+End
+English
+Enhancements
+Ensures that the special ability bar never runs out
+Enter Last Vehicle
+Enter Stash House Safe Code
+Enter a keystroke
+Enters the Stash House safe code.
+Enters the last vehicle you were in
+Entity is not a ped.
+Entity is too far.
+Epic Account ID:
+Europe
+Event is already active.
+Event is not active.
+Event script is not active. Are you a participant?
+Everon
+Every bullet you shoot explodes.
+Exit Reason: %s
+Exotic Exports
+Explode
+Explode All
+Explosion Camera Shake
+Explosion Damage Scale
+Explosion Type
+Explosive Ammo
+Explosive Ammo (Shotgun)
+Extinguisher
+Extra Sunny
+Extras
+FPS: %d
+Fade
+Failed to add {} (x{}) to basket
+Failed to begin checkout
+Failed to call the mechanic.
+Failed to create basket
+Failed to create service
+Failed to get RID from username
+Failed to get session info by RID
+Failed to join session
+Failed to launch event. Are you freemode host?
+Failed to open the wardrobe.
+Failed to spawn Personal Vehicle.
+Failed to teleport to event. Coordinates are not valid.
+False
+Fast Join
+Features
+File Name
+File does not exist.
+Filename empty!
+Fill Inventory
+Fills all of your snacks and armours.
+Find Friend
+Firework
+Fix All Vehicles
+Fixes all of your destroyed personal vehicles.
+Fixes any damage to your current vehicle
+Flare
+Flash Grenade
+Foggy
+Folder
+Folder Name
+Font Configuration:
+Font Scale
+Fonts
+Force Ready
+Force Script Host
+Force Thunder
+Force Weather
+Force-unlocks GTA+ content. Use with caution
+Force-updates all saved players
+Forces all players to be ready
+Forces player into permadeath that can only be fixed by a game restart
+Forces the player into an infinite loading screen that can only be fixed by restarting the game
+Forces the specified weather. Note that this effect is local and cannot be seen by other players
+Forces the weather to thunder for all players in the session
+Forces you to become freemode script host. Note that this might break some missions.
+Format Money
+Formats HUD money with commas.
+Free Shopping
+Freecam
+Freecam Speed
+Freemode State Kick
+Freemode global block is not loaded.
+Freemode is not running.
+Freemode stack is not valid.
+Freeze
+Freeze Time
+Freeze Wanted
+Freeze your wanted level to the desired level
+Freezes the online clock at the selected time
+French
+From Clipboard
+Front
+G's Cache
+G's Cache has already been collected.
+GUI
+Game
+Garage
+Garage Innocence Blvd
+Garment Factory
+Gas Bomb
+Gas Canister
+Gas Tank
+Gauntlet Classic
+General
+German
+Give All Weapons
+Give Max Ammo
+Give Weapon
+Give Weapons
+Gives all weapons to the player
+Gives you all weapons
+Glass Cutter
+Glass cutter
+Global
+Global Count: %d
+Global Settings:
+Globals
+God Mode
+Godmode
+Gold
+Golden Clover
+Golden Clover has already been collected.
+Gone To Seed
+Grapeseed Clubhouse
+Gravity Gun
+Gravity gun cannot be applied on player entity.
+Great Chaparral Clubhouse
+Grenade
+Grenade Launcher
+Griefing
+Guard Routes
+Guard Shipments
+Guard routes
+Guard shipments
+Gunman
+Gustavo Mota
+HP: {}/{} ({:.2f}%)
+Hacker
+Hacking Device
+Hacking device
+Halloween
+Hands on Car Wash
+Harass Players
+Hard
+Hard Mode
+Hare Oneself Think
+Have an endless clip in your gun
+Hawick Clubhouse
+Hazmat Suit
+Hazmat suit
+Headlight
+Headshots: %d
+Heal
+Heist Cuts
+Heist Setups
+Heist approach
+Heist categories
+Heist difficulty
+Heists
+Hi Octane
+Hidden Cache 1
+Hidden Cache 10
+Hidden Cache 2
+Hidden Cache 3
+Hidden Cache 4
+Hidden Cache 5
+Hidden Cache 6
+Hidden Cache 7
+Hidden Cache 8
+Hidden Cache 9
+Hidden Caches
+Hides you from other players on the radar
+Hold the button with the command name and enter a keystroke to change its hotkey
+Horn Boost
+Host Kick
+Host Kick All
+Host of Job Lobby: %s
+Host of Session: %s
+Host: %s
+Hotkeys
+Hour
+Hover over the command name to change its hotkey
+How fast the freecam will move positions
+Hunter Barrage
+Hunter Cannon
+I Hear Voices
+I, Fruit
+IMPORTANT! PLEASE READ!
+IP Address:
+IPL
+IPLs
+If a command has an existing hotkey, clicking the button will remove it
+ImGui Style Editor
+In Excess of Success
+Inactive - launching in 
+Incendiary Bomb
+Increases the fire rate of your weapons substantially
+Index
+Index not valid
+Infinite
+Infinite Ammo
+Infinite Boundary
+Infinite Clip
+Infinite Combat Roll
+Infinite Parachutes
+Infinite Special Ability
+Info
+Instant Finish
+Instant Finish (Act: III)
+Instant Finish (Pacific)
+Instant recharge
+Instantly passes Doomsday Scenario Act: III
+Instantly passes Pacific Standard Job
+Instantly passes the heist
+Insult
+Interior
+Invalid
+Invalid model name provided.
+Invalid vehicle model name provided.
+Invalid vehicle.
+Invincible
+Invisibility
+Invite Only
+Is Job Lobby: %s
+Is Spectating: %s
+Issi Classic
+Italian
+Item category {} does not match txn category {}
+Item not found!
+Item price exceeds maximum allowed ({})
+Japan
+Japanese
+Join
+Join Crew
+Join GTA Online.
+Join Session
+Join Session Type
+Join YimMenu-only Sessions
+Joiner
+Joins the specified session type
+Jugular
+Juiced
+Jump higher than normal
+Jump to Offset
+Junk Energy Bike Time Trial
+Junk Energy Skydives
+K/D Ratio: %.2f
+Kanjo
+Karim Denz
+Karl Abolaji
+Keep Fixed
+Keep Player Clean
+Keep Vehicle Fixed
+Keeps the player clean from any blood, dirt, water.
+Keeps your vehicle clean and fixed
+Kick
+Kicks
+Kicks the player by faking a vote kick
+Kicks the player by forcing them to call a null script function
+Kicks the player by forcing them to end the freemode session
+Kicks the player from their organization or motorcycle club
+Kill
+Kill All
+Kill All Enemies
+Kill All Peds
+Kill Event
+Kills With: %d
+Kills all enemies in the game world
+Kills all peds in the game world
+Kills the player
+Kills you
+Kinetic Mortar
+Komoda
+Korean
+Kortz Center Heist
+LS Tag 1
+LS Tag 2
+LS Tag 3
+LS Tag 4
+LS Tag 5
+LS Tags
+La Dernière Débauche
+La Mesa Clubhouse
+Language
+Launch Entity on Release
+Launch Event
+Launches entity when released
+Layout
+Layout & Alignment:
+Lectro
+Left
+Lets you win the Rig Slot Machines every time
+Level
+Load IPL
+Load from Clipboard
+Local Count: %d
+Locally Visible
+Locals
+Location Name
+Location with name {} already exists
+Location: %d
+Location: N/A
+Locations
+Locks on to enemies and other players
+Log Labels
+Lombank West
+Loots
+Low Grip Tires
+Lower Stance
+Lower Vehicle Stance
+Lowers your current vehicle's stance. Only some vehicles are supported
+Lua Scripting
+Lua Scripts
+MK II Rifle Loadout
+MK II SMG Loadout
+MK II Shotgun Loadout
+Machine Pistol Loadout
+Madrazo Files
+Madrazo Hit has already been completed.
+Madrazo Hits
+Main
+Makes the vehicle boost when you hold the horn
+Makes your session much more visible to other players by hosting multiple instances of it. High values may fill your session in seconds. Use at your own risk
+Manchez
+Manipulate Rig Slot Machines
+Marksman
+Matchmaking (Client)
+Matchmaking (Server)
+Matchmaking Region
+Matchmaking region to spoof to
+Matchmaking will put you into sessions with other YimMenu users.
+Matte
+Max Vehicle
+Maze Bank Tower
+Maze Bank West
+Mechanic
+Melee Damage
+Melee Damage Scale
+Metals
+Mi O Melee
+Micro SMG Loadout
+Millisecond
+Minute
+Misc
+Mission Name: %s
+Mission Type: %s
+Mobile Radio
+Mod
+Mod Options
+Mod Slots
+Model of the vehicle
+Modern
+Modern (Modular)
+Modern (Vertical)
+Modifies weapon ability
+Modify Boost Behavior
+Modify Colors:
+Modify rocket boost behavior for vehicles that support it
+Modifying Weapon Explosion Radius
+Modifying Weapon Explosion RadiusScale
+Molotov
+Money: %d
+Month
+More Info
+Move Rate Override
+Movement
+Multipler for base run/sprint speed
+Multipler with which the run/sprint/swim speed is increased with until maximum speed is reached
+Multiplex Session
+Multiplex Session Count
+Multiplies RP by the given value
+Name
+Native Count: %d
+Natives not cached yet
+Natives not cached yet.
+Nearby peds will ignore you and become oblivious to your actions.
+Neon
+Neon Light Options
+Network
+Network Bail
+Neutral
+Never Wanted
+Never gain a wanted level
+New
+New Vehicle
+New location
+Nightclub
+No
+No Change Appearance Cooldown
+No Clip
+No Idle Kick
+No Ragdoll
+No free stack of this size.
+No hotkey assigned
+No model name provided.
+No players yet!
+No saved players
+No vehicle model name provided.
+No vehicles to fix.
+Noclip Speed
+None
+Normal
+Normalized name to: %s
+Not safe to call the mechanic at the moment.
+Not safe to open the wardrobe at the moment.
+Notifications
+Notifies you when a player joins above the map
+Notifies you when a tracked player becomes joinable
+Notifies you when a tracked player becomes unjoinable
+Notifies you when a tracked player goes offline
+Notifies you when a tracked player goes online
+Notifies you when a tracked player joins or leaves a job lobby
+Notifies you when a tracked player joins or leaves a mission
+Notifies you when a tracked player's session type changes
+Notifies you when the state of a player you track changes
+Notify On Job Lobby Change
+Notify On Mission Change
+Notify On Session Type Change
+Notify When Joinable
+Notify When Offline
+Notify When Online
+Notify When Unjoinable
+Notify on Player Join
+Null Function Kick
+Object Distance
+Object ESP
+Object Hash Color
+Object Model
+Object Net Info
+Object Script Info
+Off The Radar
+Office Garage 1
+Office Garage 2
+Office Garage 3
+Only available as host and the target is unblockable
+Open GitHub
+Open Gun Locker
+Open Lua Scripts Folder
+Open Matrix server
+Open Street Dealer Menu
+Open Wardrobe
+Oppressor Mk II Cannon
+Optional
+Orbital Cannon
+Other
+Oufit
+Outfit
+Outfit Editor
+Outfit Name
+Outlaw
+Overcast
+Overlay
+Overlay Enabled
+Overlay Show FPS
+Override RP Multiplier
+Packed
+Packed Range
+Packet Loss: %.2f
+Paige Harris
+Paint Gun
+Paint Gun Color
+Paleto Bay Clubhouse
+Panther Statue
+Patrick McReary
+Pause
+Pause After Starting
+Pause Game
+Paused. Select this script to resume it.
+Pearlescent
+Ped Distance
+Ped ESP
+Ped Hash Color
+Ped Hashes
+Ped Model
+Ped Net Info
+Ped Script Info
+Ped Skeleton
+Ped Skeleton Color
+Ped missing or deleted
+Ped models different.
+Peds Ignore
+Permadeath
+Permadeath All
+Persist Car
+Personal Vehicle
+Petrol Pump
+Photograph Animal
+Photographs the selected animal.
+Pillbox Hill Clubhouse
+Pink Diamond
+Pipe Bomb
+Plane
+Plane Rocket
+Plate Number
+Plate Style
+Play All Missions Solo
+Play with YimMenu users
+Play with everyone (Broken!)
+Player 1
+Player 1 cut
+Player 2
+Player 2 cut
+Player 3
+Player 3 cut
+Player 4
+Player 4 cut
+Player Count
+Player Database Auto Update
+Player Distance
+Player Distance Color
+Player ESP
+Player Name
+Player Name Color
+Player Skeleton
+Player Skeleton Color
+Player Teleport Coords
+Player Tracker
+Player entity cannot be deleted.
+Players
+Please enable the blip from the Interaction Menu.
+Please enter a valid name
+Please enter a vehicle.
+Please get in a vehicle.
+Please join GTA Online.
+Points of Interest
+Polish
+Populate Name
+Portuguese (Brazil)
+Potential Take
+Power Drills
+Power drills
+Press ENTER to write.
+Press any button...
+Press any registered key to remove
+Prevent you from getting Critical Hits
+Prevents you from being kicked while idling.
+Prevents you from falling out of vehicles.
+Prevents you from ragdolling when standing on top of vehicles.
+Prevents your ped from ragdolling
+Price
+Primary
+Primary Target
+Primary Target Value
+Primary target
+Private Yacht
+Product 1
+Product 10
+Product 2
+Product 3
+Product 4
+Product 5
+Product 6
+Product 7
+Product 8
+Product 9
+Program Counter: 0x%X
+Programmable AR
+Propane
+Proximity Mine
+Public
+Pumpkin
+Quantity
+RC Bandito Time Trial
+RC Tank Rocket
+RID:
+RP Mulitplier (< 0 = 0 -> No RP)
+RP Multiplier Input
+Railgun
+Rain
+Rain Halloween
+Rainbow Color
+Rainbow Color Speed
+Rainbow Color Style
+Rancho Clubhouse
+Random Events
+Random Events are not initialized.
+Randomize Outfit
+Rank: %d (%d RP)
+Rapid Fire
+Ray Gun
+Recovery
+Refills your ammo to max.
+Refresh
+Refresh Current Vehicle
+Refresh List
+Refresh Stats
+Refresh list
+Region Type
+Regular
+Release Dead Target
+Releases the lock-on to the target after they are dead
+Reload
+Remove
+Remove All
+Remove Custom
+Remove Driver
+Remove Gunman
+Remove Hacker
+Remove LSC Restrictions
+Remove Offset
+Remove Weapon
+Removes Los Santos Customs vehicle modification restrictions
+Removes the cooldown for changing appearance
+Repair Gun
+Repair Vehicle
+Request Personal Vehicle
+Requests your current Personal Vehicle.
+Requires freemode script host.
+Reset All Activities
+Reset all activities, switch session to apply the changes.
+Restores your health and armour.
+Resume
+Retinue MK II
+Returns your current Personal Vehicle to storage.
+Revolver Loadout
+Richards Majestic, Apt 2
+Richards Majestic, Apt 4
+Richards Majestic, Apt 51
+Rickie Lukens
+Rifle Loadout
+Right
+Riot Mode
+Rocket
+Rockstar Id
+Rogue Cannon
+Root
+Rounding
+Ruby Necklace
+Run faster than normal
+Run/Sprint/Swim Multiplier
+Russian
+SCTV
+SMG Loadout
+Saboteur
+Salvage Yard
+Sandy Shores Clubhouse
+Save
+Save Current Location
+Save Outfit
+Save Personal Vehicle
+Saved
+Saved Players
+Saved Vehicles
+Saved...
+Saves the current vehicle you are in as your personal vehicle.
+Scope Out
+Scope out Kortz Center
+Scope points of interest
+Scope secondary targets
+Script
+Script Drone
+Script Host Kick
+Script Missile
+Script Missile (Large)
+Script Name
+Script does not exist.
+Script is already running.
+Script {} has been unloaded due to a malfunction. Check the console for more details
+Scripts
+Search
+Search:
+Seatbelt
+Second
+Secondary
+Secondary Take Value
+Secondary Targets
+Select
+Select Event
+Select Heist
+Select Location (0-{})
+Select a file first
+Select an explosion type
+Self
+Send All to Interior
+Send All to Property
+Send Gooch
+Send Phantom Car
+Send Sext
+Send Sexts
+Send to Interior
+Send to Interior Index
+Send to Property
+Send to Property Index
+Sends a random sext to the specified player
+Sends the Gooch to the specified player.
+Sends the Phantom Car to the specified player.
+Sends the player to the selected interior
+Sends the player to the selected property
+Sentinel Classic
+Session
+Session Type
+Session Type: %s
+Set
+Set Actual Take
+Set All Activities Completed
+Set Availability
+Set Bounties
+Set Bounty
+Set Cooldown
+Set Cuts
+Set Potential Take
+Set Primary Target Value
+Set Secondary Take Value
+Set Time
+Set Wanted
+Set Weather
+Set hour (0-23)
+Set minute (0-59)
+Set second (0-59)
+Sets heist cut
+Sets the bounty as anonymous
+Sets the current online time
+Sets the damage scale for explosions
+Sets the damage scale for melee
+Sets the damage scale for weapons (including melee)
+Sets the specifed weather. Note that this effect is local and cannot be seen by other players
+Sets the specified bounty to the player
+Sets up Kortz Center heist
+Sets up cayo perico heist
+Sets up current apartment heist
+Sets up diamond casino heist
+Sets up doomsday heist
+Sets your wanted level to the desired level
+Settings
+Setup
+Ship Destroy
+Shipwreck
+Shipwreck has already been collected.
+Shoot Animals Photography
+Shotgun Loadout
+Should the ESP draw dead peds?
+Should the ESP draw dead players?
+Should the ESP draw distance?
+Should the ESP draw network info?
+Should the ESP draw ped models?
+Should the ESP draw peds?
+Should the ESP draw player distance?
+Should the ESP draw player names?
+Should the ESP draw player skeletons?
+Should the ESP draw players?
+Should the ESP draw script info?
+Should the ESP draw special objects?
+Should the ESP draw the skeleton?
+Show Object Distance
+Show Object Network Info
+Show Object Script Info
+Show Ped Distance
+Show Ped Model
+Show Ped Network Info
+Show Ped Script Info
+Show Ped Skeleton
+Show Player Distance
+Show Player Name
+Show Player Skeleton
+Show an info overlay at the top left corner of the screen
+Show frame rate in the info overlay
+Shows a speedometer whenever you are in a vehicle
+Silence Phone Calls
+Silent & Sneaky
+Sinsimito Tequila
+Size
+Skip Conversation
+Skip Cutscene
+Skip Data Crack
+Skip Drilling
+Skip Fingerprint Hack
+Skip Hacking
+Skip Signal Nodes
+Skip Swiping
+Skips any currently playing cutscene
+Skips card swiping process
+Skips current conversation in the phone.
+Skips data crack minigame
+Skips drilling process
+Skips fingerprint hacking minigame in computer room
+Skips hacking process
+Skips signal nodes hacking at vault keypad
+Skydive 1
+Skydive 10
+Skydive 2
+Skydive 3
+Skydive 4
+Skydive 5
+Skydive 6
+Skydive 7
+Skydive 8
+Skydive 9
+Slipstream
+Slot
+Slot Machines
+Smog
+Smoke Grenade
+Smoke Grenade Launcher
+Smoke on the Water
+Snapshot (Aim at head)
+Snow
+Snow Halloween
+Snow Light
+Snowball
+Solo
+Solo Mantrap
+Solo Public
+South America
+Spam Killfeed
+Spams the killfeed of all players with fake kill entries. Use with caution
+Spanish (Mexico)
+Spanish (Spain)
+Spasm
+Spawn
+Spawn Animal
+Spawn As Bodyguard
+Spawn As Cop
+Spawn As Prostitute
+Spawn Clone
+Spawn Dead
+Spawn In My Vehicle
+Spawn Inside
+Spawn Maxed
+Spawn Object
+Spawn Ped
+Spawn Personal Vehicle
+Spawn a clone of the persone vehicle.
+Spawn inside the personal vehicle.
+Spawn inside the vehicle.
+Spawn the vehicle maxed.
+Spawned {}
+Spawns a ped at your current location.
+Spawns an object at your current location.
+Spawns the selected animal.
+Special Ability
+Special Ability in MP
+Spectate
+Spectates the selected player
+Speed of rainbow color for paint gun
+Speedometer
+Spoof Data Hash
+Spoof Language
+Spoof Matchmaking Region
+Spoof Player Count
+Spoof Region
+Spoof Region Type
+Spoofing
+Spoofs the region type of the session
+Spoofs the session language
+Spoofs the session player count
+Spoofs your position to make it appear as if you're next to all the players in the session at all times. Use with caution
+Spray LS Tag
+Sprays the selected LS Tag.
+Stack Pointer: 0x%X
+Stack Size
+Stack Size: %d
+Stacks Study V
+Staff Key Card
+Staff key card
+Stand On Vehicles
+Standard Bomb
+Standard Bomb (Wide)
+Standard Time Trial
+Start
+Start Script
+Start Script With Event
+Start Session Script
+Started script with ID {}.
+Stash House
+Stash House has already been raided.
+Stat Editor
+Stat Value
+Stat not found
+State
+State: %s
+Stats not loaded yet.
+Steal Vehicle Gun
+Steam ID:
+Sticky Bomb
+Stock
+Street Dealer 1
+Street Dealer 2
+Street Dealer 3
+Street Dealers
+String Count: %d
+Stryder
+Stun Grenade
+Style
+Style of rainbow color for paint gun
+Style {}
+Submarine (Big)
+Sugoi
+Suicide
+Sultan Classic
+Super Jump
+Super Run
+Switch session to apply the changes.
+Tactical Equipment
+Tactical equipment
+Take Control
+Take Primary Target
+Take Secondary Target
+Takes primary target
+Takes primary target painting (stand near it)
+Takes secondary loot (stand near it)
+Takes secondary target
+Taliana Martinez
+Tank Shell
+Tanker
+Target Drivers
+Targets the head when locking on to enemies and other players
+Team
+Teckels
+Teleport
+Teleport Backward
+Teleport Distance
+Teleport Down
+Teleport Everyone
+Teleport Forward
+Teleport Gun
+Teleport Left
+Teleport Player To Coord
+Teleport Right
+Teleport To
+Teleport Up
+Teleport to Buried Stash
+Teleport to Dealer
+Teleport to Event
+Teleport to Exotic Exports Vehicle
+Teleport to G's Cache
+Teleport to Golden Clover
+Teleport to Hidden Cache
+Teleport to IPL
+Teleport to LS Tag
+Teleport to Madrazo Hit
+Teleport to Madrazo Hit Target
+Teleport to Objective
+Teleport to Player
+Teleport to Product
+Teleport to Shipwreck
+Teleport to Skydive
+Teleport to Stash House
+Teleport to Time Trial
+Teleport to Treasure Chest
+Teleport to Waypoint
+Teleport to the selected IPL
+Teleportation distance of directional teleports
+Teleports all game objects to you
+Teleports all game peds to you
+Teleports all game vehicles to you
+Teleports the player to the specified coordinates
+Teleports to G's Cache.
+Teleports to Madrazo Hit Target.
+Teleports to Madrazo Hit.
+Teleports to Shipwreck.
+Teleports to Stash House.
+Teleports to the Golden Clover.
+Teleports to the next Exotic Exports vehicle.
+Teleports to the selected Buried Stash.
+Teleports to the selected Hidden Cache.
+Teleports to the selected LS Tag.
+Teleports to the selected Skydive.
+Teleports to the selected Street Dealer.
+Teleports to the selected Time Trial.
+Teleports to the selected Treasure Chest.
+Teleports to the selected product.
+Teleports you backward
+Teleports you down
+Teleports you forward
+Teleports you to the Objective
+Teleports you to the left
+Teleports you to the right
+Teleports you to the selected player
+Teleports you to the waypoint
+Teleports you up
+The Big Con
+The Bogdan Problem
+The Data Breaches
+The Doomsday Scenario
+The Downfall Rome
+The Girl With Pearl Necklace
+The IPL to load
+The Outcome Endeavour
+The Royale, Apt 19
+The bounty amount to set
+The coordinates to teleport the player to
+The entered date or time is invalid, please recheck the input data.
+The interior index to send the player(s) to
+The language to spoof the session to
+The model name of the object you wish to spawn.
+The model name of the ped you wish to spawn.
+The number of sessions to advertise for matchmaking
+The player count to spoof the session to
+The property index to send the player(s) to
+The region to spoof the session to
+The session type to join
+The special ability to enable for the MP character
+The transaction isn't valid. Ensure that all fields are filled out correctly
+The type of custom weapon to use
+This Buried Stash has already been collected.
+This Hidden Cache has already been collected.
+This LS Tag has already been sprayed.
+This Time Trial has already been beaten.
+This Treasure Chest has already been collected.
+This animal has already been photographed.
+This item has been blocked for your safety
+This product has already been collected.
+This stat should not be edited by the client. Right-click to force the write anyway
+This vehicle cannot be saved as a personal vehicle.
+This vehicle is already a personal vehicle.
+Thread
+Thread ID: %d
+Threads
+Thunder
+Time
+Time Trials
+Tinsel Towers, Apt 29
+Tinsel Towers, Apt 42
+Tinsel Towers, Apt 45
+Tire Smoke
+To Beat About Bush
+Tools
+Torpedo
+Toxic
+Track Player
+Tracking
+Tracking Notifications
+Train
+Transaction complete
+Transaction failed
+Transactions
+Transactions are not supported with FSL local saves enabled
+Treasure Chest 1
+Treasure Chest 2
+Treasure Chests
+Trevor Rage
+Tried to save a vehicle which does not exist
+Trigger
+Trigger Range: %.2f
+Trigger Range: N/A
+Triggerer
+Troll
+Truck
+True
+True Love
+Trust
+Turbo
+Twindifference
+Type
+UI
+UI Style
+US East
+US West
+Unable to open the scripts folder
+Unable to spawn {}
+Underwater Mine
+Underwater Torpedo
+Unit 1 Olympic Fwy
+Unit 124 Popular St
+Unit 14 Popular St
+Unit 2 Popular St
+Unit 76 Greenwich Parkway
+Unknown
+Unknown Explosion 763D3B3B
+Unknown Explosion BAEC056F
+Unknown Explosion F728C4A9
+Unknown color picker!
+Unknown list!
+Unknown string command!
+Unknown!
+Unlimited Oxygen
+Unload IPL
+Unlock GTA+
+Unmarked Weapons
+Unmarked weapons
+Until Death
+Update Now
+Update Saved Players Now
+Updates actual take
+Updates potential take
+Updates primary target value
+Updates secondary take value
+Use this to clear the chat
+Use this to open the chat
+Username
+Util
+Vagrant
+Valkyrie Cannon
+Value
+Vehicle
+Vehicle Bullet
+Vehicle Editor
+Vehicle God Mode
+Vehicle Gun
+Vehicle Mine
+Vehicle Mine (EMP)
+Vehicle Mine (Kinetic)
+Vehicle Mine (Slick)
+Vehicle Mine (Spike)
+Vehicle Mine (Tar)
+Vehicle Model
+Vehicle Warehouse
+Vespucci Beach Clubhouse
+View SC Profile
+Wanted
+Wanted Slider
+Wanted level to set/freeze
+Wardrobe
+Warning: You are solely responsible for what you do with this tool. If you don't know what you're doing, you'll likely get banned
+Water Bomb
+Water Bomb (Secondary)
+Weapon
+Weapon Damage
+Weapon Damage Scale
+Weapon Explosion Radius
+Weapon Explosion RadiusScale
+Weapon Type
+Weapon category
+Weapons
+Weather
+Weather to set or force. Note that this is local and cannot be seen by other players
+Weazel Plaza, Apt 101
+Weazel Plaza, Apt 26
+Weazel Plaza, Apt 70
+Welcome to YimMenuV2! You can press INSERT or Ctrl+\\ to open the menu. With the introduction of BattlEye, the ability to join and stay in public sessions has been severely limited. You have an option to play only with other YimMenu users, or you can choose to connect to regular BattlEye-protected sessions. You will automatically be kicked out of regular sessions in under three minutes, and you may be temporarily blacklisted from joining for up to two days, even after re-enabling BattlEye
+What Melons?
+Wheel Color
+Wheel Type
+When you are wanted, no police will be spawned.
+Window Tint
+Winter, Nowhere in Particular
+World
+Worn
+Write
+Wuluqiong
+Xbox User ID:
+Xmas
+Year
+Yes
+Yohan Blair
+You can always change your choice by toggling Network > Spoofing > Join YimMenu-only Sessions. Our official repository is at https://github.com/YimMenu/YimMenuV2. Make sure to only download the menu from GitHub to avoid malware. You can use the repository to report bugs, suggest features, and contribute by making pull requests. We also have a Matrix server that can be found at https://matrix.to/#/#yimmenu:matrix.org for faster communication with developers and other users. Matrix is a free and open source alternative to Discord, and creating an account is safe and easy
+You have already delivered all the vehicles.
+You have just delivered a vehicle, wait a moment.
+You must own a Bail Office.
+You must own a Smoke on the Water property.
+You will never run out of ammo
+You won't die because of border restrictions.
+Zach Nelson
+Zhaba
+{} has hosted a job lobby
+{} has joined a job lobby
+{} is no longer in a job lobby
+{} is no longer in a joinable session
+{} is no longer in a {}
+{} is no longer online
+{} is now in a joinable session
+{} is now in a {}
+{} is now in a {} session
+{} is now online
+{} vehicles fixed.

@@ -7,6 +7,7 @@
 #include "game/backend/PersonalVehicles.hpp"
 #include "game/gta/data/Vehicles.hpp"
 #include "game/gta/Natives.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Submenus
 {
@@ -62,12 +63,12 @@ namespace YimMenu::Submenus
 
 			static char search[64];
 			ImGui::SetNextItemWidth(300.f);
-			ImGui::InputTextWithHint("Name", "Search", search, sizeof(search));
+			ImGui::InputTextWithHint(Wuluqiong::TrLabel("Name"), Wuluqiong::TrC("Search"), search, sizeof(search)); // WULUQIONG: texto traduzido
 
 			ImGui::SetNextItemWidth(300.f);
-			if (ImGui::BeginCombo("Class", selectedClass == -1 ? "All" : g_VehicleClassNames[selectedClass]))
+			if (ImGui::BeginCombo(Wuluqiong::TrLabel("Class"), selectedClass == -1 ? Wuluqiong::TrC("All") : g_VehicleClassNames[selectedClass])) // WULUQIONG: texto traduzido
 			{
-				if (ImGui::Selectable("All", selectedClass == -1))
+				if (ImGui::Selectable(Wuluqiong::TrLabel("All"), selectedClass == -1)) // WULUQIONG: texto traduzido
 				{
 					selectedClass = -1;
 				}
@@ -89,7 +90,7 @@ namespace YimMenu::Submenus
 			{
 				if (vehicleNames.empty())
 				{
-					ImGui::Text("Natives not cached yet.");
+					ImGui::Text("%s", Wuluqiong::TrC("Natives not cached yet.")); // WULUQIONG: texto traduzido
 				}
 				else
 				{
@@ -147,18 +148,18 @@ namespace YimMenu::Submenus
 
 		spawn->AddItem(std::make_unique<ImGuiItem>([] {
 			if (!*Pointers.IsSessionStarted)
-				return ImGui::TextDisabled("Join GTA Online.");
+				return ImGui::TextDisabled("%s", Wuluqiong::TrC("Join GTA Online.")); // WULUQIONG: texto traduzido
 
 			PersonalVehicles::Update();
 
 			static char search[64];
 			ImGui::SetNextItemWidth(300.f);
-			ImGui::InputTextWithHint("Name", "Search", search, sizeof(search));
+			ImGui::InputTextWithHint(Wuluqiong::TrLabel("Name"), Wuluqiong::TrC("Search"), search, sizeof(search)); // WULUQIONG: texto traduzido
 
 			ImGui::SetNextItemWidth(300.f);
-			if (ImGui::BeginCombo("Garage", selectedGarageStr.empty() ? "All" : selectedGarageStr.c_str()))
+			if (ImGui::BeginCombo(Wuluqiong::TrLabel("Garage"), selectedGarageStr.empty() ? Wuluqiong::TrC("All") : selectedGarageStr.c_str())) // WULUQIONG: texto traduzido
 			{
-				if (ImGui::Selectable("All", selectedGarageStr.empty()))
+				if (ImGui::Selectable(Wuluqiong::TrLabel("All"), selectedGarageStr.empty())) // WULUQIONG: texto traduzido
 				{
 					selectedGarageStr.clear();
 				}
@@ -179,7 +180,7 @@ namespace YimMenu::Submenus
 			{
 				if (PersonalVehicles::GetPersonalVehicles().empty())
 				{
-					ImGui::Text("Stats not loaded yet.");
+					ImGui::Text("%s", Wuluqiong::TrC("Stats not loaded yet.")); // WULUQIONG: texto traduzido
 				}
 				else
 				{

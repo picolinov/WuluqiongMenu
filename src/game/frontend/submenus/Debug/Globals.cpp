@@ -1,5 +1,6 @@
 #include "Globals.hpp"
 #include "DrawVariable.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 // TODO: name compares are expensive, but this is way better than the old impl that reads the json file every frame
 
@@ -77,15 +78,15 @@ namespace YimMenu::Submenus
 			ImGui::BeginGroup();
 
 			ImGui::SetNextItemWidth(200.f);
-			ImGui::InputTextWithHint("##global_name", "Name", globalName, sizeof(globalName));
+			ImGui::InputTextWithHint("##global_name", Wuluqiong::TrC("Name"), globalName, sizeof(globalName)); // WULUQIONG: texto traduzido
 			ImGui::SameLine();
-			if (ImGui::Button("Save"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Save"))) // WULUQIONG: texto traduzido
 			{
 				curGlobal.name = globalName;
 				SaveGlobal(curGlobal);
 			}
 			ImGui::SameLine();
-			if (ImGui::Button("Delete"))
+			if (ImGui::Button(Wuluqiong::TrLabel("Delete"))) // WULUQIONG: texto traduzido
 			{
 				curGlobal.name = globalName;
 				DeleteGlobal(curGlobal);

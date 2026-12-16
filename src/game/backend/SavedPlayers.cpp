@@ -9,6 +9,7 @@
 #include "types/socialclub/rlQueryPresenceAttributesContext.hpp"
 #include "types/socialclub/rlScGamerHandle.hpp"
 #include "types/socialclub/rlScTaskStatus.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Features
 {
@@ -67,36 +68,36 @@ namespace YimMenu
 
 		if (saved_data.m_FetchedData->m_GameState != FetchedPlayerData::GameState::INVALID && fetched_data.m_GameState == FetchedPlayerData::GameState::INVALID && Features::_NotifyWhenOffline.GetState())
 		{
-			Notifications::Show("Player Tracker", std::format("{} is no longer online", saved_data.m_Name));
+			Notifications::Show("Player Tracker", Wuluqiong::TrFormat("{} is no longer online", saved_data.m_Name)); // WULUQIONG: texto traduzido
 		}
 		else if (!IsInJoinableSession(saved_data.m_FetchedData->m_GameState) && IsInJoinableSession(fetched_data.m_GameState) && Features::_NotifyWhenJoinable.GetState())
 		{
-			Notifications::Show("Player Tracker", std::format("{} is now in a joinable session", saved_data.m_Name));
+			Notifications::Show("Player Tracker", Wuluqiong::TrFormat("{} is now in a joinable session", saved_data.m_Name)); // WULUQIONG: texto traduzido
 		}
 		else if (saved_data.m_FetchedData->m_GameState == FetchedPlayerData::GameState::INVALID && saved_data.m_FetchedData->m_GameState != FetchedPlayerData::GameState::INVALID && Features::_NotifyWhenOnline.GetState())
 		{
-			Notifications::Show("Player Tracker", std::format("{} is now online", saved_data.m_Name));
+			Notifications::Show("Player Tracker", Wuluqiong::TrFormat("{} is now online", saved_data.m_Name)); // WULUQIONG: texto traduzido
 		}
 		else if (IsInJoinableSession(saved_data.m_FetchedData->m_GameState) && !IsInJoinableSession(fetched_data.m_GameState) && Features::_NotifyWhenUnjoinable.GetState())
 		{
-			Notifications::Show("Player Tracker", std::format("{} is no longer in a joinable session", saved_data.m_Name));
+			Notifications::Show("Player Tracker", Wuluqiong::TrFormat("{} is no longer in a joinable session", saved_data.m_Name)); // WULUQIONG: texto traduzido
 		}
 
 		if (IsValidSessionType(saved_data.m_FetchedData->m_GameState) && IsValidSessionType(fetched_data.m_GameState)
 		    && saved_data.m_FetchedData->m_GameState != fetched_data.m_GameState && Features::_NotifyOnSessionTypeChange.GetState())
 		{
-			Notifications::Show("Player Tracker", std::format("{} is now in a {} session", saved_data.m_Name, FetchedPlayerData::GameStateToString(fetched_data.m_GameState)));
+			Notifications::Show("Player Tracker", Wuluqiong::TrFormat("{} is now in a {} session", saved_data.m_Name, Wuluqiong::Tr(FetchedPlayerData::GameStateToString(fetched_data.m_GameState)))); // WULUQIONG: texto traduzido
 		}
 
 		if (Features::_NotifyOnMissionChange.GetState())
 		{
 			if (saved_data.m_FetchedData->m_MissionType != FetchedPlayerData::MissionType::NONE && fetched_data.m_MissionType == FetchedPlayerData::MissionType::NONE)
 			{
-				Notifications::Show("Player Tracker", std::format("{} is no longer in a {}", saved_data.m_Name, FetchedPlayerData::MissionTypeToString(saved_data.m_FetchedData->m_MissionType)));
+				Notifications::Show("Player Tracker", Wuluqiong::TrFormat("{} is no longer in a {}", saved_data.m_Name, Wuluqiong::Tr(FetchedPlayerData::MissionTypeToString(saved_data.m_FetchedData->m_MissionType)))); // WULUQIONG: texto traduzido
 			}
 			else if (fetched_data.m_MissionType != FetchedPlayerData::MissionType::NONE && fetched_data.m_MissionType != saved_data.m_FetchedData->m_MissionType)
 			{
-				Notifications::Show("Player Tracker", std::format("{} is now in a {}", saved_data.m_Name, FetchedPlayerData::MissionTypeToString(fetched_data.m_MissionType)));
+				Notifications::Show("Player Tracker", Wuluqiong::TrFormat("{} is now in a {}", saved_data.m_Name, Wuluqiong::Tr(FetchedPlayerData::MissionTypeToString(fetched_data.m_MissionType)))); // WULUQIONG: texto traduzido
 			}
 		}
 
@@ -106,17 +107,17 @@ namespace YimMenu
 			{
 				if (fetched_data.m_HostOfTransition)
 				{
-					Notifications::Show("Player Tracker", std::format("{} has hosted a job lobby", saved_data.m_Name));
+					Notifications::Show("Player Tracker", Wuluqiong::TrFormat("{} has hosted a job lobby", saved_data.m_Name)); // WULUQIONG: texto traduzido
 				}
 				else
 				{
-					Notifications::Show("Player Tracker", std::format("{} has joined a job lobby", saved_data.m_Name));
+					Notifications::Show("Player Tracker", Wuluqiong::TrFormat("{} has joined a job lobby", saved_data.m_Name)); // WULUQIONG: texto traduzido
 				}
 			}
 			else if ((!saved_data.m_FetchedData->m_InTransition && fetched_data.m_InTransition)
 			    && (!Features::_NotifyOnMissionChange.GetState() || (fetched_data.m_MissionType == saved_data.m_FetchedData->m_MissionType)))
 			{
-				Notifications::Show("Player Tracker", std::format("{} is no longer in a job lobby", saved_data.m_Name));
+				Notifications::Show("Player Tracker", Wuluqiong::TrFormat("{} is no longer in a job lobby", saved_data.m_Name)); // WULUQIONG: texto traduzido
 			}
 		}
 

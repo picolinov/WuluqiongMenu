@@ -2,6 +2,7 @@
 #include "core/frontend/Notifications.hpp"
 #include "game/backend/PersonalVehicles.hpp"
 #include "game/pointers/Pointers.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos textos da tela
 
 namespace YimMenu::Features
 {
@@ -23,7 +24,7 @@ namespace YimMenu::Features
 			}
 
 			if (count > 0)
-				Notifications::Show("Fix All Vehicles", std::format("{} vehicles fixed.", count), NotificationType::Success);
+				Notifications::Show("Fix All Vehicles", Wuluqiong::TrFormat("{} vehicles fixed.", count), NotificationType::Success); // WULUQIONG: texto traduzido
 			else
 				Notifications::Show("Fix All Vehicles", "No vehicles to fix.");
 		}
