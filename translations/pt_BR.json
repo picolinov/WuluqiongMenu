@@ -1,0 +1,12 @@
+{
+	"Self": "Jogador",
+	"Vehicle": "Veículo",
+	"Teleport": "Teleporte",
+	"World": "Mundo",
+	"Settings": "Configurações",
+	"Main": "Principal",
+	"Globals": "Geral",
+	"God Mode": "Modo Deus",
+	"Heal": "Curar",
+	"Blocks all incoming damage": "Bloqueia todo dano recebido"
+}

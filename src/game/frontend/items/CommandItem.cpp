@@ -4,6 +4,7 @@
 #include "core/commands/HotkeySystem.hpp"
 #include "core/backend/FiberPool.hpp"
 #include "DrawHotkey.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução de rótulos e descrições
 
 namespace YimMenu
 {
@@ -21,7 +22,7 @@ namespace YimMenu
 			return;
 		}
 
-		if (ImGui::Button(m_LabelOverride.has_value() ? m_LabelOverride.value().data() : m_Command->GetLabel().data()))
+		if (ImGui::Button(Wuluqiong::TrLabel(m_LabelOverride.has_value() ? m_LabelOverride.value() : m_Command->GetLabel()))) // WULUQIONG: rótulo traduzido, ID fixo
 		{
 			// Capture the command by value, not 'this'. This item may be drawn from a 
 			// Lua command handle's :draw()) and gets destroyed before the FiberPool task runs.
@@ -37,7 +38,7 @@ namespace YimMenu
 
 		if (ImGui::IsItemHovered())
 		{
-			ImGui::SetTooltip("%s", m_Command->GetDescription().data());
+			ImGui::SetTooltip("%s", Wuluqiong::TrC(m_Command->GetDescription())); // WULUQIONG: descrição traduzida
 			if (GetAsyncKeyState(VK_CAPITAL) & 0x8000)
 				ImGui::OpenPopup(std::format("{} Hotkey", m_Command->GetLabel()).data());
 		}

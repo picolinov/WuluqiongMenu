@@ -10,6 +10,7 @@
 #include "game/frontend/submenus/Settings/GUISettings.hpp"
 #include "wuluqiong/settings/AppearanceCategory.hpp" // WULUQIONG: categoria Appearance
 #include "wuluqiong/settings/BackgroundsCategory.hpp" // WULUQIONG: categoria Backgrounds
+#include "wuluqiong/settings/LanguageCategory.hpp" // WULUQIONG: categoria Language
 
 namespace YimMenu::Submenus
 {
@@ -116,6 +117,7 @@ namespace YimMenu::Submenus
 		AddCategory(std::move(game));
 		AddCategory(Wuluqiong::BuildAppearanceCategory()); // WULUQIONG: tela de temas
 		AddCategory(Wuluqiong::BuildBackgroundsCategory()); // WULUQIONG: galeria de fundos
+		AddCategory(Wuluqiong::BuildLanguageCategory()); // WULUQIONG: idioma do menu
 		AddCategory(DrawGUISettingsMenu());
 		AddCategory(BuildLuaScriptsMenu());
 	}

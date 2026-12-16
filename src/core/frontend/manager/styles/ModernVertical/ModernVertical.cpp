@@ -2,6 +2,7 @@
 #include "game/frontend/Menu.hpp"
 #include "core/frontend/manager/UIManager.hpp"
 #include "game/frontend/submenus/Settings/GUISettings.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos nomes de submenu
 
 namespace YimMenu
 {
@@ -79,13 +80,14 @@ namespace YimMenu
 			ImGui::PopFont();
 
 			// Draw label below bubble
-			ImVec2 labelSize = ImGui::CalcTextSize(submenu->m_Name.c_str());
+			const char* label = YimMenu::Wuluqiong::TrC(submenu->m_Name); // WULUQIONG: nome traduzido
+			ImVec2 labelSize = ImGui::CalcTextSize(label);
 			ImVec2 labelPos(center.x - labelSize.x / 2, bubblePos.y + bubbleSize + 15.0f);
 			ImVec2 bgMin = labelPos - ImVec2(6, 2);
 			ImVec2 bgMax = labelPos + labelSize + ImVec2(6, 2);
 			drawList->AddRectFilled(bgMin, bgMax, ImGui::GetColorU32(ImGuiCol_ChildBg));
 			drawList->AddRect(bgMin, bgMax, borderColor, 4.0f);
-			drawList->AddText(labelPos, iconColor, submenu->m_Name.c_str());
+			drawList->AddText(labelPos, iconColor, label); // WULUQIONG: nome traduzido
 
 			ImGui::PopID();
 		}

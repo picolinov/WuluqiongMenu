@@ -3,6 +3,7 @@
 #include "core/frontend/manager/UIManager.hpp"
 #include "game/frontend/submenus/Settings/GUISettings.hpp"
 #include "wuluqiong/Branding.hpp" // WULUQIONG: nome do menu no rodapé
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos nomes de submenu
 
 namespace YimMenu
 {
@@ -29,7 +30,7 @@ namespace YimMenu
 
 				for (auto& submenu : submenus)
 				{
-					if (ImGui::Selectable(submenu->m_Name.data(), (submenu == activeSubmenu)))
+					if (ImGui::Selectable(YimMenu::Wuluqiong::TrLabel(submenu->m_Name), (submenu == activeSubmenu))) // WULUQIONG: nome traduzido, ID fixo
 					{
 						YimMenu::UIManager::SetActiveSubmenu(submenu);
 						YimMenu::UIManager::SetShowContentWindow(true);

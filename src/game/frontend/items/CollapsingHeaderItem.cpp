@@ -1,4 +1,5 @@
 #include "Items.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução do nome do cabeçalho
 
 namespace YimMenu
 {
@@ -9,7 +10,7 @@ namespace YimMenu
 
 	void CollapsingHeaderItem::Draw()
 	{
-		if (ImGui::CollapsingHeader(m_Name.c_str()))
+		if (ImGui::CollapsingHeader(Wuluqiong::TrLabel(m_Name))) // WULUQIONG: nome traduzido, ID fixo (o estado aberto/fechado não se perde)
 		{
 			for (auto& item : m_Items)
 			{

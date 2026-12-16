@@ -60,6 +60,10 @@ if ($Limpar -and (Test-Path $PastaBuild)) {
     Remove-Item -Recurse -Force $PastaBuild
 }
 
+# --- Traducoes: translations\pt_BR.json -> src\wuluqiong\i18n\EmbeddedPtBR.cpp ---
+# Antes da configuracao: o CMake junta os .cpp por GLOB e o arquivo precisa existir
+& (Join-Path $Raiz 'tools\embed_translations.ps1')
+
 # --- Configuracao (apenas se build\ nao existir) -----------------------------
 if (-not (Test-Path $PastaBuild)) {
     Write-Host 'Configurando o projeto com CMake...' -ForegroundColor Cyan

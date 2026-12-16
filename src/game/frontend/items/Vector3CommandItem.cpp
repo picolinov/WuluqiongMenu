@@ -5,6 +5,7 @@
 #include "game/backend/SavedLocations.hpp"
 #include "game/backend/Self.hpp"
 #include "game/pointers/Pointers.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução do rótulo
 
 namespace YimMenu
 {
@@ -114,7 +115,7 @@ namespace YimMenu
 		if (!label.empty())
 		{
 			ImGui::SameLine();
-			ImGui::Text("%s", label.c_str());
+			ImGui::Text("%s", Wuluqiong::TrC(label)); // WULUQIONG: rótulo traduzido
 		}
 
 		ImGui::PopID();

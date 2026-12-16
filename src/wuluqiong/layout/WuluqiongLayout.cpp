@@ -3,6 +3,7 @@
 #include "core/frontend/manager/UIManager.hpp"
 #include "game/frontend/Menu.hpp"
 #include "game/frontend/submenus/Settings/GUISettings.hpp"
+#include "wuluqiong/i18n/Translate.hpp"
 #include "wuluqiong/layout/LayoutState.hpp"
 #include "wuluqiong/layout/TitleFont.hpp"
 #include "wuluqiong/media/Backgrounds.hpp"
@@ -14,6 +15,8 @@ namespace YimMenu
 	namespace
 	{
 		using Wuluqiong::Theme;
+		using Wuluqiong::TrC;
+		using Wuluqiong::TrLabel;
 
 		// Escala pela altura da tela (1080 px = 1,0)
 		constexpr float ReferenceHeight = 1080.0f;
@@ -242,10 +245,11 @@ namespace YimMenu
 				// Nome ao lado do ícone (barra expandida); sem espaço para ele, o nome vai para o tooltip
 				ImFont* nameFont = ImGui::GetFont();
 				const float nameSize = ImGui::GetFontSize();
-				const float nameWidth = nameFont->CalcTextSizeA(nameSize, FLT_MAX, 0.0f, submenu->m_Name.c_str()).x;
+				const char* displayName = TrC(submenu->m_Name); // nome traduzido (o nome interno não muda)
+				const float nameWidth = nameFont->CalcTextSizeA(nameSize, FLT_MAX, 0.0f, displayName).x;
 				const bool nameFits = showNames && nameLeft + nameWidth <= nameRight;
 				if (hovered && !nameFits)
-					ImGui::SetTooltip("%s", submenu->m_Name.c_str());
+					ImGui::SetTooltip("%s", displayName);
 
 				bool isActive = submenu == active;
 				ImVec2 btnMax(pos.x + width, pos.y + buttonHeight);
@@ -264,8 +268,11 @@ namespace YimMenu
 				}
 				else
 				{
-					// Sem ícone: primeira letra do nome
-					std::string letter = submenu->m_Name.empty() ? "?" : ToUpperAscii(submenu->m_Name.substr(0, 1));
+					// Sem ícone: primeira letra do nome traduzido (um caractere UTF-8 inteiro)
+					const std::string_view shown(displayName);
+					unsigned int codepoint = 0;
+					const int firstBytes = shown.empty() ? 0 : ImTextCharFromUtf8(&codepoint, shown.data(), shown.data() + shown.size());
+					std::string letter = firstBytes <= 0 ? "?" : ToUpperAscii(shown.substr(0, static_cast<size_t>(firstBytes)));
 					ImFont* font = ImGui::GetFont();
 					ImVec2 size = font->CalcTextSizeA(iconSize, FLT_MAX, 0.0f, letter.c_str());
 					ImVec2 letterPos(pos.x + (iconColumn - size.x) * 0.5f, pos.y + (buttonHeight - size.y) * 0.5f);
@@ -276,7 +283,7 @@ namespace YimMenu
 				{
 					// Cortado na borda enquanto a barra anima
 					draw->PushClipRect(ImVec2(nameLeft, pos.y), ImVec2(nameRight, btnMax.y), true);
-					draw->AddText(nameFont, nameSize, ImVec2(nameLeft, pos.y + (buttonHeight - nameSize) * 0.5f), iconColor, submenu->m_Name.c_str());
+					draw->AddText(nameFont, nameSize, ImVec2(nameLeft, pos.y + (buttonHeight - nameSize) * 0.5f), iconColor, displayName);
 					draw->PopClipRect();
 				}
 
@@ -300,7 +307,7 @@ namespace YimMenu
 				if (!category)
 					continue;
 
-				float width = ImGui::CalcTextSize(category->m_Name.c_str()).x + ImGui::GetStyle().FramePadding.x * 2.0f;
+				float width = ImGui::CalcTextSize(TrC(category->m_Name)).x + ImGui::GetStyle().FramePadding.x * 2.0f;
 				if (!first)
 				{
 					ImGui::SameLine();
@@ -315,7 +322,7 @@ namespace YimMenu
 					ImGui::PushStyleColor(ImGuiCol_Button, transparent);
 					ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImGui::GetStyleColorVec4(ImGuiCol_FrameBg));
 				}
-				if (ImGui::Button(category->m_Name.c_str()))
+				if (ImGui::Button(TrLabel(category->m_Name))) // nome traduzido, ID fixo
 					submenu->SetActiveCategory(category);
 				if (!isActive)
 					ImGui::PopStyleColor(2);

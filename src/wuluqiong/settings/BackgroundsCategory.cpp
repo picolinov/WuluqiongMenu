@@ -2,6 +2,7 @@
 #include "core/frontend/manager/UIManager.hpp"
 #include "game/frontend/Menu.hpp"
 #include "game/frontend/items/Items.hpp"
+#include "wuluqiong/i18n/Translate.hpp"
 #include "wuluqiong/layout/LayoutState.hpp"
 #include "wuluqiong/media/Backgrounds.hpp"
 #include <imgui_internal.h>
@@ -361,13 +362,13 @@ namespace YimMenu::Wuluqiong
 
 			ImGui::TextUnformatted("Aplicar a");
 			ImGui::SetNextItemWidth(-FLT_MIN);
-			const char* preview = s.Target.empty() ? "Todas as abas" : s.Target.c_str();
+			const char* preview = s.Target.empty() ? "Todas as abas" : TrC(s.Target); // nome traduzido do submenu
 			if (ImGui::BeginCombo("##aplicar", preview))
 			{
 				if (ImGui::Selectable("Todas as abas", s.Target.empty()))
 					s.Target.clear();
 				for (const auto& submenu : UIManager::GetSubmenus())
-					if (submenu && ImGui::Selectable(submenu->m_Name.c_str(), s.Target == submenu->m_Name))
+					if (submenu && ImGui::Selectable(TrLabel(submenu->m_Name), s.Target == submenu->m_Name))
 						s.Target = submenu->m_Name;
 				ImGui::EndCombo();
 			}

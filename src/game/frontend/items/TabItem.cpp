@@ -1,4 +1,5 @@
 #include "Items.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução do nome da aba
 
 namespace YimMenu
 {
@@ -9,7 +10,7 @@ namespace YimMenu
 
 	void TabItem::Draw()
 	{
-		if (ImGui::BeginTabItem(m_Name.c_str()))
+		if (ImGui::BeginTabItem(Wuluqiong::TrLabel(m_Name))) // WULUQIONG: nome traduzido, ID fixo
 		{
 			for (auto& item : m_Items)
 			{

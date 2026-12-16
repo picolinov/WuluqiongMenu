@@ -4,6 +4,7 @@
 #include "core/commands/ListCommand.hpp"
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
 #include "wuluqiong/layout/LayoutWidgets.hpp" // WULUQIONG: alinhamento no layout Wuluqiong
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução de rótulos e opções
 
 namespace YimMenu
 {
@@ -46,16 +47,16 @@ namespace YimMenu
 			if (!m_SelectedItem.has_value())
 				m_SelectedItem = "";
 
-			auto size = ImGui::CalcTextSize(largest_string);
+			auto size = ImGui::CalcTextSize(Wuluqiong::TrC(largest_string)); // WULUQIONG: largura pela opção traduzida
 			m_ItemWidth = size.x + 40.0f;
 		}
 
-		auto fittedLabel = Wuluqiong::PrepareLabeledWidget(m_LabelOverride.value_or(m_Command->GetLabel()), m_ItemWidth.value()); // WULUQIONG: largura/rótulo no layout Wuluqiong
-		if (ImGui::BeginCombo(fittedLabel.c_str(), m_SelectedItem.value().c_str()))
+		auto fittedLabel = Wuluqiong::PrepareLabeledWidget(Wuluqiong::TrLabel(m_LabelOverride.value_or(m_Command->GetLabel())), m_ItemWidth.value()); // WULUQIONG: largura/rótulo no layout Wuluqiong; rótulo traduzido, ID fixo
+		if (ImGui::BeginCombo(fittedLabel.c_str(), Wuluqiong::TrC(m_SelectedItem.value()))) // WULUQIONG: opção traduzida
 		{
 			for (auto& el : list)
 			{
-				if (ImGui::Selectable(el.second, el.first == current_val))
+				if (ImGui::Selectable(Wuluqiong::TrLabel(el.second), el.first == current_val)) // WULUQIONG: opção traduzida, ID fixo
 				{
 					current_val = el.first;
 					m_Command->SetState(el.first);

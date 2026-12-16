@@ -3,6 +3,7 @@
 #include "core/logger/LogHelper.hpp"
 #include "core/backend/FiberPool.hpp"
 #include "core/util/Joaat.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução das notificações
 
 #include <mutex>
 
@@ -13,6 +14,10 @@ namespace YimMenu
 	{
 		if (title.empty() || message.empty())
 			return {};
+
+		// WULUQIONG: título e texto traduzidos (textos montados com valores só traduzem se a frase inteira estiver no JSON)
+		title = std::string(Wuluqiong::Tr(title));
+		message = std::string(Wuluqiong::Tr(message));
 
 		auto message_id = Joaat(title + message);
 

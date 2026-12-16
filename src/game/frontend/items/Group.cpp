@@ -5,6 +5,7 @@
 #include "game/frontend/Menu.hpp"
 #include "wuluqiong/layout/LayoutState.hpp" // WULUQIONG: título de grupo do layout Wuluqiong
 #include "wuluqiong/layout/LayoutWidgets.hpp" // WULUQIONG: botões em fluxo no layout Wuluqiong
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos títulos de grupo
 
 namespace YimMenu
 {
@@ -20,16 +21,17 @@ namespace YimMenu
 		if (!m_Name.empty() && Wuluqiong::IsWuluqiongLayoutActive())
 		{
 			ImGui::PushFont(Menu::Font::g_ChildTitleFont, ImGui::GetFontSize() + 3.0f);
-			float textWidth = ImGui::CalcTextSize(m_Name.c_str()).x;
+			const char* title = Wuluqiong::TrC(m_Name); // WULUQIONG: título traduzido
+			float textWidth = ImGui::CalcTextSize(title).x;
 			ImGui::SetCursorPosX(ImGui::GetCursorPosX() + std::max(0.0f, (ImGui::GetContentRegionAvail().x - textWidth) * 0.5f));
-			ImGui::TextUnformatted(m_Name.c_str());
+			ImGui::TextUnformatted(title);
 			ImGui::PopFont();
 			ImGui::Spacing();
 		}
 		else if (!m_Name.empty())
 		{
 			ImGui::PushFont(Menu::Font::g_ChildTitleFont);
-			ImGui::Text("%s", m_Name.c_str());
+			ImGui::Text("%s", Wuluqiong::TrC(m_Name)); // WULUQIONG: título traduzido
 			ImGui::PopFont();
 			ImGui::Separator();
 			ImGui::Spacing();

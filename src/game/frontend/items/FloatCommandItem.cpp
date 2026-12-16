@@ -4,6 +4,7 @@
 #include "core/commands/FloatCommand.hpp"
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
 #include "wuluqiong/layout/LayoutWidgets.hpp" // WULUQIONG: alinhamento no layout Wuluqiong
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução de rótulos
 
 namespace YimMenu
 {
@@ -23,7 +24,7 @@ namespace YimMenu
 		}
 
 		auto value = m_Command->GetState();
-		auto label = m_LabelOverride.has_value() ? m_LabelOverride.value().c_str() : m_Command->GetLabel().c_str();
+		auto label = Wuluqiong::TrLabel(m_LabelOverride.has_value() ? m_LabelOverride.value() : m_Command->GetLabel()); // WULUQIONG: rótulo traduzido, ID fixo
 		if (!m_Command->GetMinimum().has_value() || !m_Command->GetMaximum().has_value() || !m_useSlider)
 		{
 			auto fittedLabel = Wuluqiong::PrepareLabeledWidget(label, 150); // WULUQIONG: largura/rótulo no layout Wuluqiong

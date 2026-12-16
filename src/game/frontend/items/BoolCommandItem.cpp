@@ -4,6 +4,7 @@
 #include "core/commands/LoopedCommand.hpp"
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
 #include "wuluqiong/layout/LayoutWidgets.hpp" // WULUQIONG: alinhamento no layout Wuluqiong
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução de rótulos e descrições
 
 namespace YimMenu
 {
@@ -23,7 +24,7 @@ namespace YimMenu
 
 		bool enabled = m_Command->GetState();
 		// WULUQIONG: no layout Wuluqiong o rótulo é ajustado à coluna (quebra/corta); nos outros, igual ao original
-		std::string_view label = m_LabelOverride.has_value() ? m_LabelOverride.value() : m_Command->GetLabel();
+		std::string_view label = Wuluqiong::TrLabel(m_LabelOverride.has_value() ? m_LabelOverride.value() : m_Command->GetLabel()); // WULUQIONG: rótulo traduzido, ID fixo
 		Wuluqiong::BeginInlineLabeled();
 		if (ImGui::Toggle(Wuluqiong::WidgetLabel(label).c_str(), &enabled))
 			m_Command->SetState(enabled);
@@ -35,7 +36,7 @@ namespace YimMenu
 
 		if (ImGui::IsItemHovered())
 		{
-			ImGui::SetTooltip("%s", Wuluqiong::DecorateTooltip(m_Command->GetDescription()).c_str()); // WULUQIONG: rótulo cortado vai para o tooltip
+			ImGui::SetTooltip("%s", Wuluqiong::DecorateTooltip(Wuluqiong::Tr(m_Command->GetDescription())).c_str()); // WULUQIONG: descrição traduzida; rótulo cortado vai para o tooltip
 			if (GetAsyncKeyState(VK_OEM_3) & 0x8000)
 				ImGui::OpenPopup(std::format("{} Hotkey", m_Command->GetLabel()).data());
 		}

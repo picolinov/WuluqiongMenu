@@ -1,4 +1,5 @@
 #include "Submenu.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução dos nomes de categoria
 
 namespace YimMenu
 {
@@ -37,7 +38,7 @@ namespace YimMenu
 				if (!active)
 					ImGui::PushStyleColor(ImGuiCol_Button, color);
 
-				if (ImGui::Button(category->m_Name.data(), ImVec2(category->GetLength(), 35)))
+				if (ImGui::Button(Wuluqiong::TrLabel(category->m_Name), ImVec2(category->GetLength(), 35))) // WULUQIONG: nome traduzido, ID fixo
 				{
 					SetActiveCategory(category);
 				}

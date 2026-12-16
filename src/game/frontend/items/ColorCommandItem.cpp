@@ -3,6 +3,7 @@
 #include "core/commands/Command.hpp"
 #include "core/commands/Commands.hpp"
 #include "core/frontend/widgets/toggle/imgui_toggle.hpp"
+#include "wuluqiong/i18n/Translate.hpp" // WULUQIONG: tradução do rótulo
 
 namespace YimMenu
 {
@@ -21,7 +22,7 @@ namespace YimMenu
 		}
 
 		auto color = m_Command->GetState();
-		auto label = m_LabelOverride.has_value() ? m_LabelOverride.value().c_str() : m_Command->GetLabel().c_str();
+		auto label = Wuluqiong::TrLabel(m_LabelOverride.has_value() ? m_LabelOverride.value() : m_Command->GetLabel()); // WULUQIONG: rótulo traduzido, ID fixo (botão e popup)
 
 		ImGui::SameLine();
 
